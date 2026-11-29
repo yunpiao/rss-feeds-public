@@ -1,5 +1,96 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>V2EX</title><item><title>[美酒与美食] 奥奇乐的 四川意大利面 太好吃了吧</title><link>https://www.v2ex.com/t/1260654#reply0</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260654</guid><pubDate>Sat, 28 Nov 2026 19:17:49 +0000</pubDate><description>
+<rss version="2.0"><channel><title>V2EX</title><item><title>[分享创造] 做了个 macOS 数据库客户端，把连接和 SSH 主机一起管起来：DBDock</title><link>https://www.v2ex.com/t/1260664#reply0</link><guid>tag:www.v2ex.com,2026-11-29:/t/1260664</guid><pubDate>Sun, 29 Nov 2026 02:01:29 +0000</pubDate><description>
+	&lt;p&gt;连接数据库这件事，有时候 SQL 还没写，先要找地址、翻 SSH 配置、确认当前连的是测试还是生产。于是做了个开源小工具 DBDock，想把这些零散的步骤收进同一个窗口。&lt;/p&gt;
+&lt;p&gt;它是一个 macOS 桌面客户端，基于 Tauri 2、Rust 和 React，目前支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB 和 Cloudflare D1。不同数据库的操作能力有差异，不能把它们当成完全一样的 SQL 数据库。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;除了连接数据库，还能做什么？&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;连接可以分组、添加 local / dev / test / staging / production 环境标签，也可以批量检查连接。生产连接会有明显标识。&lt;/li&gt;
+&lt;li&gt;SQL 数据库支持表数据浏览、筛选、SQL 编辑和执行计划；有主键的表可以先预览修改，再提交。SQL 编辑器还有可选 Vim 模式。&lt;/li&gt;
+&lt;li&gt;支持 SSH 隧道，也可以在 SSH Hosts 里管理本机 SSH config：查看、编辑、测试主机配置，修改前会备份原文件。&lt;/li&gt;
+&lt;li&gt;可以从 DBDock、TablePlus、DBeaver 以及连接 URL 等来源导入连接；导出可选择不含密码，或使用口令加密。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;关于安全和目前的限制&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;密码、token 和 SSH 凭据保存在 macOS Keychain。SSH 主机密钥需要事先通过 OpenSSH 验证并写入 known_hosts；未知或变更的密钥会被拒绝。生产连接上的写入或效果不确定的 SQL 会要求确认，也可以选择仅浏览。SSH config 里的 ProxyJump 可以编辑，但 DBDock 的数据库隧道目前还不会跟随它。&lt;/p&gt;
+&lt;p&gt;目前项目需要从源码构建安装，适合愿意自己动手试试的朋友。界面截图来自隔离的演示环境，连接信息都是虚构的：&lt;/p&gt;
+&lt;p&gt;&lt;img alt="DBDock 连接管理界面，演示连接均为虚构" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/dofy/DBDock/main/docs/images/connections.png"/&gt;&lt;/p&gt;
+&lt;p&gt;GitHub：&lt;a href="https://github.com/dofy/DBDock" rel="nofollow"&gt;https://github.com/dofy/DBDock&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;欢迎试用和提 issue。尤其想听听大家平时管理多环境数据库连接、跳板机和生产环境误操作时，最希望客户端帮忙解决什么问题？&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 做了一个纯前端 Minecraft AI 模组日志脱敏诊断器 + 离线 .jar/.mcaddon 静态校验脚本</title><link>https://www.v2ex.com/t/1260663#reply0</link><guid>tag:www.v2ex.com,2026-11-29:/t/1260663</guid><pubDate>Sun, 29 Nov 2026 01:56:41 +0000</pubDate><description>
+	&lt;p&gt;最近在帮玩 Minecraft AI 恐怖模组（Verity JE 6.0.0 / Bedrock 26.60）的朋友排障，发现两个挺普遍的问题：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;API Key 误泄露&lt;/strong&gt;：很多玩家把 &lt;code&gt;latest.log&lt;/code&gt; 或 Termux 里的 &lt;code&gt;.env&lt;/code&gt; 直接贴到 Discord / 论坛里求助，里面带了明文的 &lt;code&gt;gsk_&lt;/code&gt; / &lt;code&gt;sk-&lt;/code&gt; / Bearer Token；&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;第三方假镜像和版本混装&lt;/strong&gt;：Verity 实际上有三个作者完全不同的官方 CurseForge 项目（Java Forge 1.20.1 的 &lt;code&gt;1591438&lt;/code&gt;、基岩版 Utlover65 &lt;code&gt;1574632&lt;/code&gt;、基岩版 PnTMC &lt;code&gt;1575941&lt;/code&gt;），加上 6.0.0 默认 AI Provider 仍是 &lt;code&gt;OPENAI&lt;/code&gt;、基岩版 26.60 频发 WebSocket &lt;code&gt;34323&lt;/code&gt; 断开，新手非常容易踩坑。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;于是用 Astro 做了个纯静态、零后端的独立参考站和本地小工具（不托管任何模组文件，也不上传任何用户日志）：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;纯前端日志脱敏与报错诊断器&lt;/strong&gt;：粘贴报错或日志后先在浏览器本地用正则把 &lt;code&gt;gsk_&lt;/code&gt; / &lt;code&gt;sk-&lt;/code&gt; / &lt;code&gt;.env&lt;/code&gt; 密钥自动打码，再匹配 401 / 429 / Ollama 11434 / Forge Exit Code 1 / Bedrock 34323 的修复步骤：&lt;br/&gt;
+&lt;a href="https://veritymod.org/not-working/#instant-local-error--log-diagnoser" rel="nofollow"&gt;https://veritymod.org/not-working/#instant-local-error--log-diagnoser&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;本地 Ollama 显存适配计算器&lt;/strong&gt;（针对 Verity JE 6.0.0 原生直连本机 Ollama 11434，按 &lt;code&gt;granite4:micro&lt;/code&gt; 到 &lt;code&gt;qwen3.5:9b&lt;/code&gt; 目录估算与 Minecraft 同跑时的 VRAM 余量）：&lt;br/&gt;
+&lt;a href="https://veritymod.org/ollama-setup/#will-a-model-fit-alongside-minecraft" rel="nofollow"&gt;https://veritymod.org/ollama-setup/#will-a-model-fit-alongside-minecraft&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;简体中文双端区分与排障总览&lt;/strong&gt;：&lt;br/&gt;
+&lt;a href="https://veritymod.org/zh/verity-mod/" rel="nofollow"&gt;https://veritymod.org/zh/verity-mod/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;开源离线包静态校验 CLI（MIT / 零第三方依赖 Node.js 22+）&lt;/strong&gt;：不运行模组代码，直接读取 &lt;code&gt;.jar&lt;/code&gt; 的 &lt;code&gt;META-INF/mods.toml&lt;/code&gt;、&lt;code&gt;.mcaddon&lt;/code&gt; 的 &lt;code&gt;manifest.json&lt;/code&gt;、SHA-256 和外连域名信号：&lt;br/&gt;
+&lt;a href="https://github.com/liuyan-wjy/verity-mod-static-inspector" rel="nofollow"&gt;https://github.com/liuyan-wjy/verity-mod-static-inspector&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;纯静态托管在 Cloudflare Pages 上，欢迎各位 V 友拍砖，尤其是前端脱敏规则或静态包解析还有哪些边界情况可以补全。&lt;/p&gt;
+
+	</description></item><item><title>[Google Gemini] genimi 新号折扣刷出来</title><link>https://www.v2ex.com/t/1260662#reply0</link><guid>tag:www.v2ex.com,2026-11-29:/t/1260662</guid><pubDate>Sun, 29 Nov 2026 01:52:34 +0000</pubDate><description>
+	&lt;p&gt;上周新号 1.99 体验 1 个月忘记续费半价免费了，现在新号既没折扣也没法 app 订阅了，有啥限制吗？&lt;/p&gt;
+
+	</description></item><item><title>[Apple] iPhone 上小火箭里的节点不可用，在 WIN 电脑端却可用，这是为什么</title><link>https://www.v2ex.com/t/1260661#reply0</link><guid>tag:www.v2ex.com,2026-11-29:/t/1260661</guid><pubDate>Sun, 29 Nov 2026 01:52:16 +0000</pubDate><description>
+	&lt;p&gt;有在用 TAG 机场的没有，为什么在手机端的小火箭里所有的 US 节点打开谷歌都不开（ping 测速正常），其中 5X 家宽 2、5X 家宽 3 的节点 ping 不通。但是在 win 电脑端全部正常，这是为什么。是没装它的模块的原因么。看了下模块，似乎也只是 host 重定向。有大佬能看一下么。不爱装不懂的模块。&lt;br/&gt;
+另外除了 us 节点无法使用外，hk 节点在手机端正常使用。&lt;/p&gt;
+
+	</description></item><item><title>[推广] [LinkAGI] 补了 RikkaHub 安卓接入教程，新用户可领 5 元 API 额度</title><link>https://www.v2ex.com/t/1260660#reply0</link><guid>tag:www.v2ex.com,2026-11-29:/t/1260660</guid><pubDate>Sun, 29 Nov 2026 01:42:20 +0000</pubDate><description>
+	&lt;p&gt;我是 LinkAGI 的站长，这次把安卓手机的接入教程补上了。用 RikkaHub 接 DeepSeek，从添加提供商到聊天都配了截图，流式回复和连续对话已经跑通。&lt;/p&gt;
+&lt;p&gt;RikkaHub 是个开源的安卓 AI 聊天客户端。接上 LinkAGI 后，调用费用从站内余额扣，电脑和手机用同一个账户就行。&lt;/p&gt;
+&lt;p&gt;📱 &lt;strong&gt;图文教程&lt;/strong&gt;：&lt;a href="https://docs.linktoagi.com/#mobile" rel="nofollow"&gt;https://docs.linktoagi.com/#mobile&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="RikkaHub 通过 LinkAGI 调用 DeepSeek 的聊天截图" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://docs.linktoagi.com/assets/rikkahub-chat-20261126.webp"/&gt;&lt;/p&gt;
+&lt;p&gt;🎁 &lt;strong&gt;新用户 5 元体验额度&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;注册后进 QQ 群 &lt;strong&gt;342205412&lt;/strong&gt;，在本帖留个言，客服核对后加 &lt;strong&gt;5 元站内 API 额度&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;给 Codex 配 Key 的朋友，站内 Sale 组目前是 &lt;strong&gt;0.08 倍率&lt;/strong&gt;。手机教程用的是 DeepSeek 分组，创建 Key 时选对应的组。&lt;/p&gt;
+&lt;p&gt;站里也有消费抽奖：API 每累计消费满 &lt;strong&gt;20 元&lt;/strong&gt;能抽一次，入口在控制台「钱包」，最高 &lt;strong&gt;100 元站内额度&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;官网：&lt;a href="https://api.linktoagi.com" rel="nofollow"&gt;https://api.linktoagi.com&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="LinkAGI QQ 交流群二维码" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://16871233.github.io/linkagi-api-starter/assets/qq-group-compact-20261031.png"/&gt;&lt;/p&gt;
+&lt;p&gt;欢迎来领额度体验，也欢迎分享实际使用感受。&lt;/p&gt;
+
+	</description></item><item><title>[Google] 我感觉免费的 Gemini 蛮好用的么，为什么大家还要买收费版</title><link>https://www.v2ex.com/t/1260659#reply5</link><guid>tag:www.v2ex.com,2026-11-29:/t/1260659</guid><pubDate>Sun, 29 Nov 2026 01:26:29 +0000</pubDate><description>
+	
+	</description></item><item><title>[推广] 用两句常见英文邮件，看看打字时到底卡在哪个键</title><link>https://www.v2ex.com/t/1260658#reply0</link><guid>tag:www.v2ex.com,2026-11-29:/t/1260658</guid><pubDate>Sun, 29 Nov 2026 00:50:49 +0000</pubDate><description>
+	&lt;p&gt;之前在「分享创造」介绍过我做的网页打字工具 KeySprint。这次分享一个具体用法：拿两句平时真会写的英文，看看最容易打错的是单词、大小写，还是标点。&lt;/p&gt;
+&lt;p&gt;可以先拿这两句试一轮：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Thanks for the update. I'll send the revised draft by Friday.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;在 KeySprint 点「自定义文本」，把这段粘贴进去，语言选 English。第一遍按平时写邮件的速度打完，看看结果里的「易错字符」。第二遍只留意一个刚才常错的地方，例如 I'll 的撇号。下一轮换一句含有撇号的邮件用语，再看看会不会卡在同一个键。&lt;/p&gt;
+&lt;p&gt;同一段重打一遍会更熟。想知道问题是不是出在某个键上，换一句再测，比单看第二遍速度更有意思。用自己的邮件时，可以先删掉姓名、邮箱和项目名，留下有用的句式。&lt;/p&gt;
+&lt;p&gt;练习入口：&lt;a href="https://keysprint.kokoship.com/zh?utm_source=v2ex&amp;amp;utm_medium=community&amp;amp;utm_campaign=keysprint_custom_text" rel="nofollow"&gt;https://keysprint.kokoship.com/zh?utm_source=v2ex&amp;amp;utm_medium=community&amp;amp;utm_campaign=keysprint_custom_text&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;也想听听大家的反馈：练完一段之后，你会根据「易错字符」换材料继续练吗？还是更想看到这个字符是在句子哪一处打错的？&lt;/p&gt;
+
+	</description></item><item><title>[Claude] magpie 反代 Agent 顾虑</title><link>https://www.v2ex.com/t/1260657#reply3</link><guid>tag:www.v2ex.com,2026-11-29:/t/1260657</guid><pubDate>Sun, 29 Nov 2026 00:48:00 +0000</pubDate><description>
+	&lt;p&gt;看群友都在用 magpie 做反代，会不会被 Claude 封号？&lt;/p&gt;
+&lt;p&gt;之前有使用过一个开源的(忘记叫什么了)反代过 Codex，之后账号就被降智了，不知道是不是和反代有关。&lt;/p&gt;
+
+	</description></item><item><title>[问与答] AI 对你老家的社会/经济有什么影响/冲击吗？</title><link>https://www.v2ex.com/t/1260656#reply3</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260656</guid><pubDate>Sat, 28 Nov 2026 23:50:09 +0000</pubDate><description>
+	
+	</description></item><item><title>[搜索引擎优化] 大家的 seo 都是咋做的啊</title><link>https://www.v2ex.com/t/1260655#reply4</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260655</guid><pubDate>Sat, 28 Nov 2026 22:37:32 +0000</pubDate><description>
+	&lt;p&gt;seo 真的难&lt;/p&gt;
+&lt;p&gt;给自己 app 做了个网站，传说中的 web 端（其实是 seo 引流&lt;/p&gt;
+&lt;p&gt;结果我又错了，来的全是机器人。。&lt;/p&gt;
+&lt;p&gt;数据大概长这样：&lt;br/&gt;
+近 28 天 gsc 0 点击 😼❕&lt;br/&gt;
+近 3 个月 293 展示，0 点击&lt;br/&gt;
+谷歌抓了 8500 多页，8200 多页全卡在 已抓取-尚未编入索引&lt;br/&gt;
+cf 每天 0-2 个 pv，其中还包括我自己&lt;br/&gt;
+可喜的是，一天机器人 10 万-20 万请求&lt;br/&gt;
+很多都是无头爬虫，其次是 ai 爬虫：claudebot、gptbot、meta-externalagent、bytespider、amazonbot&lt;/p&gt;
+&lt;p&gt;7 月 tv time 停运，有个欧洲用户邮件说不能 tv time 导入，我才知道&lt;br/&gt;
+赶紧做个导入功能啊，赶紧加&lt;a href="https://showcal.tv/zh/tvtime" rel="nofollow"&gt;子页面&lt;/a&gt;啊，但是然而依然是，完美无水花&lt;/p&gt;
+&lt;p&gt;力竭了，有没有 seo 大佬指点一下？&lt;/p&gt;
+&lt;p&gt;这是&lt;a href="https://showcal.tv" rel="nofollow"&gt;网站&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[美酒与美食] 奥奇乐的 四川意大利面 太好吃了吧</title><link>https://www.v2ex.com/t/1260654#reply1</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260654</guid><pubDate>Sat, 28 Nov 2026 19:17:49 +0000</pubDate><description>
 	&lt;p&gt;意大利面对我来说,一直是寡淡无味的印象.&lt;br/&gt;
 但是这一款,真的就是把南朝鲜人动刀成南韩国人了&lt;br/&gt;
 一整个提味鲜香,味觉刺激程度不弱于康师傅任何一款快熟面&lt;/p&gt;
@@ -11,7 +102,7 @@
 &lt;p&gt;而且之前奥奇乐有过把打抛叶偷偷换成九层塔/罗勒的记录&lt;br/&gt;
 所以总体来说,还是一个需要挑选的品牌,不能闭眼买&lt;/p&gt;
 
-	</description></item><item><title>[分享创造] little singapura 19 世纪新加坡背景的 3D 贸易 rpg，全由 gemini 4 carbon 写成</title><link>https://www.v2ex.com/t/1260651#reply0</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260651</guid><pubDate>Sat, 28 Nov 2026 18:12:03 +0000</pubDate><description>
+	</description></item><item><title>[分享创造] little singapura 19 世纪新加坡背景的 3D 贸易 rpg，全由 gemini 4 carbon 写成</title><link>https://www.v2ex.com/t/1260651#reply1</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260651</guid><pubDate>Sat, 28 Nov 2026 18:12:03 +0000</pubDate><description>
 	&lt;p&gt;我做了一个 19 世纪新加坡背景的 3D 贸易 rpg，从头到尾都是 gemini 4 carbon（high 档）写的，我一行代码都没手改&lt;/p&gt;
 &lt;p&gt;你扮演年轻的学徒商人 aero，从驳船码头出发，手里有 500 海峡银元，一辆红色的 roadster 自行车，还有 24 公斤的负重上限&lt;/p&gt;
 &lt;p&gt;驳船码头，新港码头和樟宜甘榜码头会按实时时刻表来船，飞剪船，中国帆船和武吉斯纵帆船靠岸，你直接按货单批发进货&lt;/p&gt;
@@ -51,13 +142,13 @@
 &lt;p&gt;也想问问用这几款工具的朋友：你上一次想从手机接回电脑上的任务，是想看看跑完没有，还是有一句话得赶紧补上？&lt;/p&gt;
 &lt;p&gt;&lt;img alt="CX 远程助手：在电脑和手机上查看同一个任务" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://cx.certbotx.cn/site-screen-relay.webp"/&gt;&lt;/p&gt;
 
-	</description></item><item><title>[问与答] 几个月没关注，GPT 已经跟国模坐一桌了吗？</title><link>https://www.v2ex.com/t/1260648#reply5</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260648</guid><pubDate>Sat, 28 Nov 2026 17:16:17 +0000</pubDate><description>
+	</description></item><item><title>[问与答] 几个月没关注，GPT 已经跟国模坐一桌了吗？</title><link>https://www.v2ex.com/t/1260648#reply10</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260648</guid><pubDate>Sat, 28 Nov 2026 17:16:17 +0000</pubDate><description>
 	&lt;p&gt;今天看到大家的讨论，有不少人的意思是 GPT 已经不行了，这是真的假的？我一直开着 Pro 100 刀在用。如果真的不行了，除了 Claude 以外，现在的平替方案是啥？&lt;/p&gt;
 
-	</description></item><item><title>[Google Gemini] Antigravity pro 额度消耗很快</title><link>https://www.v2ex.com/t/1260647#reply0</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260647</guid><pubDate>Sat, 28 Nov 2026 17:07:32 +0000</pubDate><description>
+	</description></item><item><title>[Google Gemini] Antigravity pro 额度消耗很快</title><link>https://www.v2ex.com/t/1260647#reply1</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260647</guid><pubDate>Sat, 28 Nov 2026 17:07:32 +0000</pubDate><description>
 	&lt;p&gt;使用了 1 天半 Neon 模型，周额度就没了，，，，，x 上我看说自定义子代理的配额消耗调高到了普通模式的 4 倍，，，，这唉，，，，&lt;/p&gt;
 
-	</description></item><item><title>[咖啡] 大哥们 有没有连锁咖啡的单品推荐</title><link>https://www.v2ex.com/t/1260644#reply2</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260644</guid><pubDate>Sat, 28 Nov 2026 15:42:05 +0000</pubDate><description>
+	</description></item><item><title>[咖啡] 大哥们 有没有连锁咖啡的单品推荐</title><link>https://www.v2ex.com/t/1260644#reply4</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260644</guid><pubDate>Sat, 28 Nov 2026 15:42:05 +0000</pubDate><description>
 	&lt;p&gt;最近上早班了，早上得一杯咖啡提神。&lt;br/&gt;
 年龄大了，不想喝复合口味的，就想喝点纯咖不加糖奶的。&lt;br/&gt;
 目前有三款喜欢的：肯德基冰美式，麦当劳冷萃冰咖，星巴克冷萃。想尝尝其他的。&lt;/p&gt;
@@ -80,7 +171,7 @@
 &lt;p&gt;打开 &lt;a href="https://viddit.ai" rel="nofollow"&gt;photo to video ai&lt;/a&gt; 页面，选择「Image to Video」，上传一张图片，再写一句具体的动作描述，例如“风吹动草地，镜头缓慢向右移动，能听到轻微风声”。之后选择模型、时长和分辨率，确认积分消耗后生成即可。&lt;/p&gt;
 &lt;p&gt;如果愿意试试，欢迎告诉我你用了什么类型的图片、选了哪个模型，以及哪里不顺手。我会继续改进。&lt;/p&gt;
 
-	</description></item><item><title>[分享发现] [站长自荐] 做了个免费浏览器游戏站 XEROSH：赛车、地牢、双人对战，打开就能玩</title><link>https://www.v2ex.com/t/1260640#reply1</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260640</guid><pubDate>Sat, 28 Nov 2026 15:01:01 +0000</pubDate><description>
+	</description></item><item><title>[分享发现] [站长自荐] 做了个免费浏览器游戏站 XEROSH：赛车、地牢、双人对战，打开就能玩</title><link>https://www.v2ex.com/t/1260640#reply3</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260640</guid><pubDate>Sat, 28 Nov 2026 15:01:01 +0000</pubDate><description>
 	&lt;p&gt;大家好，我是 XEROSH（星入幻境）的站长，来分享一下自己在做的独立小游戏网站。&lt;/p&gt;
 &lt;p&gt;地址：&lt;strong&gt;&lt;a href="https://www.xrhshui.com/" rel="nofollow"&gt;https://www.xrhshui.com/&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;中文入口：&lt;strong&gt;&lt;a href="https://www.xrhshui.com/zh/" rel="nofollow"&gt;https://www.xrhshui.com/zh/&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
@@ -198,7 +289,7 @@ Prompt Caching（前缀缓存）依赖具体模型的权重和中间计算状态
 	&lt;p&gt;也是活久见了，这几天可能是梯子原因 GitHub 掉登录了一直是 Two-factor authentication failed. &lt;/p&gt;
 &lt;p&gt;今天突然用 recovery code 登录上去了，正常用了 minutes，登出了，我继续登录，提示用户名或密码不正确，&lt;a href="http://无痕模式访问个人主页GitHub.com/xxx" rel="nofollow"&gt;无痕模式访问个人主页GitHub.com/xxx&lt;/a&gt; 这种的，直接 page not found ，吓人，赶紧让 ai 写申诉信，走表单 &lt;a href="https://support.github.com/contact/cannot_sign_in" rel="nofollow"&gt;https://support.github.com/contact/cannot_sign_in&lt;/a&gt;  还有 &lt;a href="mailto:support@github.com"&gt;support@github.com&lt;/a&gt;&lt;/p&gt;
 
-	</description></item><item><title>[OpenAI] 最近的 Codex 是不是越来越容易失焦：没规划、丢上下文，越改越偏？</title><link>https://www.v2ex.com/t/1260636#reply5</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260636</guid><pubDate>Sat, 28 Nov 2026 14:37:34 +0000</pubDate><description>
+	</description></item><item><title>[OpenAI] 最近的 Codex 是不是越来越容易失焦：没规划、丢上下文，越改越偏？</title><link>https://www.v2ex.com/t/1260636#reply12</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260636</guid><pubDate>Sat, 28 Nov 2026 14:37:34 +0000</pubDate><description>
 	&lt;p&gt;最近的 codex 经常出现这种情况，是吗？&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;没有整体规划&lt;/li&gt;
@@ -255,11 +346,11 @@ Prompt Caching（前缀缓存）依赖具体模型的权重和中间计算状态
 &lt;/ul&gt;
 &lt;p&gt;欢迎各位在国产 ROM（HyperOS / ColorOS / OriginOS / One UI / Pixel 原生）上实测一下底部导航栏适配、离线模型内存表现以及 Bitwarden/1Password 内联填充体验，有任何槽点或 Bug 欢迎直接回帖或提 Issue。&lt;/p&gt;
 
-	</description></item><item><title>[Google Gemini] Gemini 要变成下一个严厉限制国人的模型？</title><link>https://www.v2ex.com/t/1260634#reply2</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260634</guid><pubDate>Sat, 28 Nov 2026 14:35:29 +0000</pubDate><description>
+	</description></item><item><title>[Google Gemini] Gemini 要变成下一个严厉限制国人的模型？</title><link>https://www.v2ex.com/t/1260634#reply6</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260634</guid><pubDate>Sat, 28 Nov 2026 14:35:29 +0000</pubDate><description>
 	&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.ibb.co/S70JGmWn/abc.jpg"/&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://x.com/thevxst/status/2126295128532771021" rel="nofollow"&gt;https://x.com/thevxst/status/2126295128532771021&lt;/a&gt; （已锁推）&lt;/p&gt;
 
-	</description></item><item><title>[Apple] 相册的搜索功能真是糟糕</title><link>https://www.v2ex.com/t/1260632#reply2</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260632</guid><pubDate>Sat, 28 Nov 2026 14:24:37 +0000</pubDate><description>
+	</description></item><item><title>[Apple] 相册的搜索功能真是糟糕</title><link>https://www.v2ex.com/t/1260632#reply3</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260632</guid><pubDate>Sat, 28 Nov 2026 14:24:37 +0000</pubDate><description>
 	&lt;p&gt;我平时喜欢把可能会用到的照片备注，以前搜索都是把备注的优先搜出来，现在可能是为了彰显 AI 能力吗，出来的都是照片内的文字匹配或者内容相关，糟糕！！&lt;/p&gt;
 
 	</description></item><item><title>[程序员] AI 是如何操作电脑和浏览器的？</title><link>https://www.v2ex.com/t/1260631#reply9</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260631</guid><pubDate>Sat, 28 Nov 2026 14:10:34 +0000</pubDate><description>
@@ -336,13 +427,13 @@ tts 广播&lt;br/&gt;
 &lt;p&gt;总之, 这个项目可能算我跨界最大的了, 属于那种没有 AI 可能永远不会碰的项目&lt;br/&gt;
 可能这就是 AI 的价值所在把&lt;/p&gt;
 
-	</description></item><item><title>[Google Gemini] 不要被 Google Gemini 年会员勾引你，还是$4.99/月比较香！</title><link>https://www.v2ex.com/t/1260626#reply1</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260626</guid><pubDate>Sat, 28 Nov 2026 13:42:50 +0000</pubDate><description>
+	</description></item><item><title>[Google Gemini] 不要被 Google Gemini 年会员勾引你，还是$4.99/月比较香！</title><link>https://www.v2ex.com/t/1260626#reply3</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260626</guid><pubDate>Sat, 28 Nov 2026 13:42:50 +0000</pubDate><description>
 	&lt;p&gt;对于 Google Gemini 我觉得还是不要着急下手$99.99/年，先用$4.99/月尝尝鲜，毕竟 3 个月后，Ai 可能又是另一番景象，谁也不知道谁家在憋大招，说不定 Google 以后一样拉，GPT 会有新模型赶超，或者哪一天 DeepSeek 会更香。&lt;/p&gt;
 &lt;p&gt;当然，目前 Gemini 确实是好用，Codex 已经完全不碰了，账号也不再续费了。&lt;/p&gt;
 &lt;p&gt;按月付费始终是比较「弹性」的选择。&lt;/p&gt;
 &lt;p&gt;&lt;img alt="image" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://p3.ssl.qhimg.com/t11b673bcd66a658c2c049d4e1d.png"/&gt;&lt;/p&gt;
 
-	</description></item><item><title>[程序员] 买了 gemini pro 年会员，我后悔了。</title><link>https://www.v2ex.com/t/1260623#reply27</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260623</guid><pubDate>Sat, 28 Nov 2026 13:21:00 +0000</pubDate><description>
+	</description></item><item><title>[程序员] 买了 gemini pro 年会员，我后悔了。</title><link>https://www.v2ex.com/t/1260623#reply28</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260623</guid><pubDate>Sat, 28 Nov 2026 13:21:00 +0000</pubDate><description>
 	&lt;p&gt;受到了一些评分账号的诱惑开通的，然后又受到了黑色星期五的促销诱惑。&lt;br/&gt;
 现在我后悔了，还是 gpt 和 claude 好用。&lt;/p&gt;
 
@@ -351,7 +442,7 @@ tts 广播&lt;br/&gt;
 &lt;p&gt;文章稍微有点长，6000 字左右，不过 99% 以上都是手工写作，只是让 Claude 给修正了一些错字和语句。有点人工写作的粗粝，读起来可能没有 AI 文章那种光滑和套路。&lt;/p&gt;
 &lt;p&gt;另外，我前段时间做了一个社交化的 RSS 网站 &lt;a href="https://telaread.com/" rel="nofollow"&gt;telaread.com&lt;/a&gt;，如果你喜欢读博客或写博客，欢迎加入。目前还是邀请加入状态，可以使用专属邀请码 V2EX 注册体验。&lt;/p&gt;
 
-	</description></item><item><title>[Claude] 一直用 claude 的网页免费版，今天也被封了</title><link>https://www.v2ex.com/t/1260620#reply1</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260620</guid><pubDate>Sat, 28 Nov 2026 12:54:36 +0000</pubDate><description>
+	</description></item><item><title>[Claude] 一直用 claude 的网页免费版，今天也被封了</title><link>https://www.v2ex.com/t/1260620#reply2</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260620</guid><pubDate>Sat, 28 Nov 2026 12:54:36 +0000</pubDate><description>
 	&lt;p&gt;&lt;a href="https://i.imgur.com/ISP7WTS.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/ISP7WTS.png"/&gt;&lt;/a&gt;&lt;/p&gt;
 
 	</description></item><item><title>[程序员] 一点想法：什么是开发者</title><link>https://www.v2ex.com/t/1260617#reply1</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260617</guid><pubDate>Sat, 28 Nov 2026 12:45:47 +0000</pubDate><description>
@@ -362,7 +453,7 @@ tts 广播&lt;br/&gt;
 &lt;p&gt;所以职业的软件开发者会少，但是顺手开发软件的人会多。&lt;/p&gt;
 &lt;p&gt;比如以前需要很多算盘手做计算，现在有个电脑和手机就能计算。&lt;/p&gt;
 
-	</description></item><item><title>[机场] 有没有比较稳定的日本节点的机场？</title><link>https://www.v2ex.com/t/1260616#reply7</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260616</guid><pubDate>Sat, 28 Nov 2026 12:42:36 +0000</pubDate><description>
+	</description></item><item><title>[机场] 有没有比较稳定的日本节点的机场？</title><link>https://www.v2ex.com/t/1260616#reply9</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260616</guid><pubDate>Sat, 28 Nov 2026 12:42:36 +0000</pubDate><description>
 	&lt;p&gt;由于你懂的原因，我一直在使用日本节点，现在用的的机场虽然有 40 多个节点，但日本节点只有 3 个，而且经常出问题，有没有专做日本的机场或者日本节点比较稳定快速的机场推荐一下？&lt;/p&gt;
 
 	</description></item><item><title>[酷工作] 阿里云智能-全球战略伙伴部-开发工程师招聘</title><link>https://www.v2ex.com/t/1260615#reply0</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260615</guid><pubDate>Sat, 28 Nov 2026 12:40:41 +0000</pubDate><description>
@@ -444,7 +535,7 @@ S2AE-F-D60FD0D2533D6E1580BC12358831B93D&lt;/p&gt;
 &lt;p&gt;&lt;img alt="093_项目章程 PPT 模板_p08" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/showerberich/editable-ppt-materials/main/materials/_showcase/s029.jpg"/&gt;&lt;br/&gt;
 &lt;img alt="143_商务汇报 PPT 模板_p05" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/showerberich/editable-ppt-materials/main/materials/_showcase/s032.jpg"/&gt;&lt;/p&gt;
 
-	</description></item><item><title>[iOS] 每一次让 AI 生成的软件界面实在太丑，麻烦各位老师教教我</title><link>https://www.v2ex.com/t/1260607#reply5</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260607</guid><pubDate>Sat, 28 Nov 2026 12:01:35 +0000</pubDate><description>
+	</description></item><item><title>[iOS] 每一次让 AI 生成的软件界面实在太丑，麻烦各位老师教教我</title><link>https://www.v2ex.com/t/1260607#reply6</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260607</guid><pubDate>Sat, 28 Nov 2026 12:01:35 +0000</pubDate><description>
 	&lt;p&gt;最近自己开始 vibe coding ，使用 codex 和 Grok Bot，但是界面样式都感觉一样，界面很朴实无华，请各位老师教教我要怎么弄，谢谢各位了！&lt;/p&gt;
 
 	</description></item><item><title>[程序员] Antigravity 订阅被取消了 日区</title><link>https://www.v2ex.com/t/1260606#reply7</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260606</guid><pubDate>Sat, 28 Nov 2026 11:52:58 +0000</pubDate><description>
@@ -576,100 +667,13 @@ S2AE-F-D60FD0D2533D6E1580BC12358831B93D&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;仓库自带天气、Google Translate、Steam Games 插件。插件是可选扩展；文件搜索现为 Rust 内置引擎，正常使用不依赖旧 Everything 插件。&lt;/p&gt;
 
-	</description></item><item><title>[问与答] TG 一直收不到验证码是什么情况？大佬们有解决方法嘛</title><link>https://www.v2ex.com/t/1260595#reply6</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260595</guid><pubDate>Sat, 28 Nov 2026 10:24:03 +0000</pubDate><description>
+	</description></item><item><title>[问与答] TG 一直收不到验证码是什么情况？大佬们有解决方法嘛</title><link>https://www.v2ex.com/t/1260595#reply8</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260595</guid><pubDate>Sat, 28 Nov 2026 10:24:03 +0000</pubDate><description>
 	&lt;p&gt;+86 一直收不到验证码&lt;/p&gt;
 
-	</description></item><item><title>[程序员] 开源大模型为什么不发起对话记录共享活动?</title><link>https://www.v2ex.com/t/1260593#reply7</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260593</guid><pubDate>Sat, 28 Nov 2026 09:47:46 +0000</pubDate><description>
+	</description></item><item><title>[程序员] 开源大模型为什么不发起对话记录共享活动?</title><link>https://www.v2ex.com/t/1260593#reply10</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260593</guid><pubDate>Sat, 28 Nov 2026 09:47:46 +0000</pubDate><description>
 	&lt;p&gt;现在完全是为爱发电.我们部署了一套本地大模型,心怀感激,希望开源大模型有更好的发展...唯一能贡献的就是官网充点 api..如果能够发起一个自愿上传记录的活动,估计不需要蒸馏也能对语料有很大的帮助&lt;/p&gt;
 
 	</description></item><item><title>[AI Agent 智能体] 大家有什么模型套餐推荐吗?</title><link>https://www.v2ex.com/t/1260592#reply2</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260592</guid><pubDate>Sat, 28 Nov 2026 09:47:39 +0000</pubDate><description>
 	&lt;p&gt;大家目前用的都是什么套餐啊,我目前用的 gpt 的 plus 但是五小时限制之后就没的干了,想着再买个套餐大家有推荐吗,&lt;/p&gt;
-
-	</description></item><item><title>[程序员] Codex 还有 3 次重置，明天订阅到期不再续订，三次重置用不完怎么办？</title><link>https://www.v2ex.com/t/1260591#reply12</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260591</guid><pubDate>Sat, 28 Nov 2026 09:39:26 +0000</pubDate><description>
-	&lt;p&gt;这个月玩魔兽，没有折腾代码，100 刀的订阅明天到期，不再准备续订 GPT，换了 Gemini 。还有 3 次重置怎么办？&lt;/p&gt;
-&lt;p&gt;完全重置&lt;br/&gt;
-将于 12 月 2 日 GMT+8 06:53 到期&lt;/p&gt;
-&lt;p&gt;完全重置&lt;br/&gt;
-将于 12 月 13 日 GMT+8 06:50 到期&lt;/p&gt;
-&lt;p&gt;完全重置&lt;br/&gt;
-将于 12 月 26 日 GMT+8 14:21 到期&lt;/p&gt;
-
-	</description></item><item><title>[程序员] 对于设计型开发，决定好技术栈的标准只有一个</title><link>https://www.v2ex.com/t/1260590#reply0</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260590</guid><pubDate>Sat, 28 Nov 2026 09:28:00 +0000</pubDate><description>
-	&lt;p&gt;就是单次迭代-&amp;gt;反馈 loop 的时间。&lt;/p&gt;
-
-	</description></item><item><title>[VPS] DMIT 又一次调整了 Pro 和 EB 的价格，都在涨价，这机荒什么时候是个头</title><link>https://www.v2ex.com/t/1260589#reply2</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260589</guid><pubDate>Sat, 28 Nov 2026 09:27:58 +0000</pubDate><description>
-	&lt;p&gt;原来最低配的 10.9 刀/月的洛杉矶 AS3 tiny，现在 11.9 刀（Pro 和 EB）&lt;/p&gt;
-&lt;p&gt;原来最低配的 21.9 刀/月的日本 AS3 tiny，现在 29.9 刀（Pro）&lt;/p&gt;
-&lt;p&gt;AN4 和 AN5 的机器也在涨价,太疯狂了&lt;/p&gt;
-&lt;p&gt;关键是还没货，销售说下个月补，有需要补货通知的，可以关注一下&lt;a href="https://stock.vpszdm.com" rel="nofollow"&gt;补货监控&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;我发现之前买的机器，相对于现在的价格而言，就是特价机，所以今年性价比最高的机器就是 &lt;strong&gt;续费&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;今年黑五也没特价机，racknerd ccs 这些往年无优化的非线路机，今年价格都是高攀不起的，这机荒什么时候是个头&lt;/p&gt;
-
-	</description></item><item><title>[Android] 红米平板 SE 系统版本 2.0.209 还能解锁 BL 吗</title><link>https://www.v2ex.com/t/1260588#reply4</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260588</guid><pubDate>Sat, 28 Nov 2026 09:21:02 +0000</pubDate><description>
-	
-	</description></item><item><title>[分享创造] 用纯原生 HTML/CSS/JS 做了一个免费无广告的「猫咪数独」逻辑解谜网页游戏（310 关唯一解 + 15 只手绘猫）</title><link>https://www.v2ex.com/t/1260587#reply0</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260587</guid><pubDate>Sat, 28 Nov 2026 09:15:46 +0000</pubDate><description>
-	&lt;p&gt;平时很喜欢 LinkedIn Queens / Star Battle 那种不用算数字、纯靠行列和色块空间排除的逻辑谜题，但每天只有一关玩不过瘾，于是用零框架原生 HTML/CSS/JS 做了个猫咪主题网页小游戏，刚补完简体中文版，欢迎大家摸鱼试玩并拍砖：&lt;/p&gt;
-&lt;p&gt;在线试玩（中文）：&lt;a href="https://catsudoku.org/zh/" rel="nofollow"&gt;https://catsudoku.org/zh/&lt;/a&gt;&lt;br/&gt;
-英文原版：&lt;a href="https://catsudoku.org/" rel="nofollow"&gt;https://catsudoku.org/&lt;/a&gt;&lt;br/&gt;
-玩法图解（含普通第 1 关零猜谜第一步推导）：&lt;a href="https://catsudoku.org/zh/how-to-play/" rel="nofollow"&gt;https://catsudoku.org/zh/how-to-play/&lt;/a&gt;&lt;/p&gt;
-&lt;h3&gt;核心规则（10 秒上手）&lt;/h3&gt;
-&lt;p&gt;不是填 1–9 的传统数字数独，而是猫咪放置逻辑棋盘：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;每行、每列、每个彩色拼布区域各放恰好 1 只小猫；&lt;/li&gt;
-&lt;li&gt;任意两只小猫不能相邻（包括斜对角 8 邻域）。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h3&gt;几个自己打磨得比较在意的小细节&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;310 道原创唯一解关卡&lt;/strong&gt;：用固定种子生成器和求解器校验了所有棋盘的色块连通性与唯一解，不靠蒙。包含普通 6×6（50 关）、困难 8×8（144 关）、大师 9×9（116 关，无起始猫）。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;零框架、无广告、免登录&lt;/strong&gt;：没有横幅也没有弹窗广告，首屏直出可玩，浏览器 &lt;code&gt;localStorage&lt;/code&gt; 自动保存最近 24 盘进度与通关记录。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;顺手的排除交互&lt;/strong&gt;：桌面端在「放猫」模式下直接&lt;strong&gt;右键&lt;/strong&gt;就能标/消 &lt;code&gt;×&lt;/code&gt; 排除草稿；手机端切到「× 排除」支持按住拖动连标。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;15 只原创手绘 SVG 小猫图鉴&lt;/strong&gt;：通关会陆续收养不同品种的小猫（奶牛、黑猫、三花、狸花、缅因、无毛猫、招财猫等），点击棋盘上方趴着的小猫摸头会撒娇叫一声。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;欢迎大家试试普通第 1 关或直接挑战困难/大师模式，如果觉得哪里交互别扭、难度坡度不合适或手机适配有问题，直接留言告诉我，持续打磨！&lt;/p&gt;
-
-	</description></item><item><title>[推广] antigravity 今天重置了吗</title><link>https://www.v2ex.com/t/1260586#reply0</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260586</guid><pubDate>Sat, 28 Nov 2026 09:07:43 +0000</pubDate><description>
-	&lt;p&gt;antigravtity 会不会学 codex，时不时搞搞重置？&lt;br/&gt;
-做个跟踪器&lt;br/&gt;
-&lt;a href="https://geminireset.dev/" rel="nofollow"&gt;https://geminireset.dev/&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[问与答] tiktok 登录注册问题</title><link>https://www.v2ex.com/t/1260585#reply2</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260585</guid><pubDate>Sat, 28 Nov 2026 08:56:06 +0000</pubDate><description>
-	&lt;p&gt;tiktok 注册问题&lt;br/&gt;
-ios 版 弹窗 网络连接不稳定&lt;br/&gt;
-谁遇见过 有办法吗?&lt;/p&gt;
-
-	</description></item><item><title>[程序员] 指纹浏览器这个词是什么时候开始出现的? 好奇怪的叫法</title><link>https://www.v2ex.com/t/1260584#reply29</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260584</guid><pubDate>Sat, 28 Nov 2026 08:41:57 +0000</pubDate><description>
-	&lt;p&gt;正常不应该是叫反指纹或者反追踪, 或者什么隔离之类的吗? &lt;/p&gt;
-&lt;p&gt;怎么搞下来指纹浏览器是避免被指纹追踪的..&lt;br/&gt;
-好奇怪的叫法&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 分享一个开源磁盘清理、文件搜索工具</title><link>https://www.v2ex.com/t/1260583#reply0</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260583</guid><pubDate>Sat, 28 Nov 2026 08:36:18 +0000</pubDate><description>
-	&lt;p&gt;最近 mac 磁盘告急，尝试了一些清理工具例如 Mole，Radix 等，或多或少都有些问题&lt;br/&gt;
-最头疼的是微信/企业微信这类软件，长期、大量的群文件在磁盘上链接深、分布乱，关键是里面还混杂着我需要保留的文件，因此诞生了这个小工具，扩展了 find 的语法与易用性，解决大量文件扫描的性能问题，可以创建持久化索引，配合 mac 上优秀的 quick look（就是在 finder 下按下空格快速预览的功能）解决了清理或者是整理此类文件的难题。&lt;/p&gt;
-&lt;p&gt;工作流很纯粹：查找、预览、选择、清理、收集&lt;br/&gt;
-所有的决策都是你根据 quick look 预览来的，你明确知道删除了哪些。&lt;/p&gt;
-&lt;p&gt;后续会暴露给 agent 一些能力帮助写 query，但是最终的决策还是你自己来&lt;/p&gt;
-&lt;p&gt;另外还顺带发现了 dsh 产生的几十 GiB 垃圾这个规则还在集成&lt;/p&gt;
-&lt;p&gt;让软件、Agent 产生的垃圾无处遁形，让有价值的文件一直被记得。&lt;/p&gt;
-&lt;p&gt;快速清理企微的指令：findo -q rule:wework&lt;/p&gt;
-&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://github.com/ygcaicn/findo/blob/main/docs/assets/banner.svg"/&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://github.com/ygcaicn/findo" rel="nofollow"&gt;https://github.com/ygcaicn/findo&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[酷工作] 具身模型算法研究员-世界模型，地点北京</title><link>https://www.v2ex.com/t/1260582#reply0</link><guid>tag:www.v2ex.com,2026-11-28:/t/1260582</guid><pubDate>Sat, 28 Nov 2026 08:35:25 +0000</pubDate><description>
-	&lt;p&gt;职位描述&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;聚焦下一代具身智能模型与技术范式，负责全模态世界模型（Omnimodal World Model）的架构设计、训练方法与算法迭代，探索语言、视觉、动作、触觉等多模态信息的统一建模与跨模态对齐，构建能够理解物理世界、预测行动结果并进行任务规划的机器人基础模型。&lt;/li&gt;
-&lt;li&gt;推进世界模型在物理场景理解、未来状态预测、动作生成、交互结果模拟等方向的技术攻关，重点突破动作表示、时序预测及长程任务规划难题；面向双臂系统、轮式人形、全尺寸人形机器人及灵巧手等高自由度系统，构建统一的动作表示与数据体系。&lt;/li&gt;
-&lt;li&gt;主导强化学习算法研究与设计，探索世界模型驱动的 RL 框架，利用环境动态进行想象式规划与策略优化；研究模仿学习与强化学习的混合训练范式，解决真实机器人操作中的泛化性、动态交互与精细操作决策难题。&lt;/li&gt;
-&lt;li&gt;持续跟踪多模态大模型、视频生成、具身智能、机器人学习等前沿方向，主导技术预研，在顶级会议与期刊发表高水平论文，建立技术影响力。&lt;br/&gt;
-职位要求&lt;/li&gt;
-&lt;li&gt;人工智能、计算机科学、机器人学、自动化等相关专业硕士及以上学历，博士优先；在具身智能、多模态大模型或世界模型领域有扎实的研究积累与突出的科研敏锐度。&lt;/li&gt;
-&lt;li&gt;在顶级会议或期刊（如 NeurIPS、ICML、ICLR、CVPR、ICCV、ECCV、CoRL、RSS、ICRA 等）以第一作者或核心贡献者发表过高质量论文，或作为核心成员参与过有影响力的开源项目。&lt;/li&gt;
-&lt;li&gt;深入掌握多模态大模型、视频生成、世界模型、VLA、模仿学习、强化学习、机器人学习等至少一个方向的技术体系；对 Transformer、Diffusion Models 等基础模型架构有深刻理解；在强化学习方向有丰富的实战经验，熟悉 PPO、SAC、TD3 等主流算法，对奖励设计与策略优化有深入认识。&lt;/li&gt;
-&lt;li&gt;理解真实机器人系统中的感知、动作、时序决策与跨场景泛化问题，精通 Python 及 PyTorch 框架，熟悉 Isaac Sim、MuJoCo、ManiSkill 等物理仿真平台，具备真机遥操作数据采集经验；有人形机器人、灵巧手或触觉传感器实际使用经验者优先。&lt;/li&gt;
-&lt;li&gt;具备优秀的英文文献阅读与技术判断能力，自驱力强，乐于在不确定性高、挑战性强的研究方向上独立探索；能够主导从问题定义、算法设计到真实环境验证的完整研究链路。&lt;/li&gt;
-&lt;li&gt;加分项：具备 VLA 与世界模型联合训练的研究经历；参与过多模态大模型、视频生成模型或机器人基础模型的完整研发流程；熟悉大规模分布式训练、数据工程或模型推理优化。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;微信：fancyfrees&lt;br/&gt;
-邮箱：&lt;a href="mailto:fancyfrees@yeah.net"&gt;fancyfrees@yeah.net&lt;/a&gt;&lt;/p&gt;
 
 	</description></item></channel></rss>
