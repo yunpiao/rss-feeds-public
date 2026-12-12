@@ -12,7 +12,7 @@
 	<atom:link href="https://www.technologyreview.com/feed/" rel="self" type="application/rss+xml" />
 	<link>https://www.technologyreview.com</link>
 	<description></description>
-	<lastBuildDate>Thu, 10 Dec 2026 20:38:56 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 11 Dec 2026 18:23:07 +0000</lastBuildDate>
 	<language>en-US</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -28,6 +28,477 @@
 	<height>32</height>
 </image> 
 <site xmlns="com-wordpress:feed-additions:1">172986898</site>	<item>
+		<title>Why dim software factories are the way forward</title>
+		<link>https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/</link>
+		
+		<dc:creator><![CDATA[Tariq Shaukat]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 18:23:07 +0000</pubDate>
+				<category><![CDATA[Artificial intelligence]]></category>
+		<category><![CDATA[sponsored]]></category>
+		<guid isPermaLink="false">https://www.technologyreview.com/?p=1152208</guid>
+
+					<description><![CDATA[In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling&#8230;]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling across the seams of a car body without catching.</p>
+
+
+
+<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="1200" height="675" src="https://wp.technologyreview.com/wp-content/uploads/2026/12/iStock-1026914886.jpg?w=840" alt="" class="wp-image-1152213" srcset="https://wp.technologyreview.com/wp-content/uploads/2026/12/iStock-1026914886.jpg 1200w, https://wp.technologyreview.com/wp-content/uploads/2026/12/iStock-1026914886.jpg?resize=300,169 300w, https://wp.technologyreview.com/wp-content/uploads/2026/12/iStock-1026914886.jpg?resize=768,432 768w" sizes="(max-width: 1200px) 100vw, 1200px" /></figure>
+
+
+
+<p class="wp-block-paragraph">The ad heralded a shift: Toyota wasn’t simply building in a better inspection at the end of the line. It had overhauled its entire factory system, moving from building for volume and fixing what broke to getting it right the first time, with no rework required. Quality wasn’t a tax on speed; it was the source of it.</p>
+
+
+
+<p class="wp-block-paragraph">Software is facing similar challenges with coding agents. A <a href="https://www.nber.org/system/files/working_papers/w35275/revisions/w35275.rev0.pdf">study published by the National Bureau of Economic Research</a> found that after developers adopted autonomous agents, lines of code rose 2,450% while releases rose just 30%. We’ve gotten very good at producing code with AI, but haven’t figured out how to ship it with confidence.</p>
+
+
+
+<p class="wp-block-paragraph">A typical response to ensuring code is ready to ship is having a “human in the loop” to check it. Many business leaders I talk to still require a human to review every line of code, and some regulations mandate it. But when AI agents create 10 or 100 times the code, reviewers can’t read everything, and they start deferring to AI to check it for them. In <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646">Wharton research</a>, participants followed AI’s advice 93% of the time when it was right and still followed it 80% of the time when it was wrong. Human review alone can’t be the safety net.</p>
+
+
+
+<p class="wp-block-paragraph">Engineer <a href="https://addyo.substack.com/p/software-factories-light-and-dark">Addy Osmani describes</a> two ends of a spectrum. In what’s known as a light factory, people stay in the loop and review the work, which slows everything down and doesn&#8217;t hold up at agent volume. In a dark factory, agents ship code that nobody reads, which can be a serious concern in regulated industries.</p>
+
+
+
+<p class="wp-block-paragraph">While only <a href="http://sonarsource.com/blog/state-of-code-developer-survey-report-2027/?utm_medium=display&amp;utm_source=MIT&amp;utm_campaign=ss-awesome-campaign26&amp;utm_content=paideditorial&amp;utm_term=ww-all-x&amp;s_category=Paid&amp;s_source=Paid%20Display&amp;s_origin=MIT">5% of developers</a> and engineering managers use agentic software factories today, 34% expect their teams to adopt them within a year. Most of those teams will end up building what I call a “dim” factory: people are involved at the key stages, where they can make a difference, and quality is engineered into everything else. This design scales with agents and still leaves someone accountable for what ships.</p>
+
+
+
+<p class="wp-block-paragraph">Toyota’s factory floor had another practice that carries over: anyone could stop the line. A worker who spotted a problem could pull a cord and halt production. It looked expensive, but it actually made the factory faster, because a defect caught at its station never compounded at the next one.</p>
+
+
+
+<p class="wp-block-paragraph">Agents need this practice even more than people do. They don’t hesitate and they don’t get tired, so they keep building on whatever came before, and small errors pile up. Short benchmark tasks hide this problem, which is why a <a href="https://www.rameznaam.com/p/the-most-important-charts-in-ai-are/comments?utm_source=post&amp;utm_medium=web&amp;triedRedirect=true">recent analysis</a> found that benchmarks overstate how well agents perform on real-world codebases by 20x or more. Because errors build on one another, the line has to stop the moment an error is introduced, instead of at the end of the process. We can’t rely on the agent’s own judgment to catch these defects.</p>
+
+
+
+<p class="wp-block-paragraph">In a dim factory, people decide up front what the software must do and what an agent is authorized to change. As the agent works, checks verify it stays within those limits, and any failed check can stop the line. Three things make that work.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>1. Be explicit about what stops the line.</strong> Define clear triggers up front: a breaking change that affects other teams or customers, an attempt to modify something the agent isn’t authorized to touch, or a failed check the agent can’t fix. Those are the key stages where a human needs to weigh in, because they’re decisions about risk, not code.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>2. Make sure the checks are credible.</strong> Using another AI to confirm the check isn’t reliable: researchers have found that <a href="https://aclanthology.org/2026.aacl-long.207/">AI judges change their verdicts 7% to 17%</a> of the time on identical reruns. Instead, use deterministic checks, which follow fixed rules and give the same verdict every time, for everything a rule can catch. Reserve agentic review for what rules can’t evaluate, such as intent and business logic, and use a different model from the one that wrote the code. Most importantly, keep the checks out of the agent’s reach: an agent that can edit the tests can pass them without fixing the underlying problem.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>3. Leave an audit trail for the reviewer.</strong> When the line stops, give the human reviewer a clear record of what was checked, what failed, and what the agent tried. That lets them make an informed decision in minutes instead of rereading the code. Meanwhile, boards, auditors, and regulators get proof that the factory works as designed.</p>
+
+
+
+<p class="wp-block-paragraph">How dim you can run a factory depends on the stakes. Where failure is costly or the work is regulated, add more stops and keep more lights on.</p>
+
+
+
+<p class="wp-block-paragraph">In today’s agentic coding landscape, code is abundant and confidence is scarce. A leader may trust the engineer who says a change is ready, but confidence comes from seeing what the factory checked and why the remaining risk is acceptable. That’s a better answer to “Who’s in the loop?” than the name of the last person who clicked approve.</p>
+
+
+
+<p class="wp-block-paragraph"><em>To learn more about Sonar and the SonarQube platform, please visit</em> <a href="http://sonarsource.com?utm_medium=display&amp;utm_source=MIT&amp;utm_campaign=ss-awesome-campaign26&amp;utm_content=paideditorial&amp;utm_term=ww-all-x&amp;s_category=Paid&amp;s_source=Paid%20Display&amp;s_origin=MIT"><em>sonar.com</em></a><em>.</em></p>
+
+
+
+<p class="wp-block-paragraph"><em>This content was produced by Sonar. It was not written by MIT Technology Review’s editorial staff.</em></p>
+
+
+
+<p class="wp-block-paragraph"></p>
+]]></content:encoded>
+					
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1152208</post-id>	</item>
+		<item>
+		<title>The Download: AI&#8217;s IVF gamble and Nvidia&#8217;s anti-smuggling plan</title>
+		<link>https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling/</link>
+		
+		<dc:creator><![CDATA[Thomas Macaulay]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 13:10:00 +0000</pubDate>
+				<category><![CDATA[The Download]]></category>
+		<guid isPermaLink="false">https://www.technologyreview.com/?p=1152456</guid>
+
+					<description><![CDATA[This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. AI is infiltrating IVF. We don’t know if it’s actually helping. Artificial intelligence is rapidly infiltrating medicine—and it might even be able to help people have babies.&#160; That’s the hope of&#8230;]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><em>This is today&#8217;s edition of </em><a href="https://forms.technologyreview.com/newsletters/briefing-the-download/?_ga=2.179569122.736533416.1649661040-405833893.1649413289"><em>The Download</em></a>,<em> our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology.</em></p>
+
+
+
+<h3 class="wp-block-heading">AI is infiltrating IVF. We don’t know if it’s actually helping.<strong></strong></h3>
+
+
+
+<p class="wp-block-paragraph">Artificial intelligence is rapidly infiltrating medicine—and it might even be able to help people have babies.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">That’s the hope of doctors and scientists exploring ways to improve IVF using AI and automation, from screening sperm to aiding fertilization. Babies <a href="https://www.technologyreview.com/2023/04/25/1071933/first-babies-conceived-sperm-injecting-robot-ivf-automation-icsi-overture/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">“conceived via robot”</a> have already been born, and one company is attempting to automate almost the entire IVF process.</p>
+
+
+
+<p class="wp-block-paragraph">Supporters want AI to make IVF more effective, cheaper, and more consistent. The problem is that, as things stand, we don’t really know if AI does improve things. It might even be making them worse, partly because of a phenomenon known as “biocreep.”</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">Explore the promise and pitfalls of AI in IVF, including the threat of biocreep</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><em>—Jessica Hamzelou</em></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*"><strong>This story</strong></a> <strong>is from The Checkup, our weekly biotech newsletter.</strong> <a href="https://forms.technologyreview.com/newsletters/biotech-the-checkup/?_ga=2.27955388.1879496638.1664182320-160041263.1657781451&amp;mc_cid=a40eac2491&amp;mc_eid=f221407621&amp;utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*"><strong>Sign up</strong></a> <strong>to receive it in your inbox every Thursday.</strong></p>
+
+
+
+<h3 class="wp-block-heading"><strong>Our Roundtables on what happened in 2026 and what&#8217;s ahead in 2027 is now available on demand</strong></h3>
+
+
+
+<p class="wp-block-paragraph">What were the biggest storylines in AI and climate tech in 2026? And what should we expect in the year ahead? Our reporters explored these questions at an exclusive <em>MIT Technology Review</em> Roundtables event yesterday—and subscribers can now watch it on demand.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.technologyreview.com/2026/12/10/1150376/roundtables-whats-working-whats-changing-whats-next-in-2027/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*|SUBCLASS|*&amp;utm_content=*|DATE:m-d-Y|*" target="_blank" rel="noopener">Check out the full discussion between executive editor Niall Firth, climate reporter Casey Crownhart, and AI reporter Grace Huckins</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><em>Want to join the conversation?</em> <a href="https://www.technologyreview.com/subscribe?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*"><em>Subscribe to</em> MIT Technology Review</a> <em>for exclusive access to all our Roundtables.</em></p>
+
+
+
+<p class="has-medium-font-size wp-block-paragraph"><strong>The must-reads</strong></p>
+
+
+
+<p class="wp-block-paragraph"><em>I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.</em></p>
+
+
+
+<p class="wp-block-paragraph"><strong>1 Nvidia has unveiled a sweeping plan to combat chip diversion<br></strong>It will retain ownership of its AI systems and track them. (<a href="https://www.axios.com/2026/12/10/nvidia-jensen-huang-congress-chip-diversion">Axios</a>)<br>+ <em>Nvidia has been forced to reshape its business model.</em> (<a href="https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model/">Wired</a> $)<br><em>+ But lawmakers from both parties remain alarmed.</em> (<a href="https://www.nbcnews.com/politics/congress/lawmakers-not-satisfied-jensen-huangs-answers-closed-door-testimony-rcna614005">NBC News</a>)<br>+ <em>Kash Patel bought into Nvidia as the FBI probed smuggling.</em> (<a href="https://gizmodo.com/kash-patel-bet-big-on-nvidia-as-the-fbi-investigated-nvidia-chip-smuggling-2000851439">Gizmodo</a>)<br><em>+ Nvidia privately said it can track chips to China.</em> (<a href="https://www.technologyreview.com/2026/11/12/1148483/nvidia-chip-tracking/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">MIT Technology Review</a>)</p>
+
+
+
+<p class="wp-block-paragraph"><strong>2 Hackers have breached the US military&#8217;s own cyber command<br></strong>It&#8217;s the latest in a string of attacks on federal agencies. (<a href="https://www.nbcnews.com/politics/national-security/new-cyber-incidents-targeted-defense-department-systems-sources-say-rcna613881">NBC News</a> $)<br>+ <em>The hackers also targeted platforms the Pentagon uses.</em> (<a href="https://gizmodo.com/us-cyber-command-reportedly-hacked-on-its-own-cyberturf-2000851610">Gizmodo</a>)<br>+ <em>A massive wave of cyberattacks has hit Australia.</em> (<a href="https://www.theguardian.com/technology/2026/dec/11/australia-cyber-attacks-everything-we-know-so-far-on-data-hacking-crisis">Guardian</a>)<br><em>+ AI is rapidly increasing the threats.</em> (<a href="https://www.technologyreview.com/2026/02/12/1132386/ai-already-making-online-swindles-easier/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">MIT Technology Review</a>)</p>
+
+
+
+<p class="wp-block-paragraph"><strong>3 2027 is set to smash global heat records<br></strong>It could beat the old record by 10 times the usual margin. (<a href="https://www.bbc.co.uk/news/articles/cmp3v6yr055no">BBC</a>)<br><em>+ El Niño is supercharging global warming.</em> (<a href="https://www.technologyreview.com/2026/08/13/1141788/summer-heat-el-nino/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">MIT Technology Review</a>)</p>
+
+
+
+<p class="wp-block-paragraph"><strong>4 The US Air Force restricted a platform after finding Chinese code<br></strong>An AI firm flagged the code to the military last month. (<a href="https://www.reuters.com/technology/air-force-locks-down-software-delivery-platform-after-discovery-of-chinese-code-2026-12-10/">Reuters</a> $)<br><em>+ China is said to have hacked several US agencies.</em> (<a href="https://www.nytimes.com/2026/12/04/us/politics/ai-china-computer-security.html">NYT</a> $)</p>
+
+
+
+<p class="wp-block-paragraph"><strong>5 A US general says China&#8217;s space weapons arsenal is growing<br></strong>It includes lasers and robot arms that can grab satellites. (<a href="https://www.bloomberg.com/news/articles/2026-12-10/china-widens-scope-of-weapons-to-hit-us-satellites-nominee-says">Bloomberg</a> $)<br><em>+ A Chinese space weapons test has alarmed US officials.</em> (<a href="https://www.axios.com/2026/12/10/chinas-incredibly-fast-space-developments-alarm-top-generals">Axios</a>)</p>
+
+
+
+<p class="wp-block-paragraph"><strong>6 Putin wants to turn Arctic coal mines into data centers<br></strong>He&#8217;s inviting US tech firms to build them with Russia. (<a href="https://www.reuters.com/world/putin-wants-convert-arctic-coal-mines-into-underground-data-centres-with-us-2026-12-10/">Reuters</a> $)<br>+ <em>Underground, they&#8217;d be out of reach of Ukrainian drones.</em> (<a href="https://gizmodo.com/putin-wants-to-put-data-centers-where-no-one-will-find-them-2000851506">Gizmodo</a>)</p>
+
+
+
+<p class="wp-block-paragraph"><strong>7 The largest ozone hole in a decade has suddenly closed<br></strong>A weakening polar vortex let it fill back in. (<a href="https://gizmodo.com/the-largest-ozone-hole-in-a-decade-is-suddenly-gone-heres-why-2000851422">Gizmodo</a>)</p>
+
+
+
+<p class="wp-block-paragraph"><strong>8 Anthropic CEO Dario Amodei is Time&#8217;s “Person of the Year”<br></strong>It called Amodei the “author of this dizzying moment&#8221; in AI. (<a href="https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/">Time</a>)</p>
+
+
+
+<p class="wp-block-paragraph"><strong>9 Scientists have studied what <img src="https://s.w.org/images/core/emoji/17.0.2/72x72/1f609.png" alt="😉" class="wp-smiley" style="height: 1em; max-height: 1em;" /> and :3 really mean<br></strong>The mouths matter far more than you might think. (<a href="https://www.404media.co/emoticon-study-kaomojis/">404 Media</a>)</p>
+
+
+
+<p class="wp-block-paragraph"><strong>10 The Milky Way might not collide with Andromeda after all<br></strong>Andromeda seems to be drifting sideways too fast. (<a href="https://www.newscientist.com/article/2603862-the-milky-way-might-not-collide-with-the-andromeda-galaxy-after-all/?utm_campaign=RSS%7CNSNS&amp;utm_content=home&amp;utm_medium=RSS&amp;utm_source=NSNS">New Scientist</a> $)</p>
+
+
+
+<p class="has-medium-font-size wp-block-paragraph"><strong>Quote of the day</strong></p>
+
+
+
+<h2 class="wp-block-heading"><strong>“From start to finish, this is a counterintelligence catastrophe.”</strong></h2>
+
+
+
+<p class="wp-block-paragraph">—Representative Jim Himes, the top Democrat on the House Intelligence Committee, slams Jensen Huang&#8217;s closed-door testimony about Nvidia chips being smuggled into China, <a href="https://www.reuters.com/business/us-lawmakers-grill-nvidia-ceo-classified-intelligence-briefing-2026-12-10/">Reuters reports</a>.</p>
+
+
+
+<p class="has-medium-font-size wp-block-paragraph"><strong>One more thing</strong></p>
+
+
+<div class="wp-block-image">
+<figure class="wp-block-image size-large"><img decoding="async" width="3000" height="1688" src="https://wp.technologyreview.com/wp-content/uploads/2026/03/Clones-3.jpg?w=840" alt="An older man with the top of his head removed placing a glowing brain into a younger version of himself sitting in a wheelchair in a mock coronation." class="wp-image-1134700" srcset="https://wp.technologyreview.com/wp-content/uploads/2026/03/Clones-3.jpg 3000w, https://wp.technologyreview.com/wp-content/uploads/2026/03/Clones-3.jpg?resize=300,169 300w, https://wp.technologyreview.com/wp-content/uploads/2026/03/Clones-3.jpg?resize=768,432 768w, https://wp.technologyreview.com/wp-content/uploads/2026/03/Clones-3.jpg?resize=1536,864 1536w, https://wp.technologyreview.com/wp-content/uploads/2026/03/Clones-3.jpg?resize=2048,1152 2048w" sizes="(max-width: 3000px) 100vw, 3000px" /><div class="image-credit">STEPHANIE ARNETT/MIT TECHNOLOGY REVIEW | ADOBE STOCK, GETTY, ENVATO, PUBLIC DOMAIN</div>
+</figure>
+</div>
+
+
+<h4 class="wp-block-heading"><br>Inside the stealthy startup that pitched brainless human clones&nbsp;<strong></strong></h4>
+
+
+
+<p class="wp-block-paragraph">After operating in secrecy for years, R3 Bio, a California-based startup, suddenly revealed last week that it had raised money to create nonsentient monkey “organ sacks” as an alternative to animal testing. But there is more to the story. And R3 doesn’t want that story told.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">MIT Technology Review discovered that founder John Schloendorn also pitched a startling, ethically charged vision: “brainless clones” that serve as backup human bodies.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.technologyreview.com/2026/03/30/1134780/r3-bio-brainless-human-clones-full-body-replacement-john-schloendorn-aging-longevity/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">Unpack the radical proposal</a>.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph"><strong><br></strong><em>—Antonio Regalado</em></p>
+
+
+
+<p class="has-medium-font-size wp-block-paragraph"><strong>We can still have nice things</strong></p>
+
+
+
+<p class="wp-block-paragraph"><em>A place for comfort, fun, and distraction to brighten up your day. (Got any ideas?</em> <a href="mailto:thomas.macaulay@technologyreview.com"><em>Drop me a line</em></a><em>.)</em></p>
+
+
+
+<p class="wp-block-paragraph">+ <em>Star Trek</em> has been <a href="https://www.youtube.com/watch?v=skLAZPZsmTc">lovingly reimagined</a> as a classic Italian comedy film.<br>+ How is a computer chip made? This <a href="https://laurentiugabriel.github.io/ChipTycoon/">virtual factory tour</a> shows you every step.<br>+ Artist Michał Ryszkiewicz makes <a href="https://www.instagram.com/rysiek_films">dazzling animated music videos</a> entirely out of light painting.<br>+ From epic mountain escapes to trails close to home, Komoot makes it easy to <a href="https://www.komoot.com/">discover outdoor adventures</a> that fit your style.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+]]></content:encoded>
+					
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1152456</post-id>	</item>
+		<item>
+		<title>Four not-quite-breakthroughs that will shape 2027</title>
+		<link>https://www.technologyreview.com/2026/12/11/1152143/2027-breakthroughs-organ-preservation-tech/</link>
+		
+		<dc:creator><![CDATA[Amy Nordrum]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 10:00:00 +0000</pubDate>
+				<category><![CDATA[Culture]]></category>
+		<category><![CDATA[App]]></category>
+		<category><![CDATA[TR10 2027]]></category>
+		<guid isPermaLink="false">https://www.technologyreview.com/?p=1152143</guid>
+
+					<description><![CDATA[Every year, our newsroom produces a list of 10 Breakthrough Technologies. It’s one of our favorite projects, and one we put a lot of thought into. We hope it helps our audience know which advances are really worth your attention. This is not that list. Rest assured, the 2027 edition of 10 Breakthrough Technologies will&#8230;]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph">Every year, our newsroom produces a list of <a href="https://www.technologyreview.com/2026/01/12/1130697/10-breakthrough-technologies-2026/">10 Breakthrough Technologies</a>. It’s one of our favorite projects, and one we put a lot of thought into. We hope it helps our audience know which advances are <em>really</em> worth your attention.</p>
+
+
+
+<p class="wp-block-paragraph">This is not that list. Rest assured, the 2027 edition of 10 Breakthrough Technologies will be here soon—on January 12, to be precise. (It’ll be worth the wait!) In the meantime, we wanted to share a few of the technologies that <em>MIT Technology Review</em>’s editors were excited about but that were just edged out of the running.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Why? Well, we consider many dozens of technologies each year in a months-long process. There are plenty of interesting advances that we can’t include in the final lineup but believe are still poised to make an impact. By sharing our rationale for why we passed on certain candidates, we hope to provide a glimpse into what we think makes a true breakthrough.</p>
+
+
+
+<p class="wp-block-paragraph">With that in mind, here are four technologies that we’ll be watching closely in the months to come.</p>
+
+
+
+<figure class="wp-block-image alignright size-large is-resized" style="margin-top:0px;margin-right:8px;margin-bottom:0px;margin-left:8px"><img decoding="async" width="960" height="946" src="https://wp.technologyreview.com/wp-content/uploads/2026/12/2-kidneys.png?w=840" alt="" class="wp-image-1152424" style="width:auto;height:100px" role="none" srcset="https://wp.technologyreview.com/wp-content/uploads/2026/12/2-kidneys.png 960w, https://wp.technologyreview.com/wp-content/uploads/2026/12/2-kidneys.png?resize=300,296 300w, https://wp.technologyreview.com/wp-content/uploads/2026/12/2-kidneys.png?resize=768,757 768w" sizes="(max-width: 960px) 100vw, 960px" /></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>Keeping organs alive</strong></h3>
+
+
+
+<p class="wp-block-paragraph">In recent months, researchers have announced a series of incredible results from experiments that aim to find better ways to preserve organs outside the human body. One team showed that pig kidneys can be supercooled and <a href="https://www.technologyreview.com/2026/10/15/1146091/pig-kidneys-that-were-frozen-for-a-year-have-been-brought-back-to-life/">stored for more than a year</a>. In another case, <a href="https://www.technologyreview.com/2026/11/19/1148934/a-human-liver-has-been-kept-alive-outside-the-body-for-seven-weeks-setting-a-record/">a human liver</a> was kept alive outside a donor’s body for seven weeks by a perfusion device that pumped blood and nutrients through it.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">This work could someday help make more organs available for people who require a transplant. Thousands of donated organs go unused each year in the US, and sometimes it’s because the organ expires before it can be matched with a recipient.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">But it’s early days—in the case of cryopreservation, we need to make the jump to human organs and show that those preserved organs will work after being transplanted to a recipient. And while perfusion has already extended the survival time of human organs outside the body, researchers are just starting to test how far this technology can take us. We’d like to see more results before we deem these sorts of techniques a breakthrough.&nbsp;&nbsp;</p>
+
+
+
+<figure class="wp-block-image alignright size-large is-resized" style="margin-top:0px;margin-right:8px;margin-bottom:0px;margin-left:8px"><img loading="lazy" decoding="async" width="988" height="946" src="https://wp.technologyreview.com/wp-content/uploads/2026/12/2-starfield-space.png?w=840" alt="" class="wp-image-1152425" style="width:auto;height:100px" role="none" srcset="https://wp.technologyreview.com/wp-content/uploads/2026/12/2-starfield-space.png 988w, https://wp.technologyreview.com/wp-content/uploads/2026/12/2-starfield-space.png?resize=300,287 300w, https://wp.technologyreview.com/wp-content/uploads/2026/12/2-starfield-space.png?resize=768,735 768w" sizes="auto, (max-width: 988px) 100vw, 988px" /></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>Exoplanet hunter</strong>&nbsp;</h3>
+
+
+
+<p class="wp-block-paragraph">A new space telescope called Plato, scheduled to launch in April, aims to expand the ongoing search for planets beyond the solar system. Plato has 26 cameras on board, 24 of which are grouped together and placed at different angles to make up <a href="https://sci.esa.int/web/plato/-/61280-delivery-of-first-detectors-for-platos-exoplanet-mission">the largest combined digital camera</a> ever to operate in space. Led by the European Space Agency, Plato will focus on finding rocky planets whose orbits around nearby stars could be conducive to harboring life (as we know it, anyway).</p>
+
+
+
+
+
+<p class="wp-block-paragraph">Finding more Earth-like exoplanets could help astrobiologists better understand what conditions may lead to extraterrestrial life. So why didn’t Plato make our breakthrough list?&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">While the telescope’s tech is certainly impressive, the spacecraft is one of many that have contributed to the decades-long search for and study of exoplanets, including <a href="https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond">ESA’s Gaia spacecraft</a> and NASA’s James Webb Space Telescope (which made <a href="https://www.technologyreview.com/2023/01/09/1064854/james-webb-space-telescope-10-breakthrough-technologies-2023/">our 2023 Breakthroughs list</a>). We see Plato as an evolution of these important efforts rather than a radical new approach—unless by some chance it turns up evidence that we’re not alone in the universe.</p>
+
+
+
+<figure class="wp-block-image alignright size-large is-resized" style="margin-top:0px;margin-right:8px;margin-bottom:0px;margin-left:8px"><img loading="lazy" decoding="async" width="651" height="946" src="https://wp.technologyreview.com/wp-content/uploads/2026/12/2-flip-phone.png?w=651" alt="" class="wp-image-1152423" style="width:auto;height:100px" role="none" srcset="https://wp.technologyreview.com/wp-content/uploads/2026/12/2-flip-phone.png 651w, https://wp.technologyreview.com/wp-content/uploads/2026/12/2-flip-phone.png?resize=206,300 206w" sizes="auto, (max-width: 651px) 100vw, 651px" /></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>Low-tech phones</strong>&nbsp;</h3>
+
+
+
+<p class="wp-block-paragraph">Many people are getting sick of spending so much time on their smartphones or want to curb their addiction to social media. To do that, they’re intentionally making their smartphones less convenient and, well, smart.</p>
+
+
+
+<p class="wp-block-paragraph">Some are using products like <a href="https://getbrick.com/">Brick</a> or built-in app timers to limit their screen time and block themselves from their own devices. Others are banishing their smartphones to a dedicated spot in their homes (in the kitchen or living room, usually). And instead of handing their children smartphones, some parents are buying them <a href="https://tincan.kids/">Tin Can phones</a>, which operate on Wi-Fi but work like a landline. Their killer feature is that they have no screens.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">This is a notable shift, in our view, and certainly says something about the cultural moment we’re in. But it’s more of a trend than a technological breakthrough. In fact, you might even say it’s a rejection of one.&nbsp;</p>
+
+
+
+<figure class="wp-block-image alignright size-large is-resized" style="margin-top:0px;margin-right:8px;margin-bottom:0px;margin-left:8px"><img loading="lazy" decoding="async" width="1200" height="946" src="https://wp.technologyreview.com/wp-content/uploads/2026/12/2-drone.png?w=840" alt="" class="wp-image-1152422" style="width:auto;height:150px" role="none" srcset="https://wp.technologyreview.com/wp-content/uploads/2026/12/2-drone.png 1200w, https://wp.technologyreview.com/wp-content/uploads/2026/12/2-drone.png?resize=300,237 300w, https://wp.technologyreview.com/wp-content/uploads/2026/12/2-drone.png?resize=768,605 768w" sizes="auto, (max-width: 1200px) 100vw, 1200px" /></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>“Loyal wingmen”</strong></h3>
+
+
+
+<p class="wp-block-paragraph">Imagine a fighter pilot during battle, twisting and turning to avoid enemy fire and shooting back at the adversary. Now picture a drone flying alongside it, performing the same maneuvers as the lead plane and identical to it in every way. Except there’s no pilot on board that second aircraft—it’s flying autonomously.</p>
+
+
+
+<p class="wp-block-paragraph">The US Air Force is looking to realize this vision, which relies on what are known as collaborative combat aircraft or “loyal wingmen.” It has <a href="https://www.reuters.com/business/aerospace-defense/us-air-force-awards-production-contracts-general-atomics-anduril-drone-wingmen-2026-06-17/">awarded contracts</a> to Anduril and General Atomics to begin manufacturing semiautonomous versions. Both companies have already <a href="https://www.congress.gov/crs-product/IF12740">flight-tested prototypes</a>, and a fleet could arrive by the end of the decade.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">These new aircraft are a striking example of how militaries are pushing for more automation, both to shield their own soldiers from harm and to inflict more damage on enemies. But there are a host of challenges involved in moving these vehicles to the production phase. Chief among them is that pilots will have to trust the technology enough to willingly fly alongside the drones in life-or-death situations. We’re curious to see how that goes.&nbsp;</p>
+]]></content:encoded>
+					
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1152143</post-id>	</item>
+		<item>
+		<title>AI is infiltrating IVF. We don’t know if it’s actually helping.</title>
+		<link>https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/</link>
+		
+		<dc:creator><![CDATA[Jessica Hamzelou]]></dc:creator>
+		<pubDate>Fri, 11 Dec 2026 10:00:00 +0000</pubDate>
+				<category><![CDATA[Biotechnology and health]]></category>
+		<category><![CDATA[App]]></category>
+		<category><![CDATA[Summary]]></category>
+		<category><![CDATA[The Checkup]]></category>
+		<guid isPermaLink="false">https://www.technologyreview.com/?p=1152260</guid>
+
+					<description><![CDATA[Artificial intelligence is rapidly infiltrating medicine. AI tools are being used to transcribe doctor appointments, triage patients, and analyze scans. And they might even be able to help people have babies. That’s the hope of plenty of doctors and scientists exploring ways to improve IVF using AI and automation—whether to screen sperm, analyze eggs, aid&#8230;]]></description>
+										<content:encoded><![CDATA[<div data-chronoton-summary="&lt;ul&gt;&lt;br&gt;&lt;li&gt;&lt;strong&gt;AI is being adopted in IVF — but the results aren&#039;t conclusive:&lt;/strong&gt; Despite widespread adoption across fertility clinics, there&#039;s little hard evidence that AI actually improves pregnancy outcomes. It might even be making things worse.&lt;/li&gt;&lt;br&gt;&lt;li&gt;&lt;strong&gt;A &quot;suspiciously perfect&quot; tool that flopped in real life:&lt;/strong&gt; One AI embryo-selection tool performed brilliantly in testing but underperformed human embryologists in a clinical trial — exposing a dangerous gap between lab promise and real-world results.&lt;/li&gt;&lt;br&gt;&lt;li&gt;&lt;strong&gt;Chatbots are making things up at alarming rates:&lt;/strong&gt; In one unpublished study, AI bots gave fabricated fertility statistics 85% of the time. Popular models like Claude hallucinated women&#039;s health evidence in over 80% of queries.&lt;/li&gt;&lt;br&gt;&lt;li&gt;&lt;strong&gt;Even enthusiasts are urging caution:&lt;/strong&gt; The chief science officer of a company trying to automate nearly the entire IVF process cautioned that improved outcomes from AI &quot;have not been proven yet&quot;&lt;/li&gt;&lt;/ul&gt;" data-chronoton-post-id="1152260" data-chronoton-expand-collapse="1" data-chronoton-analytics-enabled="1"></div>
+
+
+<p class="wp-block-paragraph">Artificial intelligence is rapidly infiltrating medicine. AI tools are being used to transcribe doctor appointments, triage patients, and analyze scans. And they might even be able to help people have babies.</p>
+
+
+
+<p class="wp-block-paragraph">That’s the hope of plenty of doctors and scientists exploring ways to improve IVF using AI and automation—whether to screen sperm, analyze eggs, aid fertilization, or help personalize fertility treatments. Babies <a href="https://www.technologyreview.com/2023/04/25/1071933/first-babies-conceived-sperm-injecting-robot-ivf-automation-icsi-overture/?utm_source=the_checkup&amp;utm_medium=email&amp;utm_campaign=the_checkup.unpaid.engagement&amp;utm_content=12-10-26">“conceived via robot”</a> have already been born, and one company is attempting to automate almost the entire IVF process.</p>
+
+
+
+<p class="wp-block-paragraph">There’s a lot at stake here. Supporters of the technology hope that AI will make IVF more effective and cheaper, and also level the playing field so that patients can expect similar results no matter which clinic they use. The problem is that, as things stand, we don’t really know if AI <em>does</em> improve things. It might even be making them worse.</p>
+
+
+
+<p class="wp-block-paragraph">That was my main takeaway from the Progress Educational Trust charity’s <a href="https://www.progress.org.uk/event/ai-automation-fertility-genomics/">annual conference</a>, which was held in London on Wednesday. The theme was AI in IVF (although I saw the telltale signs of AI-generated imagery in almost every presentation, too).</p>
+
+
+
+<p class="wp-block-paragraph">Most of the speakers—doctors, embryologists, geneticists, and other scientists—stressed that they were excited about AI. Many of the tools we have are excellent at spotting patterns and can speed up research by helping scientists make sense of immense amounts of data in a fraction of the time it would take a human being to do the same thing.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>And AI is already being used by labs and clinics.</strong> “There is almost no IVF or ART clinic right now which will not at some point make some type of claim about AI,” Christos Venetis, a gynecologist and professor at Aristotle University of Thessaloniki in Greece, said in a presentation.</p>
+
+
+
+<p class="wp-block-paragraph">In the 2010s, Venetis was part of a team that developed an AI tool for assessing embryos. Typically, a round of IVF might result in a handful of embryos, and it’s up to an embryologist to decide which to transfer into a person’s uterus. That decision might be based on how good it looks (although clinics increasingly offer genetic analysis, too). It’s not a perfect science by any means.</p>
+
+
+
+
+
+<p class="wp-block-paragraph">Venetis and his colleagues wondered if AI could help. They trained a tool on videos of developing embryos and information on whether those embryos resulted in a pregnancy. That <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6554189/#sec9">tool</a>, which they called Ivy, was able to tell whether an embryo would result in a pregnancy at a rate that was above and beyond what could be expected of an embryologist. In fact, it was “suspiciously good” and “close to being perfect,” said Venetis.</p>
+
+
+
+<p class="wp-block-paragraph">But when the team later carried out <a href="https://www.nature.com/articles/s41591-024-03166-5">a randomized trial of 1,066 people</a>, they got a totally different result. The pregnancy rate among women whose health-care providers used the tool was just 46.5%. Women whose providers didn’t use it had a pregnancy rate of 48.2%. The tool was quicker than a human, but it didn’t produce better results.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Venetis and his colleagues compared the two approaches (human and AI)</strong> using what’s called a “non-inferiority” approach—they wanted to see whether, at the very least, their tool was <em>no worse</em> than the standard, human-based method. They couldn’t prove that.</p>
+
+
+
+<p class="wp-block-paragraph">Other teams might have more success. But that doesn’t necessarily mean their AI tools will improve fertility outcomes. “Non-inferior does not necessarily mean ‘as good,’” Venetis said.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Using this metric as the basis for adopting AI tools in IVF risks triggering a downward spiral for efficacy.</strong> Say an AI tool was shown to be non-inferior to a human embryologist, but the margin was slim. It might be better than some humans, but slightly worse than most. Now imagine that the same thing happened with a second AI tool, despite again actually being slightly worse than what came before. And a third. And a fourth.</p>
+
+
+
+<p class="wp-block-paragraph">“After you’ve done this process a few times, you actually end up with an AI model that is significantly inferior to [what you started with],” said Venetis, describing it as “biocreep.”</p>
+
+
+
+<p class="wp-block-paragraph">He and others are also worried about fertility misinformation spewed by AI chatbots. In a recent study that hasn’t yet been published, Venetis and his colleagues posed as prospective IVF patients and asked 15 different bots their chances of getting pregnant based on their age and how many eggs they had frozen. The bots seemed to pull numbers out of thin air. “We had an 85% hallucination rate,” Venetis said.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Helen O’Neill is also worried about hallucinations.</strong> She and her colleagues have been building their own AI model to diagnose women’s health disorders, trained on health data they’ve collected from close to a million women. O’Neill, a reproductive geneticist at University College London who spoke at the meeting, said that her team had also trained its model on published research, which they had weighted so that strong evidence carried more weight than, say, an observation or opinion.</p>
+
+
+
+<p class="wp-block-paragraph">She said her own AI doesn’t make things up. Google’s Mistral and Anthropic’s Claude, on the other hand, made up evidence 59% and 83% of the time when asked about women’s health symptoms in a comparison study, she said: “It made me quite scared that we are using these models, and moreover patients are using these models.”</p>
+
+
+
+
+
+<p class="wp-block-paragraph"><strong>Other concerns were raised throughout the day.</strong> Alex Deng, who explores the potential of AI for the UK’s National Health Service, pointed out that AI is just a tool, and that it has limits. He raised the example of using AI tools to screen for disease. It might speed up the screening process, but when it comes to the <em>treatment</em> of that disease, you’ll still need to rely on traditional medicines and surgery, for example. “The AI cannot be the intervention,” he said. He also hinted at rumors that UK doctors were being investigated for their use of AI scribes to update patient records without properly checking the results, although he wouldn’t reveal any more details.</p>
+
+
+
+<p class="wp-block-paragraph">Jacques Cohen is arguably leading the charge when it comes to <a href="https://www.technologyreview.com/2026/05/07/1136946/whats-next-for-ivf-ai-robot-pgt-gene-editing/?utm_source=the_checkup&amp;utm_medium=email&amp;utm_campaign=the_checkup.unpaid.engagement&amp;utm_content=12-10-26">using AI and automation in IVF</a>. He’s chief science officer at Conceivable Life Sciences—a company aiming to automate almost the entire IVF process. He and his colleagues have already had success at a clinic in Mexico and are looking to trial their approach in the US.</p>
+
+
+
+<p class="wp-block-paragraph">But even he cautioned the audience about the limits of AI in IVF. He said he hoped AI and automation would improve outcomes, but he added—more than once—that “none of that has been proven yet.”</p>
+
+
+
+<p class="wp-block-paragraph">“We are still very early days,” he added. “We really can’t say much more about it.”</p>
+
+
+
+<p class="wp-block-paragraph"><em>This article first appeared in The Checkup,&nbsp;</em>MIT Technology Review’s<em>&nbsp;weekly biotech newsletter. To receive it in your inbox every Thursday, and read articles like this first,&nbsp;</em><a href="https://forms.technologyreview.com/newsletters/biotech-the-checkup/?_ga=2.241810882.15113993.1664981064-43237434.1647441349"><em>sign up here</em></a>.</p>
+]]></content:encoded>
+					
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">1152260</post-id>	</item>
+		<item>
 		<title>The Download: An AI doomsday forecast and the end of gas stations</title>
 		<link>https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs/</link>
 		
@@ -170,7 +641,7 @@
 
 
 <div class="wp-block-image">
-<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="3000" height="1688" src="https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg?w=840" alt="three silhouetted people in a boat crossing the water in the dark toward a beam of light" class="wp-image-1113789" srcset="https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg 3000w, https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg?resize=300,169 300w, https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg?resize=768,432 768w, https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg?resize=1536,864 1536w, https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg?resize=2048,1152 2048w" sizes="(max-width: 3000px) 100vw, 3000px" /><div class="image-credit">KATHERINE LAM</div>
+<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="3000" height="1688" src="https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg?w=840" alt="three silhouetted people in a boat crossing the water in the dark toward a beam of light" class="wp-image-1113789" srcset="https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg 3000w, https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg?resize=300,169 300w, https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg?resize=768,432 768w, https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg?resize=1536,864 1536w, https://wp.technologyreview.com/wp-content/uploads/2025/03/mittechreview_scamcompounds_final_opener2.jpg?resize=2048,1152 2048w" sizes="auto, (max-width: 3000px) 100vw, 3000px" /><div class="image-credit">KATHERINE LAM</div>
 </figure>
 </div>
 
@@ -330,7 +801,7 @@
 
 
 <figure class="wp-block-embed is-type-video is-provider-vimeo wp-block-embed-vimeo wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
-<iframe title="What’s Working, What’s Changing, What’s Next in 2027" src="https://player.vimeo.com/video/1254337544?dnt=1&amp;app_id=122963" width="500" height="281" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<iframe loading="lazy" title="What’s Working, What’s Changing, What’s Next in 2027" src="https://player.vimeo.com/video/1254337544?dnt=1&amp;app_id=122963" width="500" height="281" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div></figure>
 
 
@@ -503,7 +974,7 @@
 
 
 
-<figure class="wp-block-image size-large is-resized"><a href="https://wp.technologyreview.com/wp-content/uploads/2026/12/MIT_Plaid_Final.pdf" target="_blank" rel=" noopener"><img decoding="async" height="2000" width="1555" src="https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?w=840" alt="" class="wp-image-1148902" style="aspect-ratio:0.7777838878196316;width:417px;height:auto" srcset="https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png 2480w, https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?resize=233,300 233w, https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?resize=768,988 768w, https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?resize=1555,2000 1555w, https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?resize=1195,1536 1195w, https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?resize=1593,2048 1593w" sizes="(max-width: 1555px) 100vw, 1555px" /></a></figure>
+<figure class="wp-block-image size-large is-resized"><a href="https://wp.technologyreview.com/wp-content/uploads/2026/12/MIT_Plaid_Final.pdf" target="_blank" rel=" noopener"><img loading="lazy" decoding="async" height="2000" width="1555" src="https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?w=840" alt="" class="wp-image-1148902" style="aspect-ratio:0.7777838878196316;width:417px;height:auto" srcset="https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png 2480w, https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?resize=233,300 233w, https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?resize=768,988 768w, https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?resize=1555,2000 1555w, https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?resize=1195,1536 1195w, https://wp.technologyreview.com/wp-content/uploads/2026/11/MIT_Plaid_V10_111826_COVER.png?resize=1593,2048 1593w" sizes="auto, (max-width: 1555px) 100vw, 1555px" /></a></figure>
 
 
 
@@ -713,431 +1184,5 @@
 		
 		
 		<post-id xmlns="com-wordpress:feed-additions:1">1151930</post-id>	</item>
-		<item>
-		<title>The creator of Pokémon Go has built an AI model that mirrors the real world</title>
-		<link>https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/</link>
-		
-		<dc:creator><![CDATA[Amit Katwala]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 17:00:00 +0000</pubDate>
-				<category><![CDATA[Artificial intelligence]]></category>
-		<category><![CDATA[App]]></category>
-		<category><![CDATA[artificial intelligence]]></category>
-		<guid isPermaLink="false">https://www.technologyreview.com/?p=1151617</guid>
-
-					<description><![CDATA[Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the hugely popular mobile game Pokémon Go—says the model will help machines navigate the real world. Today’s frontier models&#8230;]]></description>
-										<content:encoded><![CDATA[<div data-chronoton-summary="&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;A new AI model maps the real world without hallucinating:&lt;/strong&gt; Niantic Spatial&#039;s Vega turns photos, drone footage, and sensor data into precise 3D maps, offering machines a ground-truth view of reality rather than a plausible guess at what it might look like.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Speed is the killer feature:&lt;/strong&gt; What once took months of lidar scanning can now be done in minutes with an off-the-shelf 360-degree camera—Niantic Spatial mapped all of San Francisco from aerial and street imagery over a single weekend.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Robots could be the biggest beneficiaries:&lt;/strong&gt; Vega lets robotics companies cheaply map real locations, train robots in simulations built from those maps, and then deploy them with 98% navigation success—beating the 94% achieved using synthetic training data.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Pokémon Go planted the seeds:&lt;/strong&gt; Niantic&#039;s decade-long experiment with location-based mobile gaming quietly built the spatial intelligence that now underpins Vega, with early player-contributed environment scans informing ideas that eventually made it into the model.&lt;/li&gt;
-&lt;/ul&gt;" data-chronoton-post-id="1151617" data-chronoton-expand-collapse="1" data-chronoton-analytics-enabled="1"></div>
-
-
-<p class="wp-block-paragraph">Niantic Spatial has unveiled <a href="https://www.nianticspatial.com/blog/vega">Vega</a>, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the hugely popular mobile game Pokémon Go—says the model will help machines navigate the real world.</p>
-
-
-
-<p class="wp-block-paragraph">Today’s frontier models are getting better at understanding the physical world, but because they are trained on words and images, their representation of reality is generally not up to date. AI labs have also been building generative “world models” trained on video footage, which try to understand the physical world by predicting the next frame in the same way that a large language model predicts the next word. This method can create effective representations of real-world spaces, but it is vulnerable to hallucinations that limit its usefulness. Humanoid robots of the future, for instance, will need to know exactly where things are, not where they plausibly <em>might</em> be.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">That’s the problem Vega is designed to solve, using real-world data. Users can input images, drone footage, or information from sensors or databases, and it will create a neural map: a representation of the world that incorporates everything it knows, from the placement of objects to the ways a place has changed over time. “This isn’t a hallucination of what could be,” says Dave Citron, Niantic Spatial’s chief product officer. “This is a ground-truth reality of the physical world.”</p>
-
-
-
-<figure data-media-title="Vega city scale reconstruction San Francisco" class="wp-block-video"><video height="1080" style="aspect-ratio: 1920 / 1080;" width="1920" controls src="https://wp.technologyreview.com/wp-content/uploads/2026/12/Vega-city-scale-reconstruction-San-Francisco.mp4"></video><figcaption class="wp-element-caption">With Vega, Niantic Spatial was able to build San Francisco from aerial and street-level imagery over the course of a weekend. </figcaption></figure>
-
-
-
-<p class="wp-block-paragraph">In the past, a company that wanted to map out one of its factories would have had to spend months scanning with lidar and stitching the data into a 3D model. With Vega, it can film a walk-through with an off-the-shelf 360-degree camera and get a reconstruction in minutes. That means sites can be regularly re-scanned to see what has changed. Although neural maps are designed to be read by other AIs, their understanding of the world also connects to language. Vega knows both where things are and what they are, so scanned sites can be searched with plain text: You can type in “fire extinguisher” or “pressure valve” to find such objects even if no one has labeled the scan.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Niantic Spatial says Vega can reconstruct a scene from a minute of 360-degree video about 25 times faster than its previous system. The company was able to build San Francisco from aerial and street-level imagery over the course of a weekend. Once a neural map has been built, Vega can figure out to within 17 centimeters, on average, where a photo from inside it was taken—even if it was taken in different weather conditions, from an unusual angle, or years earlier.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">The most obvious uses for this technology are in industrial infrastructure, Citron says: refineries, construction sites, data centers. Combined with other data, a neural map could reveal trends over time—that a hole in the roof of a building is getting bigger, for instance, or how construction traffic for a new data center is affecting the quality of the local roads.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">But Niantic Spatial is also pitching Vega to robotics companies, which could cheaply map a location, train robots in a simulation built from that map, and then use the map to guide them around without having to rely on GPS. Any data the robots collect from their sensors or cameras could also be fed into the map to keep it current.&nbsp;</p>
-
-
-
-
-
-<p class="wp-block-paragraph">This could be one approach to tackling the “sim-to-real gap” —the difficulty that robots trained in simulation have achieving some tasks in the real world, which differs from their simulated world in tiny ways. In a pilot with the robotics company Flexion, Niantic Spatial says, a navigation model trained on its data succeeded 98% of the time, compared with 94% for the same model trained on synthetic data. Since May, the company has also been <a href="https://www.technologyreview.com/2026/03/10/1134099/how-pokemon-go-is-helping-robots-deliver-pizza-on-time/">running a pilot</a> with Coco Robotics, which operates wheeled delivery robots in cities across the US and Europe.</p>
-
-
-
-<p class="wp-block-paragraph">Bill Lakeland, the CEO of Spexi, a drone imaging company that has been working with Niantic Spatial for the last couple of years, says the technology has sped up the process of converting footage from drone flights into maps that his customers can use to solve problems. “Google Earth is pretty to look at, but from a business perspective, you don’t need to look at it,” Lakeland says. “You just need the answer to the question.” Eventually, he says, humans might never need to look at a map again. Instead, they’ll simply ask an AI model to show all the roofs in the city that need replacing, or the buildings damaged in last night’s storm, or the cracks in the sidewalk wider than three millimeters.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">“The problem is a data gap, and particularly a real-time data gap,” says Neil Barbour, an analyst at S&amp;P Global who covers virtual 3D spaces. “As far as AI has come, it is missing an eye on the real world.” Barbour says Vega amounts to a “constantly updating digital twin that has layers of data that weren’t available to it before.”</p>
-
-
-
-<p class="wp-block-paragraph">Vega is now available to early-access customers through an API and will be rolled out more widely in January. Early users include the government of Singapore and the city of Rancho Cordova in California, which has mapped four square kilometers of its downtown by drone to use in a traffic simulation.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Some of Vega’s roots lie in the augmented-reality mobile game Pokémon Go, which at one time let players opt in to donate scans of their surroundings for research. Citron says some of the ideas spawned during that period of the company’s history made their way into Vega. Even when the technology was focused on mobile gaming, it was always rooted in the real world. “Niantic would not be in the position it is right now had they not had that five-to-10-year experiment with Pokémon Go,” Barbour says.</p>
-]]></content:encoded>
-					
-		
-		
-		<post-id xmlns="com-wordpress:feed-additions:1">1151617</post-id>	</item>
-		<item>
-		<title>Energy Systems for the Future</title>
-		<link>https://www.technologyreview.com/2026/12/08/1151604/energy-systems-for-the-future/</link>
-		
-		<dc:creator><![CDATA[MIT Technology Review Editors]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 15:54:39 +0000</pubDate>
-				<guid isPermaLink="false">https://www.technologyreview.com/?p=1151604</guid>
-
-					<description><![CDATA[]]></description>
-										<content:encoded><![CDATA[
-<figure class="wp-block-embed is-type-video is-provider-vimeo wp-block-embed-vimeo wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
-<iframe loading="lazy" title="Energy Systems for the Future" src="https://player.vimeo.com/video/1232041894?h=5da17581ac&amp;dnt=1&amp;app_id=122963" width="500" height="281" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-</div></figure>
-]]></content:encoded>
-					
-		
-		
-		<post-id xmlns="com-wordpress:feed-additions:1">1151604</post-id>	</item>
-		<item>
-		<title>The Download: The retro tech revival and AI&#8217;s communication problem</title>
-		<link>https://www.technologyreview.com/2026/12/08/1151583/the-download-the-download-retro-tech-ai-cryptography-communication/</link>
-		
-		<dc:creator><![CDATA[Thomas Macaulay]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 13:10:00 +0000</pubDate>
-				<category><![CDATA[The Download]]></category>
-		<guid isPermaLink="false">https://www.technologyreview.com/?p=1151583</guid>
-
-					<description><![CDATA[This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. Why nostalgia and retro tech went mainstream this year Engaging with throwback tech used to be a niche pursuit that would get you branded a Luddite, but over the past year,&#8230;]]></description>
-										<content:encoded><![CDATA[
-<p class="wp-block-paragraph"><em>This is today&#8217;s edition of </em><a href="https://forms.technologyreview.com/newsletters/briefing-the-download/?_ga=2.179569122.736533416.1649661040-405833893.1649413289"><em>The Download</em></a>,<em> our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology.</em></p>
-
-
-
-<h3 class="wp-block-heading">Why nostalgia and retro tech went mainstream this year<strong></strong></h3>
-
-
-
-<p class="wp-block-paragraph">Engaging with throwback tech used to be a niche pursuit that would get you branded a Luddite, but over the past year, it’s everywhere. DVD and Blu-ray sales are surging. It suddenly feels as if everyone’s using wired headphones, and instant cameras and dumb phones have become shiny “new” status symbols.</p>
-
-
-
-<p class="wp-block-paragraph">Graying consumers are naturally looking back, while nearly half of Gen Zers say they would prefer to live in the past, a time before constant connectivity. What binds their behaviors together seems to be a search for comfort and control in crazy times.</p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://www.technologyreview.com/2026/12/08/1150606/nostalgia-retro-tech-mainstream/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">Explore the retro tech going mainstream, from cassette players to mechanical keyboards, and what’s driving the revival</a>.</p>
-
-
-
-<p class="wp-block-paragraph"><em>—Daniel Seifert</em></p>
-
-
-
-<h3 class="wp-block-heading">AI’s cryptography scare exposed a communication problem that isn’t going away<strong></strong></h3>
-
-
-
-<p class="wp-block-paragraph">Last week, a series of AI-driven cryptography breakthroughs offered a dry run for the sorts of crises AI leaders have long warned us about. As dress rehearsals go, it was a communications disaster.</p>
-
-
-
-<p class="wp-block-paragraph">The NSA said the breakthroughs don’t pose an immediate risk, yet recommended an “immediate” transition to stronger encryption. Elon Musk tweeted that nobody’s cryptocurrency was safe, which wasn’t true. The secrecy, speculation, and contradictory claims made it nearly impossible to know how worried we should be.</p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">Find out why communicating AI risks is only getting harder</a>.</p>
-
-
-
-<p class="wp-block-paragraph"><em>—James O&#8217;Donnell</em></p>
-
-
-
-<p class="wp-block-paragraph"><a href="https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*"><strong>This story</strong></a> <strong>is from The Algorithm, our weekly AI newsletter.</strong> <a href="https://forms.technologyreview.com/newsletters/ai-demystified-the-algorithm/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*"><strong>Sign up</strong></a> <strong>to receive it in your inbox every Monday.</strong></p>
-
-
-
-<h3 class="wp-block-heading">Help us find the next winners of our Innovators Under 35 competition</h3>
-
-
-
-<p class="wp-block-paragraph">Every year, <em>MIT Technology Review</em> honors 35 of the world&#8217;s brightest young scientists, entrepreneurs, and inventors in our Innovators Under 35 list. Now, we’re looking for the class of 2027.</p>
-
-
-
-<p class="wp-block-paragraph">We want researchers and founders who are engineering solutions to society’s most formidable problems, from human disease to climate change.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Have someone in mind, or think you’d be a great candidate? <a href="https://www.technologyreview.com/2026/11/27/1149857/2027-innovators-under-35-competition-nominate/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">Here&#8217;s how to make a nomination before the January 19 deadline</a>.</p>
-
-
-
-<p class="has-medium-font-size wp-block-paragraph"><strong>The must-reads</strong></p>
-
-
-
-<p class="wp-block-paragraph"><em>I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.</em></p>
-
-
-
-<p class="wp-block-paragraph"><strong>1 Chinese smugglers are rerouting restricted Nvidia chips through Europe<br></strong>They&#8217;re moving them through the UK, Germany, France, and Denmark. (<a href="https://www.ft.com/content/e743600e-c23c-4e10-960b-421d689f8fa0?syn-25a6b1a6=1">FT</a> $)<br><em>+ JD Vance now wants Congress to tighten export controls.</em> (<a href="https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html">CNBC</a>)<br><em>+ Nvidia has privately said it could track chips to fight smuggling.</em> (<a href="https://www.technologyreview.com/2026/11/12/1148483/nvidia-chip-tracking/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">MIT Technology Review</a>)</p>
-
-
-
-<p class="wp-block-paragraph"><strong>2 Tesla and SpaceX have called off their merger talks<br></strong>The two couldn&#8217;t agree on a valuation. (<a href="https://www.axios.com/2026/12/07/tesla-spacex-musk-merger">Axios</a>)<br><em>+ It&#8217;s a blow to Elon Musk&#8217;s plans to fuse his AI empire together.</em> (<a href="https://www.reuters.com/legal/transactional/view-tesla-spacex-end-merger-talks-2026-12-07/">Reuters</a> $)<br><em>+ And puts pressure on Tesla to find a new growth engine.</em> (<a href="https://www.cnbc.com/2026/12/07/tesla-under-pressure-to-find-growth-with-spacex-merger-talks-on-ice.html">CNBC</a>)</p>
-
-
-
-<p class="wp-block-paragraph"><strong>3 Nvidia, OpenAI, and Microsoft are forming an AI agent alliance<br></strong>They want agents from different platforms to be interoperable.(<a href="https://www.bloomberg.com/news/articles/2026-12-07/nvidia-openai-microsoft-unite-to-make-ai-agents-more-useful">Bloomberg</a> $)<br><em>+ AI agents are not your “coworkers.”</em> (<a href="https://www.technologyreview.com/2026/06/29/1139849/ai-agents-are-not-your-coworkers/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">MIT Technology Review</a>)</p>
-
-
-
-<p class="wp-block-paragraph"><strong>4 The New York Times is suing Elon Musk&#8217;s SpaceXSI<br></strong>It claims Grok recites its articles word for word. (<a href="https://www.theguardian.com/science/2026/dec/08/new-york-times-sues-elon-musks-ai-company-for-copyright-infringement">Guardian</a>)<br><em>+ The lawsuit requests billions of dollars in damages.</em> (<a href="https://www.reuters.com/world/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-2026-12-08/">Reuters</a> $)</p>
-
-
-
-<p class="wp-block-paragraph"><strong>5 The super El Niño is briefly slowing how fast Earth gains heat<br></strong>Its warmth is helping Earth shed heat into space. (<a href="https://www.newscientist.com/article/2602586-super-el-nino-will-reduce-the-rate-at-which-the-planet-is-warming/?utm_campaign=RSS%7CNSNS&amp;utm_content=home&amp;utm_medium=RSS&amp;utm_source=NSNS">New Scientist</a> $)<br><em>+ But it is likely to make 2027 even hotter.</em> (<a href="https://www.technologyreview.com/2026/08/13/1141788/summer-heat-el-nino/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">MIT Technology Review</a>)</p>
-
-
-
-<p class="wp-block-paragraph"><strong>6 The UK will ban social media for under-16s from May<br></strong>It&#8217;s set to be one of the world&#8217;s toughest teen bans. (<a href="https://www.reuters.com/business/media-telecom/britains-sweeping-social-media-ban-under-16s-begin-may-2027-2026-12-07/">Reuters</a> $)<br><em>+ But platforms can escape it by redesigning their apps for kids.</em> (<a href="https://www.bbc.co.uk/news/articles/c6ly59eq830po">BBC</a>)</p>
-
-
-
-<p class="wp-block-paragraph"><strong>7 Meta is scrapping secrecy deals for its data centers<br></strong>It’s joined Amazon and Microsoft in ditching the NDAs. (<a href="https://www.nytimes.com/2026/12/07/technology/meta-data-center-nda.html">NYT</a> $)<br><em>+ A top Democrat is probing SpaceX&#8217;s data center deals.</em> (<a href="https://www.wsj.com/politics/policy/congressional-democrats-ramp-up-scrutiny-of-elon-musk-and-data-centers-528b4110?mod=rss_Technology">WSJ</a> $)</p>
-
-
-
-<p class="wp-block-paragraph"><strong>8 Eli Lilly&#8217;s new obesity drug is the most powerful yet<br></strong>Retatrutide outperformed the strongest GLP-1 in a trial. (<a href="https://arstechnica.com/health/2026/12/new-obesity-drug-retatrutide-confirmed-as-most-powerful-yet-in-head-to-head/">Ars Technica</a>)<br><em>+ GLP-1s could make eating disorders worse.</em> (<a href="https://www.technologyreview.com/2026/10/30/1147838/eating-disorders-rise-glp-1s-weight-loss-drugs/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">MIT Technology Review</a>)</p>
-
-
-
-<p class="wp-block-paragraph"><strong>9 Dutch tech firms want Europe to unite against a US chip bill<br></strong>They also want dialogue with China about the MATCH Act. (<a href="https://www.scmp.com/tech/policy/article/3377238/dutch-tech-group-calls-joint-eu-response-dialogue-china-block-us-match-act">SCMP</a>)</p>
-
-
-
-<p class="wp-block-paragraph"><strong>10 NASA&#8217;s Roman space telescope has unveiled its stunning first images<br></strong>Its vast field of view could usher in a new era of astronomy. (<a href="https://www.wired.com/story/nasas-first-roman-space-telescope-images-new-era-astronomy/">Wired</a> $)<br><em>+ It can also detect killer asteroids.</em> (<a href="https://www.technologyreview.com/2026/08/05/1141200/nasas-roman-telescope-detect-asteroids/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">MIT Technology Review</a>)</p>
-
-
-
-<p class="has-medium-font-size wp-block-paragraph"><strong>Quote of the day</strong></p>
-
-
-
-<h2 class="wp-block-heading"><strong>“AI is not the 4th branch of government.”</strong></h2>
-
-
-
-<p class="wp-block-paragraph">—Maggy Krell, a Democratic member of the California Assembly, <a href="https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban">tells NPR</a> that she wants to void any state law where a machine, rather than people, made the decisions.</p>
-
-
-
-<p class="has-medium-font-size wp-block-paragraph"><strong>One more thing</strong></p>
-
-
-<div class="wp-block-image">
-<figure class="wp-block-image size-large"><img loading="lazy" decoding="async" width="2281" height="1284" src="https://wp.technologyreview.com/wp-content/uploads/2024/04/Users_Glass-thumb.jpg?w=840" alt="girl holding a cell phone seen in a cracked glass" class="wp-image-1090997" srcset="https://wp.technologyreview.com/wp-content/uploads/2024/04/Users_Glass-thumb.jpg 2281w, https://wp.technologyreview.com/wp-content/uploads/2024/04/Users_Glass-thumb.jpg?resize=300,169 300w, https://wp.technologyreview.com/wp-content/uploads/2024/04/Users_Glass-thumb.jpg?resize=768,432 768w, https://wp.technologyreview.com/wp-content/uploads/2024/04/Users_Glass-thumb.jpg?resize=1536,865 1536w, https://wp.technologyreview.com/wp-content/uploads/2024/04/Users_Glass-thumb.jpg?resize=2048,1153 2048w" sizes="auto, (max-width: 2281px) 100vw, 2281px" /><div class="image-credit">TOM HUMBERSTONE</div>
-</figure>
-</div>
-
-
-<h4 class="wp-block-heading">It’s time to retire the term “user”<strong></strong></h4>
-
-
-
-<p class="wp-block-paragraph">People have been called “users” for a long time. Often, it’s the right word to describe people who use software. But “users” is also unspecific enough to refer to just about everyone. It can accommodate almost any big idea or long-term vision.</p>
-
-
-
-<p class="wp-block-paragraph">We use—and are used by—computers and platforms and companies. The label &#8220;user&#8221; suggests these interactions are deeply transactional, but they’re frequently quite personal. Is it time for a more human vocabulary? <a href="https://www.technologyreview.com/2024/04/19/1090872/ai-users-people-terms/?utm_source=the_download&amp;utm_medium=email&amp;utm_campaign=the_download.unpaid.engagement&amp;utm_term=*%7CSUBCLASS%7C*&amp;utm_content=*%7CDATE:m-d-Y%7C*">Read the full story</a>.</p>
-
-
-
-<p class="wp-block-paragraph"><strong><br></strong><em>—Taylor Majewski</em></p>
-
-
-
-<p class="has-medium-font-size wp-block-paragraph"><strong>We can still have nice things</strong></p>
-
-
-
-<p class="wp-block-paragraph"><em>A place for comfort, fun, and distraction to brighten up your day. (Got any ideas?</em> <a href="mailto:thomas.macaulay@technologyreview.com"><em>Drop me a line</em></a><em>.)</em></p>
-
-
-
-<p class="wp-block-paragraph">+ A clever dog has <a href="https://www.youtube.com/watch?v=l61V5fUBCfg">trained her subordinate owner</a> to complete tasks when she rings a bell.<br>+ Fed up with endless scrolling, Kevin Noki built himself a working <a href="https://www.youtube.com/watch?v=iahWN18jeBo">1980s-style brick phone</a>.<br>+ This <a href="https://www.mrbreakfast.com/">deliciously old-school website</a> combines 2,800 breakfast recipes with a history of 1,693 cereals.<br>+ NTS has compiled a <a href="https://www.youtube.com/watch?v=AsqyGaCT9wc">terrific two-hour mix</a> of the jazz records that fill the pages of Haruki Murakami&#8217;s novels.</p>
-
-
-
-<p class="wp-block-paragraph"></p>
-]]></content:encoded>
-					
-		
-		
-		<post-id xmlns="com-wordpress:feed-additions:1">1151583</post-id>	</item>
-		<item>
-		<title>Why nostalgia and retro tech went mainstream this year</title>
-		<link>https://www.technologyreview.com/2026/12/08/1150606/nostalgia-retro-tech-mainstream/</link>
-		
-		<dc:creator><![CDATA[Daniel Seifert]]></dc:creator>
-		<pubDate>Tue, 08 Dec 2026 09:40:15 +0000</pubDate>
-				<category><![CDATA[Humans and technology]]></category>
-		<category><![CDATA[App]]></category>
-		<category><![CDATA[Summary]]></category>
-		<guid isPermaLink="false">https://www.technologyreview.com/?p=1150606</guid>
-
-					<description><![CDATA[Kari Lawler isn’t your typical twentysomething. Talk of the latest smartphone is not her vibe. But mention the Commodore Amiga A500, a computer released in 1987, and her eyes light up. Lawler, a YouTuber, has amassed 100,000 followers by tinkering with old technology, from Game Boys to early-1980s speech synthesizers.&#160; As befits a streamer whose&#8230;]]></description>
-										<content:encoded><![CDATA[<div data-chronoton-summary="&lt;ul&gt;&lt;br&gt;&lt;li&gt;&lt;strong&gt;Nostalgia as self-medication:&lt;/strong&gt; Amid AI anxiety and constant connectivity, growing numbers of people are reaching for older, simpler gadgets. This year has seen a big cultural impulse to self-soothe with the comforting imperfections of analog tech.&lt;/li&gt;&lt;br&gt;&lt;li&gt;&lt;strong&gt;Retro is booming business:&lt;/strong&gt; From mechanical keyboards to cassette players to dumb phones, the market for deliberately limited technology is surging. Among 18-to-24-year-olds, non-smartphone sales jumped 148% between 2021 and 2024.&lt;/li&gt;&lt;br&gt;&lt;li&gt;&lt;strong&gt;It&#039;s not just aesthetics—it&#039;s control:&lt;/strong&gt; Wired headphones, disposable cameras, and single-purpose gadgets offer something smartphones can&#039;t: a clear on/off relationship with technology. &quot;The limitation becomes the pleasure,&quot; says one cassette-player maker.&lt;/li&gt;&lt;br&gt;&lt;li&gt;&lt;strong&gt;Tech tribalism is coming:&lt;/strong&gt; Experts predict a split by 2030 between people who go all-in on AI-first living and those who deliberately retreat to older devices. Humans, one digital minimalist notes, have &quot;an amazing way of swimming against the current when motivated enough.&quot;&lt;/li&gt;&lt;br&gt;&lt;/ul&gt;" data-chronoton-post-id="1150606" data-chronoton-expand-collapse="1" data-chronoton-analytics-enabled="1"></div>
-
-
-<p class="wp-block-paragraph">Kari Lawler isn’t your typical twentysomething. Talk of the latest smartphone is not her vibe. But mention the Commodore Amiga A500, a computer released in 1987, and her eyes light up. Lawler, a YouTuber, has amassed <a href="https://www.youtube.com/@karilawler/videos">100,000</a> followers by tinkering with old technology, from Game Boys to early-1980s speech synthesizers.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">As befits a streamer whose setup looks like what you’d get if a tech lab exploded in a 1980s Walmart—crammed with Etch-A-Sketches, a cutout of David Hasselhoff at his <em>Knight Rider</em> sexiest, Nerf guns, and Sega Mega Drive consoles—Lawler loves the tangibility of old hardware and enjoys taking it apart to understand how it works. “On the one hand you could argue that computers are more accessible than ever,” she says, “but it feels like we are getting further and further away from the general public having the ability to truly operate and understand them.”<br><br>Her channel is helping remedy that, in part by tapping into beloved media. “There’s a strong link between pop culture and retro tech,” she says. “A lot of my interest comes from seeing the cool technology in classic films.” In her latest video, she re-created the “Easy Money” ATM hacking scene from <em>Terminator 2,</em> complete with an authentic 1989 Atari Portfolio minicomputer. Videos like this, she says, introduce younger generations to tech they’ve never seen before and engage them not just as consumers but as budding gearheads who see gadgets as artifacts—and portals to the past.&nbsp;</p>
-
-
-
-<figure class="wp-block-image alignleft size-large is-resized"><img loading="lazy" decoding="async" height="2000" width="1858" src="https://wp.technologyreview.com/wp-content/uploads/2026/12/tamagochi.png?w=840" alt="" class="wp-image-1151545" style="width:auto;height:250px" srcset="https://wp.technologyreview.com/wp-content/uploads/2026/12/tamagochi.png 2787w, https://wp.technologyreview.com/wp-content/uploads/2026/12/tamagochi.png?resize=279,300 279w, https://wp.technologyreview.com/wp-content/uploads/2026/12/tamagochi.png?resize=768,827 768w, https://wp.technologyreview.com/wp-content/uploads/2026/12/tamagochi.png?resize=1858,2000 1858w, https://wp.technologyreview.com/wp-content/uploads/2026/12/tamagochi.png?resize=1427,1536 1427w, https://wp.technologyreview.com/wp-content/uploads/2026/12/tamagochi.png?resize=1903,2048 1903w" sizes="auto, (max-width: 1858px) 100vw, 1858px" /></figure>
-
-
-
-<p class="wp-block-paragraph">Most of her uploads trigger nostalgia ripples that extend beyond her immediate audience, kick-starting conversations among families. “One of my favorite things to hear is when people say they introduced their younger relatives to retro computing through my videos,” she says. “I think it helps to experience the items older generations grew up with—the games they played, the consoles they used.”<br><br>Engaging with throwback tech used to be a niche pursuit that would get you branded a Luddite, but over the past year, it’s popped up everywhere. DVD and Blu-Ray sales are <a href="https://www.accio.com/business/dvd-sales-numbers-trend">surging</a>. It suddenly feels as if everyone’s using wired headphones, and instant cameras and dumb phones have become shiny “new” status symbols among everyone from <a href="https://www.telegraph.co.uk/news/2026/04/27/brick-phones-are-the-new-elite-status-symbol/">high flyers</a> to screen-fatigued <a href="https://www.theguardian.com/society/2024/apr/27/the-boring-phone-stressed-out-gen-z-ditch-smartphones-for-dumbphones">teens</a>. Tamagotchi (chirruping, needy pocket-size digital pets that were hugely popular in the ’90s) have <a href="https://www.japantimes.co.jp/business/2026/11/23/tamagotchi-30th-anniversary/">cumulatively</a> sold <a href="https://www.asahi.com/ajw/articles/15993402">100 million units</a> globally since their release, with a recent surge driven by “kidults” looking to share their childhood enthusiasm with their Gen Alpha broods. Arcades crammed with <a href="https://www.bristol247.com/lifestyle/news-lifestyle/new-retro-gaming-arcade-to-open-in-bristol/">retro</a> cabinet-style games are <a href="https://www.news10.com/news/rensselaer-county/new-retro-arcade-bar-lounge-opens-in-troy/">opening</a> and making video games social again. Smartphone-free anti–Big Tech festivals have been held in the <a href="https://www.uitagendautrecht.nl/en/articles/antibigtechpunkjam-weg-met-big-tech/">Netherlands</a> and New York (the mascot for the latter event is <a href="https://reformy.kz/en/brooklyn-puppet-describes-the-luddite-movement-against-big-tech/">Gowanus</a>, a puppet made of trash who “opposes the machines that harm the common good”).</p>
-
-
-
-<h3 class="wp-block-heading"><strong>Why everyone wants to look back</strong></h3>
-
-
-
-<p class="wp-block-paragraph">It’s hard to pin down what exactly is behind this wistful craze. Ask tinkerers like Lawler and they might highlight the aesthetic and mental pleasure of working with older devices. <a href="https://www.scientificamerican.com/article/how-nostalgia-keeps-friendships-alive/">Sociologists</a> say a love of specific eras is a great way to find your tribe in a world that feels isolating, and other experts say old media like vinyl slows consumption down and makes it more intentional. What binds all these behaviors together seems to be a search for <a href="https://www.apa.org/news/podcasts/speaking-of-psychology/nostalgia">comfort</a> and control in crazy times.</p>
-
-
-
-<p class="wp-block-paragraph">Paradoxically, there’s comfort in rebellion. As artificial intelligence swarms into every corner of life, many consumers are gleefully gearing up for the future. They’re buying Meta AI glasses or tracking every micro-biometric via smart watch. But many others dislike having tech pressed upon them. A recent global survey by market researchers the Harris Poll, 4As, and Infillion found that <a href="https://www.marketingbrew.com/stories/harris-poll-ai-fatigue-less-trust-ai-generated-ads-cannes-lions">54% of people</a> say hearing about AI constantly is “starting to annoy me.”<br><br>It’s no surprise, then, that a <a href="https://www.marketgrowthreports.com/market-reports/mechanical-keyboard-market-113492">growing</a> number of consumers are seeking out the chunky feel of older tech. For example, the weighty, loud plastic clack of keys, once deemed deeply uncool, is now a selling point. The mechanical-keyboard market grew from <a href="https://www.cnbc.com/2020/01/12/why-mechanical-keyboards-are-becoming-more-popular-among-techies.html">$705 million in 2017</a> to <a href="https://www.marketresearchfuture.com/reports/mechanical-keyboard-market-1215">$2.7 billion</a> in 2025, according to the analyst firm <a href="https://www.marketresearchfuture.com/reports/mechanical-keyboard-market-1215">Market Research Future</a>, driven largely by e-sports and the rise in working from home. That market is projected to increase by nearly 6% a year from <a href="https://www.marketresearchfuture.com/reports/mechanical-keyboard-market-1215">2026 to 2035</a>.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">But there may be more than just aesthetics and geeky performative purchasing going on. The <a href="https://www.keychron.com/blogs/news/are-mechanical-keyboards-better-for-gaming">rich sound and feel</a> create sensory feedback—each click gives your brain confirmation of every decision, something you don’t get with flatter, less clamorous modern keyboards or touchscreens. It’s what thinkers like the psychologist James J. Gibson and his <a href="https://flanz.org.nz/flanzorg/wp-content/uploads/2016/06/DEANZ16-Conference-proceedings11-April.pdf">adherents</a> call <a href="https://journals.sagepub.com/doi/pdf/10.2304/ciec.2010.11.4.415">haptic “affordances,”</a> meaning the properties through which the physical world invites us to participate. Stairs invite us to climb. Hefty buttons invite us to click. Slick smartphone touchscreens? Not really.<br><br>In an ideal world, a growing mass of future-skeptics say, they wouldn’t be here at all. Many yearn for eras they never experienced. This year, a survey of 3,000 people carried out by NBC News found that nearly half of Gen Zers say they would prefer to live in the past—specifically, a time before constant connectivity, when (as one respondent put it) technology was <a href="https://ground.news/article/discomfort-with-modern-technology-shapes-gen-zs-desire-to-live-in-the-past_d4e820?pcx=1">“made for one thing at a time.”<br><br></a>Lacking a time machine, what’s a burnt-out consumer to do? Bring the past to life by embracing old gadgets, imperfections and all.</p>
-
-
-
-<h3 class="wp-block-heading"><br><strong>Track to the future</strong></h3>
-
-
-
-<p class="wp-block-paragraph">The ’80s are chic again. Pop culture, from <em>Stranger Things</em> to <em>Rivals</em> (an adaptation of the Jilly Cooper bonkbuster book set in ’80s England), has both misty-eyed Gen Xers and wide-eyed kids thinking about the brash, relatively innocent comforts of the Reagan years. And if there’s one prop those shows love, it’s a Walkman. Grandparent to the iPod, it changed the way we listened to music, and made us look good doing it.<br><br>As with keyboards, buyers are rushing to experience that tangible past. But how?&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Cassettes and their players stopped being mass-produced decades ago. Luckily, small companies like We Are Rewind heard the nostalgia blowing in the wind. Getting set up as a new cassette-player manufacturer wasn’t easy, though. As cofounder Matthieu Mazières explains, the industrial ecosystem around the technology has withered.“There are only a handful of suppliers left, so you cannot simply take an old Walkman and reproduce it. Some components no longer exist; some manufacturing knowledge [is] lost,” he says.“We’re working with a technology that is older than some of the people on our team!”&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">The result is a $159 <a href="https://www.wearerewind.com/en-int/products/lecteur-cassette-rose-et-vert-edith">cassette player meant to be ogled</a>, with a porthole in its aluminium body showing off the mechanical guts, thick rows of buttons designed to click satisfyingly, bright yellow foam earbuds, and a range of color schemes from ’80s-style neon orange to the rainbow of Pink Floyd’s iconic <em>Dark Side of the Moon</em> cover art. Modern touches are minor but effective, like a rechargeable lithium-ion battery and a Bluetooth connection.<br><br>The selling point is not how much the player can do, but how little. Its minimal features, <a href="https://leafandcore.com/2025/08/22/im-using-a-cassette-player-now-yes-really/">users say</a>, are a <a href="https://www.youtube.com/watch?v=KhaiZUpOk0k">tactile, engaging balm</a> compared with digital listening. Spotify interrupts you with endless ads unless you fork out for premium, and music players on our phones compete with notifications. Cassettes offer “an element of purpose,” says Avi Greengart, founder of the technology advisory firm <a href="https://www.techsponential.com/">Techsponential</a>: “When you put on an album, you are engaging with the music directly rather than letting an algorithm select from an endless playlist of everything.”&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Single-purpose gadgets like retro music players, he says, also allow room for boredom, an experience many consumers are (re)learning is a good thing. At the same time, he says, there’s “an increased awareness that being distracted or even radicalized by apps on smartphones is hurting our mental health and productivity.” Many of us openly acknowledge we have a problem. A Pew Research survey from this summer found that <a href="https://www.pewresearch.org/short-reads/2026/09/01/about-half-of-americans-say-they-spend-too-much-time-on-their-smartphone/">over half of Americans</a> admit they spend too much time on their smartphone.<br><br>“Obsolete” tech, from vinyl to cassettes, should have been killed off by more “efficient” new models, Mazières says. “But efficiency isn’t the only thing people care about. Sometimes they want the opposite. They want to slow down. The limitation becomes the pleasure.”</p>
-
-
-<div class="wp-block-image">
-<figure class="wp-block-image alignwide size-large"><img loading="lazy" decoding="async" width="800" height="800" src="https://wp.technologyreview.com/wp-content/uploads/2026/12/nostalgia2-5-final.webp?w=800" alt="" class="wp-image-1150824" srcset="https://wp.technologyreview.com/wp-content/uploads/2026/12/nostalgia2-5-final.webp 800w, https://wp.technologyreview.com/wp-content/uploads/2026/12/nostalgia2-5-final.webp?resize=150,150 150w, https://wp.technologyreview.com/wp-content/uploads/2026/12/nostalgia2-5-final.webp?resize=300,300 300w, https://wp.technologyreview.com/wp-content/uploads/2026/12/nostalgia2-5-final.webp?resize=768,768 768w" sizes="auto, (max-width: 800px) 100vw, 800px" /><div class="image-credit">CHRISSIE ABBOTT</div>
-</figure>
-</div>
-
-
-<p class="wp-block-paragraph">They also don’t want the art they love to be hidden in an algorithm. “A beautiful cassette player next to a collection of tapes can almost become part of the interior architecture of a room,” says Mazières. “The cassette itself is a fantastic visual object. The artwork, the typography, the colors—when you put dozens of them together, you create something very personal.” The blend of audio and art has helped We Are Rewind sell over 70,000 players since it launched in 2020.</p>
-
-
-
-<p class="wp-block-paragraph">Other audio consumers are not retreating all the way to the ’80s but regressing only a decade or two. Wired headphones are finding favor again, with global sales up <a href="https://www.circana.com/post/wired-headphones-growth-is-a-throwback-to-2016">by 20%</a> at the start of 2026, according to the analytics firm Circana. This November, Sony re-released its iconic MDR-3R wired headphones. The <a href="https://uk.style.yahoo.com/sony-just-brought-back-iconic-160054345.html">half-century-old design</a>, lightly updated with in-line mics, promptly <a href="https://www.instagram.com/reel/Df7uKAGAmjA/">sold out multiple times.</a> It’s partly a countercurrent to the tide. Major brands like Apple cut the cord years ago in favor of AirPods and other wireless in-ear sets, which both audiophiles and mass consumers often complain are uncomfortable or lacking in audio quality. They also require charging and rely on sometimes fiddly Bluetooth connections. And they’re expensive—a pair of wireless AirPods Max 2 will set you back <a href="https://www.apple.com/shop/buy-airpods/airpods-max-2">$549</a>, while the wired equivalent costs only <a href="https://www.apple.com/shop/product/myqy3am/a/earpods-usb-c">$19.</a></p>
-
-
-
-<p class="wp-block-paragraph">Conversely, the simplicity of wired earbuds is their biggest asset. “They’re always charged, are clearly connected or disconnected with a physical action, and in-line microphones often sound better than more sophisticated headsets, simply because the mic is placed right next to your mouth,” says Greengart.&nbsp;</p>
-
-
-
-<p class="wp-block-paragraph">Psychologically, some <a href="https://www.instagram.com/reel/Dc301d_o4Il/?hl=bn">users</a> report that the presence of wires makes them feel more connected to the moment of listening. That may explain why a whole new generation of young lovers are <a href="https://www.instagram.com/p/DYsdRIbkWxi/?hl=en">discovering</a> the Y2K-era frisson of sharing an earbud with your crush. Social media accounts like <a href="https://www.instagram.com/wireditgirls/?hl=en">wireditgirls</a>, which features chic women sporting wires as a laid-back lifestyle accessory, also don’t hurt when it comes to spreading the word that cords are cool again.</p>
-
-
-
-<h3 class="wp-block-heading"><br><strong>Dumb is the new smart</strong></h3>
-
-
-
-<p class="wp-block-paragraph">In an age of anxiety, dumb phones are also hot commodities that come with much less baggage than their contemporary cousins. We all now know that as we watch content, the apps on our phone are watching <a href="https://www.washingtonpost.com/technology/2025/01/07/phone-listening-target-ads-iphone-siri/">back</a>: harvesting personal data, tracking our movement, and listening for keywords to target ads.<br><br>For many, this is getting tiresome, and dumb phones are the logical response. These phones—once the preserve of technophobes and people with something to hide—are booming among average Joes and Janes, especially young ones.<br><br>Among those aged 18 to 24, sales of non-smart phones <a href="https://www.washingtontimes.com/news/2025/apr/18/generation-z-bringing-back-flip-phone-young-people-go-dopamine-diet/?srsltid=AYCX9vKu1Y7V-zLmOeVG8h8qgueZlpGYGBZ57QwP3TmMRQsGDtyOX1aU">jumped by 148%</a> between 2021 and 2024, according to the peer-reviewed <em>Partners Universal Innovative Research Publication</em>. No surprise, perhaps, that a generation that’s been bombarded by claims about the harms of blue-light-emitting screens and notification overload are enjoying the pleasures of WhatsApp-less devices. According to Jose Briones, moderator of the r/dumphones forum on Reddit (whose weekly visitor count exploded from <a href="https://www.wired.com/story/dumbphones-reddit-last-good-place/">under 10,000</a> in 2020 to <a href="https://www.reddit.com/r/dumbphones/">150,000</a> today), attractive retro aesthetics, a hunger for less screen time, and a concern for privacy are key motivators among the community.. </p>
-
-
-
-<figure class="wp-block-image alignright size-large is-resized"><img loading="lazy" decoding="async" height="2000" width="2392" src="https://wp.technologyreview.com/wp-content/uploads/2026/12/flip-phone.png?w=840" alt="" class="wp-image-1151544" style="width:300px;height:auto" srcset="https://wp.technologyreview.com/wp-content/uploads/2026/12/flip-phone.png 3000w, https://wp.technologyreview.com/wp-content/uploads/2026/12/flip-phone.png?resize=300,251 300w, https://wp.technologyreview.com/wp-content/uploads/2026/12/flip-phone.png?resize=768,642 768w, https://wp.technologyreview.com/wp-content/uploads/2026/12/flip-phone.png?resize=1536,1284 1536w, https://wp.technologyreview.com/wp-content/uploads/2026/12/flip-phone.png?resize=2048,1712 2048w" sizes="auto, (max-width: 2392px) 100vw, 2392px" /></figure>
-
-
-
-<p class="wp-block-paragraph">In the US, Briones says, a growing number of public surveillance technologies like automatic license plate recognition cameras are behind the pushback, but there’s also something bigger going on. “I think a major reason driving people toward simple technology is the ‘inescapable’ nature of technology in our lives,” says Briones, who also <a href="https://josebriones.org/">authored</a> <em>Low-Tech Life: A Guide to Digital Minimalism</em> and runs the online platform Dumbphone Finder. “In the ’90s or aughts, technology at home or work was something that most people adopted willingly or opted into.” Now, he argues, it’s a requirement for a functional modern life, and “people want to exercise a certain level of free will and opt out of a ‘mandated’ system.”  </p>
-
-
-
-<p class="wp-block-paragraph">A booming sub-industry has also sprung up to help make your distracting smartphone a little dumber. NFC keycards like the <a href="https://bloom.inc/products/bloom-card/">Bloom Card</a>, for instance, will block distracting apps with a tap against your phone. Other “friction-based” apps make it <a href="https://usemado.app/blog/bloom-app-blocker">deliberately difficult</a> for users to binge on addictive content by introducing time limits, scheduling lockout times, or requiring a physical QR code scan.</p>
-
-
-
-<h3 class="wp-block-heading">&nbsp;<br><strong>The past as a product</strong></h3>
-
-
-
-<p class="wp-block-paragraph">Nostalgia has always been a powerful driver of behavior. Now, the desire to turn the clock back is stronger than ever. As Google Trends will tell you, use of the phrase “back in the day” online has spiked by <a href="https://trends.google.com/explore?q=%2522back%2520in%2520the%2520day%2522&amp;date=all&amp;geo=Worldwide">400%</a>&nbsp; since 2004. What’s going on? Gary Cross, a professor of history at Pennsylvania State University and author of <em>Consumed Nostalgia:</em> <em>Memory in the Age of Fast Capitalism</em>, argues that the phenomenon sped up along with post–World War II consumerism.<br><br>Pop culture has helped keep desire for the past alive since well before <em>Back to the Future</em> made viewers long for the 1950s the way modern viewers long for the ’80s. “The rebooting has become more common today, but it had predecessors much earlier—as far back as sheet music from the 1890s consumed in the 1920s,” Cross says. It’s a pattern that will recur, not least because reboots are often cheaper and more likely to succeed in an uncertain media market: “Despite a culture that worships novelty, consumers like the familiar—or at least bits of the familiar mixed in.”<br><br>That love of the familiar explains why studios happily bankrolled not one but two recent movies based on the game Super Mario Bros., with a sequel that became the <a href="https://www.hollywoodreporter.com/movies/movie-news/the-super-mario-galaxy-movie-box-office-record-1-billion-1236615709/">first billion-dollar-grossing film of 2026</a>. Each spawned a flood of nostalgic <a href="https://cedars.cedarville.edu/2023/04/the-super-mario-bros-movie-provides-nostalgia-for-fans/">discourse</a> online, buoyed by <a href="https://www.youtube.com/watch?v=xJNBAQvEKSM">merchandise</a> and booming secondhand sales of <a href="https://icon-era.com/statistics/nes-classic-edition/">Nintendo consoles</a>. The humble Game Boy is now a collectible and commodity, with games reselling at auction for tens of <a href="https://www.smh.com.au/technology/video-games/with-a-boom-on-the-horizon-are-old-video-games-the-new-vinyl-20220125-p59qzf.html">thousands</a> of dollars.</p>
-
-
-
-<div class="flourish-embed flourish-text-annotator" data-src="visualisation/31149648?1184216"><script src="https://public.flourish.studio/resources/embed.js"></script></div>
-
-
-
-<p class="wp-block-paragraph">Aging and nostalgia go hand in hand. So as the global elderly population mushrooms (those <a href="https://www.un.org/en/global-issues/ageing">aged over 65</a> are set to outnumber people under 18 by 2070, according to the United Nations), it’s no wonder those graying consumers are looking back.</p>
-
-
-
-<p class="wp-block-paragraph">But old tech is also beloved by some youngsters who never experienced the era of its original release. For under-20s, a digital camera feels pleasingly exotic, and a disposable model even more so. Harry Styles did his part to spread low-tech love to Gen Z when he banned phone cameras at his concert this year and handed out <a href="https://petapixel.com/2026/03/12/harry-styles-banned-phones-from-his-concert-and-handed-out-20000-disposable-cameras/">20,000</a> disposable snap-shooters.</p>
-
-
-
-<p class="wp-block-paragraph">Tangible pleasures aside, there are darker themes propelling the retro wave. Just as the end of the Cold War led the West to experience a collapse of purpose and what the cultural theorist Mark Fisher called our “<a href="https://www.scup.com/doi/pdf/10.18261/issn.2000-7493-2019-01-07">lost futures</a>,” this current age of constant crisis has hardened into what Katharina Niemeyer, professor of media theory at the Université du Québec à Montréal, dubs “timesickness.” Niemeyer, whose work deals extensively with <a href="https://link.springer.com/book/9783032389923">nostalgia and society</a>, argues that our current obsession with retro media and analog gadgets is an attempt to self-medicate.</p>
-
-
-
-<p class="wp-block-paragraph">Nostalgia, she reminds us, was first diagnosed in the 17th century not as a cultural trend, but as a physical illness, where one pined for <a href="https://www.tandfonline.com/doi/full/10.1080/0268117X.2022.2074874#d1e493">one’s home</a> and the innocent days of childhood. In contrast, reaching for a 35mm camera or vinyl record is now framed by <a href="https://www.psychologytoday.com/sg/blog/am-i-dying/202601/analog-hobbies-a-new-self-care-trend">psychologists</a> as an act of personal care: The comforting, simple imperfections of older tech are part of the medicine. As she notes, analog friction is “our answer to the machines of perfection that we ourselves have built.”</p>
-
-
-
-<p class="wp-block-paragraph">Niemeyer imagines that the next few years could see the very things we are trying to escape—AI and Big Tech—capitalizing ever more on this love of the good ol’ days. The commodification of the past is nothing new, and we can see it today in “the accumulation of old objects for sale online, the omnipresence of digitized media texts from the past, the reruns from the media, and AI-generated pictures simulating the ’80s,” she says.</p>
-
-
-
-<p class="wp-block-paragraph">Is Matthieu Mazières of We Are Rewind worried about such coldhearted commercialization of nostalgia? He maintains with typical Gallic poise that it could “actually strengthen the appeal” of physical objects like cassette players. In fact, the more our everyday lives become automated and virtual, he says, the more users will revolt by seeking warm-blooded, tangible human experiences. “For us,” he says, “authenticity comes from respecting the object itself—how it works, its history, and the music culture surrounding it. We are not trying to sell an illusion of the past, but to bring back experiences that still have meaning today.”</p>
-
-
-
-<p class="wp-block-paragraph">Digital minimalist Briones, meanwhile, expects retro-tech adoption to be uneven in the next few years. He uses postwar population distribution as an example. When suburbia became the dominant American lifestyle in the 1950s, he notes, not everyone moved into cookie-cutter houses. Some welcomed suburban life, others remained in cities, and many rural communities stubbornly maintained traditional ways of living.</p>
-
-
-
-<p class="wp-block-paragraph">He expects a form of tech tribalism to emerge along similar lines by 2030: “Some people will fully embrace AI-first living and give their credit card, address, and Social Security number to whatever agent wins the AI race. Others will intentionally use older devices and digital-minimalist tools when away from work to strike a balance.” Some may rebel against AI altogether, casting off whatever tech shackles they can. “Humans,” Briones says, “have an amazing way of swimming against the current when motivated enough.”</p>
-]]></content:encoded>
-					
-		
-		
-		<post-id xmlns="com-wordpress:feed-additions:1">1150606</post-id>	</item>
 	</channel>
 </rss>
