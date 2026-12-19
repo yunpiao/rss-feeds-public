@@ -1,5 +1,50 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[分享创造] 文件快递柜 FileCodeBox：端到端加密，取件码即密钥，服务器只存密文｜Docker 一键部署</title><link>https://www.v2ex.com/t/1265993#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265993</guid><pubDate>Sat, 19 Dec 2026 19:06:38 +0000</pubDate><description>
+<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[程序员] 有没有 comment 灵活方便点的工具，求推荐</title><link>https://www.v2ex.com/t/1265995#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265995</guid><pubDate>Sat, 19 Dec 2026 22:34:27 +0000</pubDate><description>
+	&lt;p&gt;非程序员，任务以写作为主，AI 直出的基本不能现成用，往往需要逐段主句精细打磨，需要一个工具能提供多种灵活标记方式+session 管理+多文件预览管理，请大佬们推荐，谢谢&lt;/p&gt;
+&lt;p&gt;既往用的一些工具情况对比&lt;/p&gt;
+&lt;p&gt;obsidian+claudian 等对话类插件：&lt;br/&gt;
+自动默认将打开文档+选中文字添加上下文，新建对话方便，文件管理预览方便；&lt;br/&gt;
+标签页（session）一多难管理，无法同时多处 comment，多任务的时候自动添加的上下文很容易搞混&lt;/p&gt;
+&lt;p&gt;chatgpt app：&lt;br/&gt;
+可以手动添加选中文字作为上下文，稍微有点麻烦，无法多处 comment，文件管理预览比如 obsidian 方便&lt;/p&gt;
+&lt;p&gt;obsidian+comment 类插件：&lt;br/&gt;
+没深入使用，初步测了几个，感觉与 claudian 优缺点互换&lt;/p&gt;
+&lt;p&gt;REX+plannotator-tui：&lt;br/&gt;
+初上手感觉挺好，agent 里调用 comment 很方便；然而，文件里调用 comment 不方便，多个对话时感觉有的对话内容没有被捕捉，另外文件管理预览需要配合其他&lt;/p&gt;
+&lt;p&gt;plannotator：&lt;br/&gt;
+与上面类似，annotate 连接的页面用的很舒服，支持文件夹使得多文件处理方便，可惜提交 comment 之后业务就中断了（类似一次性的）&lt;/p&gt;
+
+	</description></item><item><title>[推广] 分享一个多模型 API 聚合平台 CometAPI，附优缺点（含 AFF，介意勿点）</title><link>https://www.v2ex.com/t/1265994#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265994</guid><pubDate>Sat, 19 Dec 2026 20:25:20 +0000</pubDate><description>
+	&lt;p&gt;最近项目里同时要用好几家的模型，GPT、Claude、Gemini 加上 DeepSeek、Qwen 这些开源的，每家单独注册、充值、管 Key，账单也分散，挺折腾。后来试了 CometAPI，简单说下情况。&lt;/p&gt;
+&lt;p&gt;一、它是什么&lt;/p&gt;
+&lt;p&gt;和 OpenRouter 类似的 API 聚合平台，一个 Key 调 500+ 模型，文本、图像、语音、视频都有。切换模型只需要改 model 参数。&lt;/p&gt;
+&lt;p&gt;二、接入方式&lt;/p&gt;
+&lt;p&gt;兼容 OpenAI 格式，原来用 OpenAI SDK 的代码改两处就行：&lt;/p&gt;
+&lt;p&gt;api_key 换成 CometAPI 的 Key&lt;br/&gt;
+base_url 换成 &lt;a href="https://api.cometapi.com/v1" rel="nofollow"&gt;https://api.cometapi.com/v1&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;LiteLLM 和 LlamaIndex 的官方文档里都已经有 CometAPI 的集成，接 Agent 或 RAG 项目比较方便。&lt;/p&gt;
+&lt;p&gt;三、计费&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;官方文档写的是官方定价约 8 折，具体以模型页面为准&lt;/li&gt;
+&lt;li&gt;预充值、按量扣费，没有月费&lt;/li&gt;
+&lt;li&gt;充值额度不过期&lt;/li&gt;
+&lt;li&gt;未使用的额度可以发邮件申请退款，需要平台审核&lt;/li&gt;
+&lt;li&gt;有公开的服务状态页 &lt;a href="http://status.cometapi.com" rel="nofollow"&gt;status.cometapi.com&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;四、需要注意的地方（说实话）&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;平台 2024 年成立，公司在香港，运营时间不算长，网上独立评价也不多&lt;/li&gt;
+&lt;li&gt;闭源模型的价格低于官方，上游渠道平台没有公开说明，稳定性需要自己判断&lt;/li&gt;
+&lt;li&gt;有用户反馈文档和客服响应一般&lt;/li&gt;
+&lt;li&gt;服务条款要求用户自行遵守所在地法律法规，合规问题请自己评估&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;所以我的建议是：先小额充值，把自己常用的模型跑几天，看看延迟、稳定性和实际扣费是否符合预期，再决定要不要放进生产环境。重要业务最好保留一个官方直连作为备用。&lt;/p&gt;
+&lt;p&gt;五、注册链接&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://www.cometapi.com/?ref=bitram" rel="nofollow"&gt;https://www.cometapi.com/?ref=bitram&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这是我的推广链接，通过它注册充值我会拿佣金，不影响你的价格。介意的话可以直接去官网 &lt;a href="http://cometapi.com" rel="nofollow"&gt;cometapi.com&lt;/a&gt; 注册。&lt;/p&gt;
+&lt;p&gt;有用过的朋友也欢迎说说体验，好的坏的都行。&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 文件快递柜 FileCodeBox：端到端加密，取件码即密钥，服务器只存密文｜Docker 一键部署</title><link>https://www.v2ex.com/t/1265993#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265993</guid><pubDate>Sat, 19 Dec 2026 19:06:38 +0000</pubDate><description>
 	&lt;h1&gt;文件快递柜 FileCodeBox&lt;/h1&gt;
 &lt;blockquote&gt;
 &lt;p&gt;端到端加密的文件/文字传输工具：取件码即密钥，服务器只存密文。&lt;br/&gt;
@@ -255,7 +300,7 @@ herdr-app do layout.switch '{"name":"main-mine"}'
 &lt;p&gt;现在碰到一个问题，即使给 Muse 连接了那个 GitHub 里的 private repository，但它每次更新内容到这个 repository 时都要我手动点击 “Allow”。这也太麻烦了，Muse 的设置里只有 “Ask” 和 “Deny” 两个选项，连 “Always Allow” 都没。&lt;/p&gt;
 &lt;p&gt;请问大佬们，该怎么解决这个 Muse 在 GitHub 里定时更新内容的手动授权问题？&lt;/p&gt;
 
-	</description></item><item><title>[分享发现] Mac 使用 Rex Terminal 的感觉</title><link>https://www.v2ex.com/t/1265978#reply3</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265978</guid><pubDate>Sat, 19 Dec 2026 14:59:38 +0000</pubDate><description>
+	</description></item><item><title>[分享发现] Mac 使用 Rex Terminal 的感觉</title><link>https://www.v2ex.com/t/1265978#reply6</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265978</guid><pubDate>Sat, 19 Dec 2026 14:59:38 +0000</pubDate><description>
 	&lt;p&gt;先说背景，我使用 item 6 年，之前有试过这个作者写的 ghostty，但是当时感觉有点卡，就没有继续再用。&lt;br/&gt;
 这次看到他发布的 rex，感觉比 ghostty 更加完整，于是完全切到 rex，体验了两个星期，现在已经卸载 iterm，我认为 rex 解决了我几个痛点&lt;/p&gt;
 &lt;ul&gt;
@@ -297,7 +342,7 @@ herdr-app do layout.switch '{"name":"main-mine"}'
 
 	</description></item><item><title>[硬件] 个人电脑配件什么时候才会回到之前的价格？</title><link>https://www.v2ex.com/t/1265975#reply7</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265975</guid><pubDate>Sat, 19 Dec 2026 14:37:47 +0000</pubDate><description>
 	
-	</description></item><item><title>[MacBook Pro] Mac book 硬盘盒有啥推荐买的吗？</title><link>https://www.v2ex.com/t/1265974#reply4</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265974</guid><pubDate>Sat, 19 Dec 2026 14:22:54 +0000</pubDate><description>
+	</description></item><item><title>[MacBook Pro] Mac book 硬盘盒有啥推荐买的吗？</title><link>https://www.v2ex.com/t/1265974#reply5</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265974</guid><pubDate>Sat, 19 Dec 2026 14:22:54 +0000</pubDate><description>
 	&lt;p&gt;mac mini 24 + 256，系统装在外置硬盘了。&lt;/p&gt;
 &lt;p&gt;之前买了绿联的硬盘盒，用了两年出现异常，老师系统 IO 卡死，触发 watchdog 重启。返厂修了一次用了段时间还是出现了同样的问题。特来求推荐或者有没有啥解决办法。硬盘坏道检测没问题&lt;/p&gt;
 &lt;p&gt;想问下佬们有啥推荐的硬盘盒吗？&lt;/p&gt;
@@ -506,7 +551,7 @@ Pro $200 1220&lt;br/&gt;
 	&lt;p&gt;web or iPhone 这类设备端？&lt;br/&gt;
 是不是 web 注册完最好先在 iPhone 上作为主账号登录下，而不是只登陆 app store？听说上来只登 app store 容易被封？&lt;/p&gt;
 
-	</description></item><item><title>[Local LLM] 大家跑本地模型吗？</title><link>https://www.v2ex.com/t/1265956#reply26</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265956</guid><pubDate>Sat, 19 Dec 2026 11:56:02 +0000</pubDate><description>
+	</description></item><item><title>[Local LLM] 大家跑本地模型吗？</title><link>https://www.v2ex.com/t/1265956#reply27</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265956</guid><pubDate>Sat, 19 Dec 2026 11:56:02 +0000</pubDate><description>
 	&lt;p&gt;都用啥配置机器，我有一台 64G 的 MBP M4PRO 可以吗？&lt;/p&gt;
 
 	</description></item><item><title>[分享创造] 做了个英文小游戏攻略站：把原版游戏嵌进来，配了 1–10 关的摆法和剪法</title><link>https://www.v2ex.com/t/1265954#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265954</guid><pubDate>Sat, 19 Dec 2026 11:48:58 +0000</pubDate><description>
@@ -683,7 +728,7 @@ gpt-image-2.5-sunburst / deepseek-v4.1-flash&lt;br/&gt;
 一个账号限领一次，额度有效期一个月&lt;/p&gt;
 &lt;p&gt;低价分组高峰会排队，急用的选标准组&lt;/p&gt;
 
-	</description></item><item><title>[分享创造] [开源] 跨端原生 Rust 启动器 Lumen 发了 v0.13.0（60s 演示片）：双击 Ctrl、局域网模型、剪贴板多选连贴</title><link>https://www.v2ex.com/t/1265948#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265948</guid><pubDate>Sat, 19 Dec 2026 10:45:13 +0000</pubDate><description>
+	</description></item><item><title>[分享创造] [开源] 跨端原生 Rust 启动器 Lumen 发了 v0.13.0（60s 演示片）：双击 Ctrl、局域网模型、剪贴板多选连贴</title><link>https://www.v2ex.com/t/1265948#reply1</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265948</guid><pubDate>Sat, 19 Dec 2026 10:45:13 +0000</pubDate><description>
 	&lt;p&gt;业余时间用 Rust + 原生系统壳（macOS AppKit / Windows Win32 + WebView2）写的开源启动器 Lumen（MIT，完全免费无订阅）正式发了 v0.13.0（build 85），顺手做了一支 60 秒中英双语宣传片串了一遍核心用法：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;B 站中文横屏：&lt;a href="https://www.bilibili.com/video/BV1F8ULzUENy/" rel="nofollow"&gt;https://www.bilibili.com/video/BV1F8ULzUENy/&lt;/a&gt;&lt;/li&gt;
@@ -1480,11 +1525,4 @@ pub fn at(&amp;amp;self, index: usize) -&amp;gt; &amp;amp;T
 
 	</description></item><item><title>[OpenAI] 各位明早 GPT 重置了，你蹬完了吗？</title><link>https://www.v2ex.com/t/1265931#reply11</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265931</guid><pubDate>Sat, 19 Dec 2026 09:13:39 +0000</pubDate><description>
 	
-	</description></item><item><title>[OpenAI] 除了 Claude、开通那个 ai、哪种套餐最划算、用量非常大的情况下</title><link>https://www.v2ex.com/t/1265930#reply12</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265930</guid><pubDate>Sat, 19 Dec 2026 09:10:06 +0000</pubDate><description>
-	&lt;p&gt;&lt;a href="https://artificialanalysis.ai/leaderboards/models" rel="nofollow"&gt;https://artificialanalysis.ai/leaderboards/models&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;看了下、智商好像都差不多、有没有比较靠谱的分享下经验&lt;/p&gt;
-
-	</description></item><item><title>[汽车] 尊界 V800 S800 等召回</title><link>https://www.v2ex.com/t/1265929#reply30</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265929</guid><pubDate>Sat, 19 Dec 2026 09:05:30 +0000</pubDate><description>
-	&lt;p&gt;今天周末都没人关注尊界 V800 S800 等车全部召回吗 我记得事情刚出的时候还找了检测机构检测说符合国标高于国标&lt;/p&gt;
-
 	</description></item></channel></rss>
