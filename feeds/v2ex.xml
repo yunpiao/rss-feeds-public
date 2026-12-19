@@ -1,5 +1,211 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[macOS] yosei 确实好用，mac 系统想要用 iPad 或 iPhone 远程办公的可以换掉 uu 了</title><link>https://www.v2ex.com/t/1265985#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265985</guid><pubDate>Sat, 19 Dec 2026 15:44:03 +0000</pubDate><description>
+<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[分享创造] 文件快递柜 FileCodeBox：端到端加密，取件码即密钥，服务器只存密文｜Docker 一键部署</title><link>https://www.v2ex.com/t/1265993#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265993</guid><pubDate>Sat, 19 Dec 2026 19:06:38 +0000</pubDate><description>
+	&lt;h1&gt;文件快递柜 FileCodeBox&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;端到端加密的文件/文字传输工具：取件码即密钥，服务器只存密文。&lt;br/&gt;
+Docker 一键部署，NAS 直接粘 compose 就能装。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;img alt="FileCodeBox 首页" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://ceoimg.com/i/2026/12/20/4z8yeg.png"/&gt;&lt;/p&gt;
+&lt;h2&gt;✨ 它解决什么问题&lt;/h2&gt;
+&lt;p&gt;平时传文件给别人，要么走微信/QQ 有大小限制，要么传网盘要登录。&lt;/p&gt;
+&lt;p&gt;FileCodeBox 的流程只有三步：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;上传文件或粘贴文字&lt;/li&gt;
+&lt;li&gt;得到 6 位取件码&lt;/li&gt;
+&lt;li&gt;对方凭码或链接取走，到期自动销毁&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;🔐 核心特点&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;功能&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;端到端加密&lt;/td&gt;
+&lt;td&gt;浏览器内 Argon2id 派生密钥 + AES-256-GCM，服务器只存密文，站长也看不到&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;大文件&lt;/td&gt;
+&lt;td&gt;单文件最大 10GB · 总量 30GB · 一次最多 30 个（后台可调）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;有效期&lt;/td&gt;
+&lt;td&gt;1 小时 / 1 天 / 7 天 / 30 天，可选阅后即焚&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;存储后端&lt;/td&gt;
+&lt;td&gt;本机磁盘 / Cloudflare R2 / S3 / WebDAV / FTP / SFTP，后台一键切换&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;移动端&lt;/td&gt;
+&lt;td&gt;响应式适配，五种语言&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;部署&lt;/td&gt;
+&lt;td&gt;Docker 预构建镜像，amd64 / arm64 都有&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;&lt;h2&gt;🐳 部署（NAS / 服务器通用）&lt;/h2&gt;
+&lt;pre&gt;&lt;code class="language-yaml"&gt;services:
+filecodebox:
+image: 52799chen/filecodebox:latest
+container_name: filecodebox
+restart: unless-stopped
+ports:
+- "3003:8000"
+volumes:
+-./data:/data
+environment:
+- TZ=Asia/Shanghai
+&lt;/code&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;后台：&lt;code&gt;/admin&lt;/code&gt;，默认密码 &lt;code&gt;admin123&lt;/code&gt;，首次登录强制修改&lt;/li&gt;
+&lt;li&gt;忘记密码：在 data 目录放 &lt;code&gt;reset-password.txt&lt;/code&gt; 写新密码，重启即生效&lt;/li&gt;
+&lt;li&gt;⚠️ 加密需要 HTTPS，套反代或 Cloudflare Tunnel 即可&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;🔗 链接&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;在线体验：&lt;a href="https://filecodebox.com" rel="nofollow"&gt;https://filecodebox.com&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;GitHub：&lt;a href="https://github.com/ChenJay88/filecodebox" rel="nofollow"&gt;https://github.com/ChenJay88/filecodebox&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Docker Hub：&lt;a href="https://hub.docker.com/r/52799chen/filecodebox" rel="nofollow"&gt;https://hub.docker.com/r/52799chen/filecodebox&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;欢迎试用提建议，觉得好用给个 Star ⭐&lt;/p&gt;
+
+	</description></item><item><title>[Java] 在线 Java 反编译器，纯浏览器端运行</title><link>https://www.v2ex.com/t/1265992#reply1</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265992</guid><pubDate>Sat, 19 Dec 2026 17:56:57 +0000</pubDate><description>
+	&lt;p&gt;&lt;a href="https://jarpeek.com" rel="nofollow"&gt;https://jarpeek.com&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 分享一个我做的 Herdr 插件，方便在多台机器上同时管理大量 Agent</title><link>https://www.v2ex.com/t/1265991#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265991</guid><pubDate>Sat, 19 Dec 2026 17:32:17 +0000</pubDate><description>
+	&lt;p&gt;我经常在 Mac 和远程机器上同时开着同一个项目。一个 Pi 在改代码，一个在跑测试，另一个已经回了我一句“查完了”，展开一看，它派出去的子任务还在跑。&lt;/p&gt;
+&lt;p&gt;这时候我最想知道两件事。&lt;strong&gt;刚才改的那份代码在哪台机器上？现在有谁在等我回答？&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="8 台模拟机器和 32 个 Agent 的侧栏演示" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/jwu/herdr-sidebar-mods/a8f360f4c58f2cdb224a4de8fb7eb783c0174ec6/docs/sidebar-full.png"/&gt;&lt;/p&gt;
+&lt;p&gt;上图是用模拟数据搭的例子，8 台机器、32 个有窗格的 Agent，另外还有几个后台子任务。为了方便对照，我把两个面板并排放了。平时用的时候，左侧上半部分是 &lt;strong&gt;Spaces&lt;/strong&gt;，按机器找项目，下半部分是 &lt;strong&gt;Agents&lt;/strong&gt;，按状态找会话。&lt;/p&gt;
+&lt;p&gt;我用的是 &lt;a href="https://herdr.dev/" rel="nofollow"&gt;Herdr 桌面版&lt;/a&gt;。它能通过 SSH 把远程机器上的终端和本机的放在同一个窗口里。Herdr 把界面插件叫 Mod，用 JavaScript 写，改布局文件就能换掉某一块界面。&lt;/p&gt;
+&lt;p&gt;我把自己常用的五块界面做成了一套开源插件 &lt;a href="https://github.com/jwu/herdr-sidebar-mods" rel="nofollow"&gt;Herdr Ultimate Sidebar&lt;/a&gt;。除了上面两个列表，还改了标签栏、窗格标题和左下角的状态栏。下面是它们放在一起的样子，配色是 One Half Dark。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="日常布局，左边上下两个列表，右边并排运行两个 Pi 会话" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://jwu.github.io/public/herdr/workspace.webp"/&gt;&lt;/p&gt;
+&lt;h2&gt;同一个项目开了两份，怎么找对终端？&lt;/h2&gt;
+&lt;p&gt;看第一张图里的 &lt;code&gt;console&lt;/code&gt;。本机打开的是 &lt;code&gt;feat/search&lt;/code&gt; 分支，预览端口是 &lt;code&gt;3000&lt;/code&gt;。往下看，&lt;code&gt;edge-lab&lt;/code&gt; 上也有个 &lt;code&gt;console&lt;/code&gt;，分支是 &lt;code&gt;main&lt;/code&gt;，端口是 &lt;code&gt;4173&lt;/code&gt;。要看刚改的搜索页面，我就点本机下面的 &lt;code&gt;3000&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;端口跟着服务走。&lt;/strong&gt; 比如我在 Blog 工作区运行 &lt;code&gt;./preview 4018&lt;/code&gt;，下次刷新时，项目名下面就会多一个蓝色的 &lt;code&gt;4018&lt;/code&gt;。关掉服务，它也跟着消失。点本地端口会直接打开浏览器。远程机器的 &lt;code&gt;localhost&lt;/code&gt; 指向它自己，所以点远程端口会复制主机名和端口。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="启动和停止预览服务，观察端口 4018" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/jwu/herdr-sidebar-mods/a8f360f4c58f2cdb224a4de8fb7eb783c0174ec6/docs/demos/port.gif"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;看分支，也看改动。&lt;/strong&gt; 几个 Agent 同时改不同的仓库时，我会扫一眼项目名右边的标记。拿 &lt;code&gt;main ▸ origin  *3  ↑2 ↓1&lt;/code&gt; 举例：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;main ▸ origin&lt;/code&gt; 表示当前在 main 分支，上游分支在 origin 上。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;*3&lt;/code&gt; 表示有 3 个文件的改动还没提交。遇到合并冲突，会多一个红叉和冲突文件数。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;↑2 ↓1&lt;/code&gt; 表示本地有 2 个提交还没推，上游也有 1 个提交还没合进来。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img alt="对照 git status 看改动文件数、提交差异和冲突" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/jwu/herdr-sidebar-mods/a8f360f4c58f2cdb224a4de8fb7eb783c0174ec6/docs/demos/git.gif"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;机器突然安静了，是跑完了，还是断线了？&lt;/strong&gt; 我把连接状态放在机器图标上。绿色表示已连接，黄色表示正在连接，红色表示无法连接，旁边还会出现 &lt;code&gt;unreachable&lt;/code&gt;。断线后负载读数会消失，重连后恢复。&lt;/p&gt;
+&lt;p&gt;机器名下面是 CPU 曲线和内存用量。两项都是到 70% 变黄，到 85% 变红。曲线能看出刚才那一下是短暂的编译高峰，还是机器已经忙了一阵子。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="远程机器断开再重连时的状态和负载读数" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/jwu/herdr-sidebar-mods/a8f360f4c58f2cdb224a4de8fb7eb783c0174ec6/docs/demos/machine.gif"/&gt;&lt;/p&gt;
+&lt;p&gt;Mac 上的 Local 旁边还有个咖啡杯。点亮后会调用 &lt;code&gt;caffeinate&lt;/code&gt;，防止电脑和屏幕因长时间没人操作而休眠。再点一次恢复。合上笔记本盖子还是会睡眠。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;常用的机器可以拖到最上面。&lt;/strong&gt; 暂时不用的就点箭头收起来。工作区也能拖动排序。配好文末的快捷键后，把 &lt;code&gt;editor&lt;/code&gt; 从第二位拖到第一位，切过去的按键就从 &lt;code&gt;Ctrl+2&lt;/code&gt; 变成了 &lt;code&gt;Ctrl+1&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="拖动机器和工作区，按新的顺序切换" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/jwu/herdr-sidebar-mods/a8f360f4c58f2cdb224a4de8fb7eb783c0174ec6/docs/demos/reorder.gif"/&gt;&lt;/p&gt;
+&lt;h2&gt;主 Agent 回复了，子任务也都结束了吗？&lt;/h2&gt;
+&lt;p&gt;比如改一个 Godot 项目的启动场景，我会让两个子 Agent 分头查，一个看项目启动时加载哪个场景，另一个看单元测试对这个场景有什么要求。它们各自有终端，主会话里还可以继续讨论改法。&lt;/p&gt;
+&lt;p&gt;这也是我为什么要把&lt;strong&gt;黄色实心点&lt;/strong&gt;和&lt;strong&gt;转动的黄色圆环&lt;/strong&gt;分开。看下面的 &lt;code&gt;scout&lt;/code&gt;，它还在工作，旁边的圆环一直转。主会话已经回复了，但还有子任务没结束，所以主会话旁边是黄点。等 scout 完成，两个点才一起变绿。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="主会话和子 Agent 的状态变化" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/jwu/herdr-sidebar-mods/a8f360f4c58f2cdb224a4de8fb7eb783c0174ec6/docs/demos/agents.gif"/&gt;&lt;/p&gt;
+&lt;p&gt;平时我用 &lt;strong&gt;Priority&lt;/strong&gt;，把不同机器上需要处理的对话排到一起。空分组会自动隐藏。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Needs you&lt;/strong&gt;，红色感叹号。有问题要回答，或有操作等我批准。子 Agent 需要我时，父会话也能跟着往前排，展开就能看到具体是谁。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Done&lt;/strong&gt;，绿点表示已经回复。上面说的黄色实心点也在这一组。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Unread&lt;/strong&gt;，我手动留到稍后处理的回复，默认是蓝点。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Working&lt;/strong&gt;，黄色圆环在转。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Idle&lt;/strong&gt;，灰色空心圈，等我发下一条消息。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;如果想看同一个项目的几条会话，就点 Agents 右边的时钟，选 &lt;strong&gt;Grouped by space&lt;/strong&gt;。同一目录下开了好几个 Pi，还可以靠机器名、终端编号和分支区分。右边的时间从上次状态变化算起，点开对话不会把计时清零。&lt;/p&gt;
+&lt;p&gt;点一行就能跳到对应的终端。从标签页切换会话，侧栏也会滚到对应位置。Mac 上的 Dock 角标会把 Needs you、Done 和 Unread 三组的数量加起来。&lt;/p&gt;
+&lt;h3&gt;看过了，想留到稍后处理怎么办？&lt;/h3&gt;
+&lt;p&gt;我经常遇到这种情况：刚读完一个 Agent 的回复，另一个 Agent 又来问问题。切出去之前，我会把前一条标成未读。&lt;/p&gt;
+&lt;p&gt;鼠标移到主会话上，原来显示时间的位置会出现几个按钮。会话空闲时点划了斜线的眼睛，就会移到 Unread。点对勾清掉一条，点分组标题的双对勾清掉整组。常看的会话可以点图钉置顶。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="标记未读、恢复已读、置顶和取消置顶" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/jwu/herdr-sidebar-mods/a8f360f4c58f2cdb224a4de8fb7eb783c0174ec6/docs/demos/agent-hover.gif"/&gt;&lt;/p&gt;
+&lt;h3&gt;想看看后台的子 Agent 在做什么？&lt;/h3&gt;
+&lt;p&gt;打开终端编号后，父子会话都可以复制地址。要看完整输出，我会把鼠标移到子任务上，点 &lt;strong&gt;Keep as tab&lt;/strong&gt;，临时把它放进独立标签页。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="左侧的 scout 和右下角的窗格都是 t8，右上角的斜箭头可以送回后台" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://jwu.github.io/public/herdr/child-pane.webp"/&gt;&lt;/p&gt;
+&lt;p&gt;这里有两个动作很容易混淆：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;窗格右上角的 &lt;strong&gt;Send back&lt;/strong&gt; 会收起窗格，子任务继续跑。展开主会话还能找到它。&lt;/li&gt;
+&lt;li&gt;子任务那一行的 &lt;strong&gt;Close terminal&lt;/strong&gt; 会结束进程，机器旁边的垃圾桶里多一条已结束的终端记录。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href="https://jwu.github.io/public/herdr/agent-hover.mp4" rel="nofollow"&gt;完整操作录像：复制终端地址、打开子任务、送回后台和关闭终端&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;收起侧栏以后，怎么知道别的任务有没有动静？&lt;/h2&gt;
+&lt;p&gt;在 Mac 上按 &lt;code&gt;Cmd+B&lt;/code&gt; 收起侧栏，标签名旁边的状态还在。图里我正在看 Sidebar，Tests 还在跑，Docs 已经有回复了。同一标签页里有多个窗格时，优先显示最需要处理的状态。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Tests 旁边是黄色圆环，Docs 旁边是绿点" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://jwu.github.io/public/herdr/tabs.webp"/&gt;&lt;/p&gt;
+&lt;p&gt;标签页可以左右拖动。把 Docs 拖到 Tests 上松手，Docs 就排到了第二位，按 &lt;code&gt;Cmd+2&lt;/code&gt; 就能切过去。&lt;/p&gt;
+&lt;p&gt;右边的 &lt;strong&gt;Files&lt;/strong&gt; 和 &lt;strong&gt;Changes&lt;/strong&gt; 会按工作区分别记住。我写文章时开着 Files 挑图，切到插件项目开 Changes 看代码，再切回来，原来的文件列表还在。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="两个工作区分别保留文件列表和改动列表" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://jwu.github.io/public/herdr/panels.webp"/&gt;&lt;/p&gt;
+&lt;p&gt;两个窗格都在跑 Pi 时，我会用 &lt;strong&gt;Rename&lt;/strong&gt; 给它们起名字。标题栏还会显示终端编号和工作目录。下面这张图里，点左侧的 &lt;code&gt;4018&lt;/code&gt; 打开预览，点 &lt;strong&gt;Blog preview&lt;/strong&gt; 旁边的 &lt;code&gt;t1&lt;/code&gt; 复制终端地址。远程终端也只显示短编号，复制出来的地址会带上机器名。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="工作区端口、窗格名称、终端编号和工作目录" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://jwu.github.io/public/herdr/addresses.webp"/&gt;&lt;/p&gt;
+&lt;p&gt;比如想看这个预览服务最近的 100 行输出，就可以用 &lt;code&gt;hc read t1 --lines 100&lt;/code&gt;。鼠标移到标题栏上，还可以向右或向下分屏、放大、还原和关闭窗格。&lt;/p&gt;
+&lt;p&gt;窗口左下角一直显示当前机器和 Git 分支。连远程机器时，能从地址里读出 IP 就显示 IP，否则显示机器名。侧栏拖窄以后，鼠标停在图标上就能看详情。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="当前机器、Git 分支和全局设置" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://jwu.github.io/public/herdr/footer.webp"/&gt;&lt;/p&gt;
+&lt;h2&gt;安装和配置&lt;/h2&gt;
+&lt;p&gt;用 Herdr App 0.1.19 或更新版本，下载并解压 &lt;a href="https://github.com/jwu/herdr-sidebar-mods/releases/latest" rel="nofollow"&gt;最新版本&lt;/a&gt;，在解压目录运行：&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-sh"&gt;sh scripts/install.sh
+herdr-app do layout.switch '{"name":"main-mine"}'
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;安装脚本会更新五个同名 Mod，保留已有的同名布局和主题。如果已经有自己的布局，也可以&lt;a href="https://github.com/jwu/herdr-sidebar-mods#manual-installation" rel="nofollow"&gt;只装一个面板&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;main-mine&lt;/code&gt; 沿用全局主题。要和截图一样，在主题设置中选 &lt;code&gt;one-half-dark&lt;/code&gt;。安装包里还有一份 &lt;code&gt;terminals-one-half-dark&lt;/code&gt;，默认隐藏侧栏。如果想试试新版布局又不想覆盖自己的配置，可以把 &lt;code&gt;layouts/main-mine.json&lt;/code&gt; 改个文件名，放进 &lt;code&gt;~/.config/herdr-app/layouts/&lt;/code&gt; 再切换。&lt;/p&gt;
+&lt;h3&gt;侧栏里哪些信息可以关掉？&lt;/h3&gt;
+&lt;p&gt;左下角的齿轮打开 Herdr 全局设置。要调这两个列表，点 Spaces 右边、加号左边的滑杆。如果只装了 Agents，入口就在排序按钮旁边。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="侧栏设置的四组开关" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://jwu.github.io/public/herdr/settings.webp"/&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;General&lt;/strong&gt; 可以调整状态图标位置，分别开关 Git 信息和父子终端编号。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Spaces&lt;/strong&gt; 可以关掉机器负载、监听端口或咖啡杯按钮。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Agents&lt;/strong&gt; 可以选排序方式、是否默认展开子任务和未读颜色。想让回复一直留到自己勾掉，就把 &lt;strong&gt;Clear unread when&lt;/strong&gt; 设成 &lt;strong&gt;Marked read&lt;/strong&gt;。选 &lt;strong&gt;Viewed&lt;/strong&gt;，离开再回来就算已读。两种模式下，发出下一条消息都会清掉未读标记。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Updates&lt;/strong&gt; 默认每 6 小时向 GitHub 检查一次新版本，只提醒，不自动安装。也可以关闭自动检查，需要时点 &lt;strong&gt;Check now&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;大仓库里，我只看分支和提交差异&lt;/h3&gt;
+&lt;p&gt;查当前分支只要读 Git 引用，统计改了多少文件还得扫描工作区。两个面板会共用查询结果。碰到扫描很慢的仓库，我会把下面这项合并到 &lt;code&gt;~/.config/herdr-app/shared.json&lt;/code&gt;：&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-json"&gt;{
+  "sidebar.git.pathModes": {
+    "/srv/monorepo": "refs",
+    "/srv/monorepo/packages/app": "full",
+    "vps:/srv/archive": "off"
+  }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;这样大仓库只查分支、上游和提交差异。经常改的 app 子目录仍然统计文件改动。最后一条只对名为 vps 的机器生效，关闭归档目录的 Git 检查。多条规则匹配时，路径最长的优先。没有单独配置的目录默认用 &lt;code&gt;full&lt;/code&gt;。&lt;/p&gt;
+&lt;h3&gt;我的 Mac 快捷键&lt;/h3&gt;
+&lt;p&gt;切工作区和切标签页只差一个修饰键。&lt;strong&gt;Ctrl+2&lt;/strong&gt; 去侧栏第二个可见工作区，&lt;strong&gt;Cmd+2&lt;/strong&gt; 去当前工作区的第二个标签页。&lt;/p&gt;
+&lt;p&gt;我在 &lt;code&gt;~/.config/herdr-app/keys.json&lt;/code&gt; 里给 &lt;code&gt;main-mine&lt;/code&gt; 单独配了 Ctrl+1 到 Ctrl+9。前两个是这样写的：&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-json"&gt;{
+  "layout:main-mine": {
+    "ctrl-1": "sidebar-spaces.pick1",
+    "ctrl-2": "sidebar-spaces.pick2"
+  }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;为什么专门写了 &lt;code&gt;sidebar-spaces.pick2&lt;/code&gt;？把一台机器拖到最上面，屏幕上的顺序变了，Herdr Core 里的顺序没变。用内置的 &lt;code&gt;space.select:2&lt;/code&gt;，选中的就未必是眼前第二行了。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;Cmd+D&lt;/code&gt; 向右分屏，&lt;code&gt;Cmd+Shift+D&lt;/code&gt; 向下分屏。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Cmd+Option+方向键&lt;/code&gt; 在相邻窗格之间切换。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Cmd+Shift+Enter&lt;/code&gt; 放大当前窗格，再按一次还原。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Cmd+B&lt;/code&gt; 隐藏或显示侧栏。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href="https://jwu.github.io/public/herdr/navigate.mp4" rel="nofollow"&gt;切工作区和标签页的演示&lt;/a&gt; · &lt;a href="https://jwu.github.io/public/herdr/panes.mp4" rel="nofollow"&gt;分屏和切换焦点的演示&lt;/a&gt;。录像里用脚本调用 Herdr 命令，蓝色键帽标的是我在 Mac 上的绑定。&lt;/p&gt;
+&lt;p&gt;我自己用 chezmoi 管理这套配置。想照着改的话，主要看 &lt;code&gt;~/.config/herdr-app/&lt;/code&gt; 下的三个地方：&lt;code&gt;settings.json&lt;/code&gt; 管字体、字号和主题，&lt;a href="https://github.com/jwu/herdr-sidebar-mods/blob/main/themes/one-half-dark.json" rel="nofollow"&gt;主题文件&lt;/a&gt;管配色，&lt;a href="https://github.com/jwu/herdr-sidebar-mods/blob/main/layouts/main-mine.json" rel="nofollow"&gt;布局文件&lt;/a&gt;决定每块界面加载哪个 Mod。&lt;/p&gt;
+&lt;p&gt;想听听大家的经验。如果一个任务跨了几个仓库、几台机器，你们会按机器找会话，按项目分组，还是更希望把同一个任务的 Agent 放在一起？&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 开源了 Stow 的 Rust 同步引擎，聊聊为什么自己写了离线合并逻辑</title><link>https://www.v2ex.com/t/1265990#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265990</guid><pubDate>Sat, 19 Dec 2026 17:28:57 +0000</pubDate><description>
+	&lt;p&gt;做 Stow 这个任务管理工具时，有个同步问题让我决定自己写合并逻辑。两台设备离线改了同一条任务，保留两份之后，其中一台还不知道发生过冲突，接着改了几次。这几次修改该落在哪一份上？&lt;/p&gt;
+&lt;p&gt;举个例子，手机和电脑离线改了任务备注的同一行。平板先收到两边的修改，没法自动合并，于是把电脑版留在原任务上，手机版放到旁边一条可编辑的副本里。手机还只看得到原任务，发来的修改自然也带着原任务 ID。按 ID 更新就找错了对象。&lt;/p&gt;
+&lt;p&gt;选型时看过 Automerge、Yrs（兼容 Yjs）和 Loro。以 Automerge 为例，如果把任务标题存成 map 里的字符串，普通读取会拿到一个值，用 &lt;code&gt;get_all()&lt;/code&gt; 可以拿到并发写入的多个值。拿到这些值之后，怎么把它们变成两条可以独立编辑的任务，怎么让后续修改跟着各自的版本走，仍然要由应用决定。&lt;/p&gt;
+&lt;p&gt;这些库都可以用来打底。我最后选择自己写，是因为想把每次保存时用户看到的版本、冲突副本的身份和后续修改的去向放在一起处理。&lt;/p&gt;
+&lt;p&gt;在 &lt;a href="https://github.com/dreamfliper/stow-engine" rel="nofollow"&gt;stow-engine&lt;/a&gt; 里，每次保存备注都会记录完整文本和这次编辑所基于的版本。不同位置的修改可以按行做三方合并。遇到上面的冲突，任务模型会沿版本历史找到手机那条分支，把后续修改送到同一份副本。副本 ID 由原任务 ID 和分支首次分叉时的写入标记推导出来，三台设备各自就能算出一样的结果。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/dreamfliper/stow-engine/blob/main/conformance/sync/sp10-redirect-unaware-device-continues.json" rel="nofollow"&gt;三台设备的测试用例&lt;/a&gt; 里可以看到每一步。想先跑一个简单的双设备备注合并示例，克隆仓库后执行这条命令就行。&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;cargo run --locked -p stow-engine --example notes&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;这次开源的有 &lt;a href="https://github.com/dreamfliper/stow-engine/tree/main/crates/engine" rel="nofollow"&gt;Rust 引擎&lt;/a&gt;、&lt;a href="https://github.com/dreamfliper/stow-engine/tree/main/crates/todo" rel="nofollow"&gt;Stow 的任务模型&lt;/a&gt; 和&lt;a href="https://github.com/dreamfliper/stow-engine/tree/main/crates/relay" rel="nofollow"&gt;可自架的 SQLite relay&lt;/a&gt;。合并都在设备上完成，relay 只存储和转发变更。&lt;/p&gt;
+
+	</description></item><item><title>[Claude] 封了 N 个 claude 账号总结的经验给大家</title><link>https://www.v2ex.com/t/1265989#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265989</guid><pubDate>Sat, 19 Dec 2026 17:19:13 +0000</pubDate><description>
+	&lt;p&gt;不太调用太猛，触发内部风控，查你账号一个一个准&lt;br/&gt;
+可能有人会质疑我，我之前回过很多贴还被举报了，什么我是做中转的做住宅 ip 的。我如果真指着这个平台带来的用户那我早死翘翘了。我真的有苦说不出啊 ，本来是想帮助大家的，我觉得这个平台的程序员都是高质量的，身边很多人跟他们说这个平台都不知道。不说太多了 又该说我是营销了，还是经验太少了。高台贵手别举报我。&lt;br/&gt;
+我最高时候 claude 20 个账户 ，chatGpt30 个。 其它平台账户就不说了。 总结经验就是别集中时间调用太猛。其它一切手段都是辅助&lt;/p&gt;
+
+	</description></item><item><title>[全球工单系统] nvenix 在河南被墙中墙, 质量很差</title><link>https://www.v2ex.com/t/1265986#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265986</guid><pubDate>Sat, 19 Dec 2026 16:02:48 +0000</pubDate><description>
+	&lt;p&gt;如果你在 V2EX 搜索了这个机场, 并且身处中原, 建议跳过这家.&lt;/p&gt;
+
+	</description></item><item><title>[macOS] yosei 确实好用，mac 系统想要用 iPad 或 iPhone 远程办公的可以换掉 uu 了</title><link>https://www.v2ex.com/t/1265985#reply1</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265985</guid><pubDate>Sat, 19 Dec 2026 15:44:03 +0000</pubDate><description>
 	&lt;p&gt;24.99 刀买断，外接设备随便用&lt;/p&gt;
 
 	</description></item><item><title>[程序员] 做程序员工作错过科研有哪些更好的出路？</title><link>https://www.v2ex.com/t/1265984#reply2</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265984</guid><pubDate>Sat, 19 Dec 2026 15:42:55 +0000</pubDate><description>
@@ -16,13 +222,13 @@
 &lt;p&gt;AWS 全球节点 CDN 加速 1 折 Ai 模型低至 4 折 火山国际 7 折&lt;/p&gt;
 &lt;p&gt;TG 详聊：@Tiangua7&lt;/p&gt;
 
-	</description></item><item><title>[分享创造] Codex 明早重置，我做了一个监控 4 大 AI 厂家额度重置信息的网站</title><link>https://www.v2ex.com/t/1265982#reply6</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265982</guid><pubDate>Sat, 19 Dec 2026 15:24:09 +0000</pubDate><description>
+	</description></item><item><title>[分享创造] Codex 明早重置，我做了一个监控 4 大 AI 厂家额度重置信息的网站</title><link>https://www.v2ex.com/t/1265982#reply10</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265982</guid><pubDate>Sat, 19 Dec 2026 15:24:09 +0000</pubDate><description>
 	&lt;p&gt;&lt;a href="https://resets.page" rel="nofollow"&gt;https://resets.page&lt;/a&gt;&lt;br/&gt;
 这个域名如何？&lt;br/&gt;
 所有 AI 重置，一页掌握，Telegram 和 QQ 群组都可以订阅&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://i.imgur.com/hAHsNRC.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/hAHsNRC.png"/&gt;&lt;/a&gt;&lt;/p&gt;
 
-	</description></item><item><title>[Apple] 大陆的网络能流畅的看 Apple TV 影片吗？</title><link>https://www.v2ex.com/t/1265981#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265981</guid><pubDate>Sat, 19 Dec 2026 15:20:30 +0000</pubDate><description>
+	</description></item><item><title>[Apple] 大陆的网络能流畅的看 Apple TV 影片吗？</title><link>https://www.v2ex.com/t/1265981#reply3</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265981</guid><pubDate>Sat, 19 Dec 2026 15:20:30 +0000</pubDate><description>
 	&lt;p&gt;之前一直听说 Apple TV 的流媒体影片可以直连不用挂梯子就能看，今天开通了港区的服务，发现用直连看影片非常卡，而且清晰度也是非常低，基本上就是看不了，加上梯子后就很清晰流畅了。请问下国内网络直连有可能流畅观看吗？需要哪些设置&lt;/p&gt;
 
 	</description></item><item><title>[分享创造] 分享一个自用 SingBox 面板</title><link>https://www.v2ex.com/t/1265980#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265980</guid><pubDate>Sat, 19 Dec 2026 15:11:16 +0000</pubDate><description>
@@ -49,7 +255,7 @@
 &lt;p&gt;现在碰到一个问题，即使给 Muse 连接了那个 GitHub 里的 private repository，但它每次更新内容到这个 repository 时都要我手动点击 “Allow”。这也太麻烦了，Muse 的设置里只有 “Ask” 和 “Deny” 两个选项，连 “Always Allow” 都没。&lt;/p&gt;
 &lt;p&gt;请问大佬们，该怎么解决这个 Muse 在 GitHub 里定时更新内容的手动授权问题？&lt;/p&gt;
 
-	</description></item><item><title>[分享发现] Mac 使用 Rex Terminal 的感觉</title><link>https://www.v2ex.com/t/1265978#reply1</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265978</guid><pubDate>Sat, 19 Dec 2026 14:59:38 +0000</pubDate><description>
+	</description></item><item><title>[分享发现] Mac 使用 Rex Terminal 的感觉</title><link>https://www.v2ex.com/t/1265978#reply3</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265978</guid><pubDate>Sat, 19 Dec 2026 14:59:38 +0000</pubDate><description>
 	&lt;p&gt;先说背景，我使用 item 6 年，之前有试过这个作者写的 ghostty，但是当时感觉有点卡，就没有继续再用。&lt;br/&gt;
 这次看到他发布的 rex，感觉比 ghostty 更加完整，于是完全切到 rex，体验了两个星期，现在已经卸载 iterm，我认为 rex 解决了我几个痛点&lt;/p&gt;
 &lt;ul&gt;
@@ -60,7 +266,7 @@
 &lt;p&gt;另外我想说 rex 一个很大的优点，session 的概念，相当于本地 tmux&lt;/p&gt;
 &lt;p&gt;ssh 到 remote 之后经常需要打开多个 terminal，我平常使用的习惯一直是 tmux，但是 tmux 使用需要记忆很多命令，而且 remote 重启之后就没了。rex 有一个 session 的概念，重连到机器就可以恢复之前打开的多个 terminal，我已经不在使用 tmux&lt;/p&gt;
 
-	</description></item><item><title>[分享创造] [自荐] 回声 EchoVoice：本地识别的 macOS 听写替代品，送 10 个永久激活码</title><link>https://www.v2ex.com/t/1265977#reply1</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265977</guid><pubDate>Sat, 19 Dec 2026 14:49:04 +0000</pubDate><description>
+	</description></item><item><title>[分享创造] [自荐] 回声 EchoVoice：本地识别的 macOS 听写替代品，送 10 个永久激活码</title><link>https://www.v2ex.com/t/1265977#reply3</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265977</guid><pubDate>Sat, 19 Dec 2026 14:49:04 +0000</pubDate><description>
 	&lt;p&gt;系统听写能用，但用久了不太顺手：说完要等、标点要自己补、字有时落不到想落的地方。我每天写东西都要说话输入，就自己写了个小工具，用了三个月，现在基本不用系统听写了。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;用起来是这样的&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
@@ -89,9 +295,9 @@
 &lt;p&gt;欢迎围观，欢迎反馈：&lt;a href="https://budingu.com/forest/" rel="nofollow"&gt;https://budingu.com/forest/&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;最后再广告一下 :) 布丁谷：&lt;a href="https://budingu.com" rel="nofollow"&gt;https://budingu.com&lt;/a&gt;&lt;/p&gt;
 
-	</description></item><item><title>[硬件] 个人电脑配件什么时候才会回到之前的价格？</title><link>https://www.v2ex.com/t/1265975#reply3</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265975</guid><pubDate>Sat, 19 Dec 2026 14:37:47 +0000</pubDate><description>
+	</description></item><item><title>[硬件] 个人电脑配件什么时候才会回到之前的价格？</title><link>https://www.v2ex.com/t/1265975#reply7</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265975</guid><pubDate>Sat, 19 Dec 2026 14:37:47 +0000</pubDate><description>
 	
-	</description></item><item><title>[MacBook Pro] Mac book 硬盘盒有啥推荐买的吗？</title><link>https://www.v2ex.com/t/1265974#reply2</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265974</guid><pubDate>Sat, 19 Dec 2026 14:22:54 +0000</pubDate><description>
+	</description></item><item><title>[MacBook Pro] Mac book 硬盘盒有啥推荐买的吗？</title><link>https://www.v2ex.com/t/1265974#reply4</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265974</guid><pubDate>Sat, 19 Dec 2026 14:22:54 +0000</pubDate><description>
 	&lt;p&gt;mac mini 24 + 256，系统装在外置硬盘了。&lt;/p&gt;
 &lt;p&gt;之前买了绿联的硬盘盒，用了两年出现异常，老师系统 IO 卡死，触发 watchdog 重启。返厂修了一次用了段时间还是出现了同样的问题。特来求推荐或者有没有啥解决办法。硬盘坏道检测没问题&lt;/p&gt;
 &lt;p&gt;想问下佬们有啥推荐的硬盘盒吗？&lt;/p&gt;
@@ -186,7 +392,7 @@
 &lt;p&gt;项目采用 AGPL-3.0 协议开源。如果你也用 AI 攒了一堆项目，希望这个工具能帮你少开几个后台。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;觉得不错的话，欢迎各位 V 友来 &lt;a href="https://github.com/zkeq/Pilothouse" rel="nofollow"&gt;GitHub 点个 Star&lt;/a&gt; ⭐&lt;/strong&gt;&lt;/p&gt;
 
-	</description></item><item><title>[grok] 在无人关注的角落，Grok 套餐开始有免费的第三方模型额度了</title><link>https://www.v2ex.com/t/1265971#reply6</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265971</guid><pubDate>Sat, 19 Dec 2026 13:50:48 +0000</pubDate><description>
+	</description></item><item><title>[grok] 在无人关注的角落，Grok 套餐开始有免费的第三方模型额度了</title><link>https://www.v2ex.com/t/1265971#reply10</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265971</guid><pubDate>Sat, 19 Dec 2026 13:50:48 +0000</pubDate><description>
 	&lt;p&gt;&lt;a href="https://i.imgur.com/O1Fk7dJ.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/O1Fk7dJ.png"/&gt;&lt;/a&gt;&lt;/p&gt;
 
 	</description></item><item><title>[互联网] 各位有用 88 邮箱的赶快换绑，88 邮箱黄了</title><link>https://www.v2ex.com/t/1265970#reply1</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265970</guid><pubDate>Sat, 19 Dec 2026 13:46:13 +0000</pubDate><description>
@@ -220,7 +426,7 @@ Pro $200 1220&lt;br/&gt;
 	</description></item><item><title>[深圳] 有没有人有 26 年的大湾区交易所科技大会回放</title><link>https://www.v2ex.com/t/1265965#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265965</guid><pubDate>Sat, 19 Dec 2026 13:09:56 +0000</pubDate><description>
 	&lt;p&gt;没回放忘记看了，有偿&lt;/p&gt;
 
-	</description></item><item><title>[中转站] 中转站靠什么赚钱？</title><link>https://www.v2ex.com/t/1265963#reply7</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265963</guid><pubDate>Sat, 19 Dec 2026 13:00:15 +0000</pubDate><description>
+	</description></item><item><title>[中转站] 中转站靠什么赚钱？</title><link>https://www.v2ex.com/t/1265963#reply8</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265963</guid><pubDate>Sat, 19 Dec 2026 13:00:15 +0000</pubDate><description>
 	&lt;p&gt;那些货真价实的中转站靠什么来赚钱？&lt;br/&gt;
 利润率有多少？&lt;/p&gt;
 
@@ -293,14 +499,14 @@ Pro $200 1220&lt;br/&gt;
 &lt;p&gt;欢迎体验，也欢迎直接吐槽。&lt;/p&gt;
 &lt;p&gt;谢谢大家。&lt;/p&gt;
 
-	</description></item><item><title>[分享发现] 这谁做的，太有才了吧～</title><link>https://www.v2ex.com/t/1265958#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265958</guid><pubDate>Sat, 19 Dec 2026 12:22:07 +0000</pubDate><description>
+	</description></item><item><title>[分享发现] 这谁做的，太有才了吧～</title><link>https://www.v2ex.com/t/1265958#reply1</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265958</guid><pubDate>Sat, 19 Dec 2026 12:22:07 +0000</pubDate><description>
 	&lt;p&gt;&lt;a href="https://blazing-arena-xhi7.lshv587.chatgpt.site" rel="nofollow"&gt;https://blazing-arena-xhi7.lshv587.chatgpt.site&lt;/a&gt;&lt;/p&gt;
 
-	</description></item><item><title>[Apple] 注册新账号在哪里好</title><link>https://www.v2ex.com/t/1265957#reply4</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265957</guid><pubDate>Sat, 19 Dec 2026 12:08:57 +0000</pubDate><description>
+	</description></item><item><title>[Apple] 注册新账号在哪里好</title><link>https://www.v2ex.com/t/1265957#reply5</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265957</guid><pubDate>Sat, 19 Dec 2026 12:08:57 +0000</pubDate><description>
 	&lt;p&gt;web or iPhone 这类设备端？&lt;br/&gt;
 是不是 web 注册完最好先在 iPhone 上作为主账号登录下，而不是只登陆 app store？听说上来只登 app store 容易被封？&lt;/p&gt;
 
-	</description></item><item><title>[Local LLM] 大家跑本地模型吗？</title><link>https://www.v2ex.com/t/1265956#reply13</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265956</guid><pubDate>Sat, 19 Dec 2026 11:56:02 +0000</pubDate><description>
+	</description></item><item><title>[Local LLM] 大家跑本地模型吗？</title><link>https://www.v2ex.com/t/1265956#reply26</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265956</guid><pubDate>Sat, 19 Dec 2026 11:56:02 +0000</pubDate><description>
 	&lt;p&gt;都用啥配置机器，我有一台 64G 的 MBP M4PRO 可以吗？&lt;/p&gt;
 
 	</description></item><item><title>[分享创造] 做了个英文小游戏攻略站：把原版游戏嵌进来，配了 1–10 关的摆法和剪法</title><link>https://www.v2ex.com/t/1265954#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265954</guid><pubDate>Sat, 19 Dec 2026 11:48:58 +0000</pubDate><description>
@@ -776,7 +982,7 @@ AxisNow 联合创始人兼 CEO&lt;/p&gt;
 &lt;p&gt;例如长安启源 Q05 和捷达 M6 &lt;/p&gt;
 &lt;p&gt;试乘感觉 Q05 空间不错，很多人也建议 SUV ，但捷达坐进去感觉也宽敞。&lt;/p&gt;
 
-	</description></item><item><title>[OpenAI] astra6.3 是我见过最有人味的模型</title><link>https://www.v2ex.com/t/1265933#reply14</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265933</guid><pubDate>Sat, 19 Dec 2026 09:33:40 +0000</pubDate><description>
+	</description></item><item><title>[OpenAI] astra6.3 是我见过最有人味的模型</title><link>https://www.v2ex.com/t/1265933#reply16</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265933</guid><pubDate>Sat, 19 Dec 2026 09:33:40 +0000</pubDate><description>
 	&lt;p&gt;最近看到 anthropic 出了一个新的开源 repo，想让 ai 帮我了解一下，于是我把同一份提示词发给了三个模型，分别是 astra，carbon，opus，提示词是：“看下这个 &lt;a href="https://github.com/anthropics/rattle" rel="nofollow"&gt;https://github.com/anthropics/rattle&lt;/a&gt; 解释一下这是啥”，大家可以猜一下哪个模型对应哪个回答，答案在末尾，统一用的都是 claude code，通过 magpie 转接到三家模型的 API，商业 API 应该是基本不降智的，三个模型都没有拉取 repo，而是仅阅读了 README&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;以下是三个 AI 的回复&lt;/strong&gt;&lt;/p&gt;
 &lt;hr/&gt;
@@ -1272,108 +1478,13 @@ pub fn at(&amp;amp;self, index: usize) -&amp;gt; &amp;amp;T
 完整报告是付费的，12.99 美元一次，没有订阅，可以导出 PDF，里面是六个模块的解读和带局部裁图的照片；不想花钱的话免费那部分就够玩了。&lt;br/&gt;
 先说清楚：它是个娱乐测试，评分用的是我们自己的规则，没有做过吸引力方面的科学验证，6 分也不等于超过了 60% 的人。&lt;/p&gt;
 
-	</description></item><item><title>[OpenAI] 各位明早 GPT 重置了，你蹬完了吗？</title><link>https://www.v2ex.com/t/1265931#reply10</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265931</guid><pubDate>Sat, 19 Dec 2026 09:13:39 +0000</pubDate><description>
+	</description></item><item><title>[OpenAI] 各位明早 GPT 重置了，你蹬完了吗？</title><link>https://www.v2ex.com/t/1265931#reply11</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265931</guid><pubDate>Sat, 19 Dec 2026 09:13:39 +0000</pubDate><description>
 	
-	</description></item><item><title>[OpenAI] 除了 Claude、开通那个 ai、哪种套餐最划算、用量非常大的情况下</title><link>https://www.v2ex.com/t/1265930#reply11</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265930</guid><pubDate>Sat, 19 Dec 2026 09:10:06 +0000</pubDate><description>
+	</description></item><item><title>[OpenAI] 除了 Claude、开通那个 ai、哪种套餐最划算、用量非常大的情况下</title><link>https://www.v2ex.com/t/1265930#reply12</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265930</guid><pubDate>Sat, 19 Dec 2026 09:10:06 +0000</pubDate><description>
 	&lt;p&gt;&lt;a href="https://artificialanalysis.ai/leaderboards/models" rel="nofollow"&gt;https://artificialanalysis.ai/leaderboards/models&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;看了下、智商好像都差不多、有没有比较靠谱的分享下经验&lt;/p&gt;
 
-	</description></item><item><title>[汽车] 尊界 V800 S800 等召回</title><link>https://www.v2ex.com/t/1265929#reply27</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265929</guid><pubDate>Sat, 19 Dec 2026 09:05:30 +0000</pubDate><description>
+	</description></item><item><title>[汽车] 尊界 V800 S800 等召回</title><link>https://www.v2ex.com/t/1265929#reply30</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265929</guid><pubDate>Sat, 19 Dec 2026 09:05:30 +0000</pubDate><description>
 	&lt;p&gt;今天周末都没人关注尊界 V800 S800 等车全部召回吗 我记得事情刚出的时候还找了检测机构检测说符合国标高于国标&lt;/p&gt;
-
-	</description></item><item><title>[科技] 体感 Qwen4 Max 蒸馏了不少 Kimi K3，但不知道为啥没蒸 K3.1 Pro</title><link>https://www.v2ex.com/t/1265928#reply1</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265928</guid><pubDate>Sat, 19 Dec 2026 09:04:53 +0000</pubDate><description>
-	&lt;p&gt;比如最常见的问题 总会去纠结&lt;code&gt;except A, B: 为 Python 3.14（PEP 758）合法语法&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;Kimi K3：2026 年 7 月 17 日&lt;br/&gt;
-Kimi K3.1 Pro：2026 年 10 月 24 日&lt;br/&gt;
-Qwen4-Max：2026 年 11 月 16 日&lt;/p&gt;
-&lt;p&gt;K3 和 Qwen4-Max 不联网的时候都会误判 PEP758&lt;br/&gt;
-但 K3.1 Pro 已经很明白这个语法 自己写代码也会使用&lt;/p&gt;
-&lt;p&gt;通过测试这个可以大致判断模型的时间节点&lt;/p&gt;
-
-	</description></item><item><title>[阅读] 记 2026 年读书。</title><link>https://www.v2ex.com/t/1265926#reply9</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265926</guid><pubDate>Sat, 19 Dec 2026 09:00:20 +0000</pubDate><description>
-	&lt;p&gt;我在想一个问题，想了挺长时间了。&lt;br/&gt;
-我们上班、挣钱、买房，这么折腾一辈子，到底想要什么？&lt;br/&gt;
-这个问题之前思考过，但是一直也没有准确的结论。&lt;br/&gt;
-其实到现在我也没有很明确的结论。&lt;br/&gt;
-但是今年读书，读着读着这个问题偶尔还会凸显出来，逼迫着自己思考。&lt;br/&gt;
-我先说第一个答案，也是大部分人默认答案——有足够多的钱。拿时间换钱，拿命换钱，多换多得。&lt;br/&gt;
-今年读的《有钱人和你想的不一样》，里面有个概念我印象很深，叫财富蓝图。就是说，你对钱的所有判断，早在你没钱的时候就已经写死了。蓝图不改，怎么努力都没用。&lt;br/&gt;
-《财务自由第一课》讲的也是这个意思——金钱是一种结果，你有什么想法，就有什么行动，就有什么结果。&lt;br/&gt;
-但问题来了。&lt;br/&gt;
-后来我读《毫无意义的工作》，格雷伯采访了很多这样的人：收入不错，但每天下班都很空虚，因为他自己都说不清自己的工作到底有什么意义。&lt;br/&gt;
-天天发邮件的，填表的，群里忙着回复的，给领导做汇报材料的。&lt;br/&gt;
-问题不是说我们不懂工作的意义，是因为工作本身被切成了很多碎片，切到看不见工作价值。&lt;br/&gt;
-还有一本《工作、消费主义和新穷人》，书里说，你现在信的「人必须工作、工作必须勤奋」，根本不是什么天经地义——它是工厂时代，被资本家、被宣传机器，一点一点造出来的观念。造了一两百年，造成了常识。&lt;br/&gt;
-到这里我又在反思——赚钱这个游戏没有终点线。&lt;br/&gt;
-你永远不知道有多少钱，才够。&lt;br/&gt;
-但我读《改变人生的勇气》的时候，阿德勒的观点提醒了我。&lt;br/&gt;
-他说，人的一切烦恼，都来自人际关系。&lt;br/&gt;
-你想想是不是。你在公司难受，很多时候不是工作本身，是那个领导，是那个同事，是怕别人怎么看你。那辞职换一家就好了吗？换不掉的。你换掉的是公司，换不掉的是你这个人。&lt;br/&gt;
-其实我们很多烦恼都来源于一个问题：自己不知道自己到底想要什么。&lt;br/&gt;
-那为什么想不明白呢？&lt;br/&gt;
-《认知觉醒》这本书写的很好。书里说人脑其实是三个脑：本能脑，几亿岁；情绪脑，几千万岁；理智脑，最年轻，也最费电。你所有的焦虑、贪吃、刷手机、随大流，基本都是前两个脑在做决定——它们的任务从来就不是让你幸福，是让你活着。&lt;br/&gt;
-所以随大流不丢人，这才是正常操作。&lt;br/&gt;
-《专注的真相》说你的注意力，是被精心收割的。无数聪明人设计好的算法，天天对着你大脑的弱点打。你以为你在休息，其实你在被喂。&lt;br/&gt;
-脑子是几万年前定型的，改不了。但日子是你自己的。知道本能是怎么骗你的，你才有得选。&lt;br/&gt;
-那到底该换什么呢？&lt;br/&gt;
-后来是《纳瓦尔宝典》给了我今年最满意的答案。不要用时间换钱，要把你自己变成一个产品。&lt;br/&gt;
-你的专长，装进杠杆里——写作是杠杆，代码是杠杆，内容是杠杆。你不需要雇人，不需要融资，你睡觉的时候，杠杆替你干活。这个时候你赚的钱，就不是出售时间的价格了，是你的判断力、你的作品的市场价。&lt;br/&gt;
-纳瓦尔这个杠杆思维一直激励着我，不让你辞职，也不让你躺平。&lt;br/&gt;
-它让你把手上的事，往能积累的方向做。写的文章能积累，做的产品能积累，投资的份额能积累。&lt;br/&gt;
-积累的东西，才有复利。&lt;br/&gt;
-说到复利，今年还读了一批投资的书。《简单致富》《漫步华尔街》《持续买入》，加上李笑来的《定投改变命运》《让时间陪你慢慢变富》，说的其实是同一个朴素到不能再朴素的道理——普通人别折腾，买下整个大盘，定期买入，然后几十年别动。&lt;br/&gt;
-《财富自由之路》把这件事说得更透。理财理的不是钱，是你信不信时间。你信时间的复利，你就会用攒的方式活；你不信，你就会用捞的方式活。两种活法，十年之后，是两种人生。&lt;br/&gt;
-香帅的《金融学讲义》里有个词叫贴现——明年的 100 块，不如今天的 100 块值钱。&lt;br/&gt;
-把同样的道理映射到个人职场中，你今天的 30 岁，也比明天的 30 岁值钱。&lt;br/&gt;
-时间这个东西，是你所有资产里，唯一只贬不升的。&lt;br/&gt;
-改认知，上杠杆，买指数，信时间。&lt;br/&gt;
-年底读的《最优解人生》又有另外一种解释。&lt;br/&gt;
-书里说你赚的每一分钱，都是拿命换的。所以最不划算的活法，就是拼命赚钱拼命攒，最后带着一大笔没花掉的钱退休——钱是攒下了，回忆的账户是空的。&lt;br/&gt;
-书里有个概念，叫回忆红利。钱花在对的时间、对的事情上，会在未来几十年持续给你分红。&lt;br/&gt;
-30 岁的一场旅行，能分 50 年的红；&lt;br/&gt;
-70 岁再去，分的只有遗憾。健康要趁早投，想做的事要趁早做，陪孩子，也是。&lt;br/&gt;
-这本书让我更加坚定：多增加精神消费，降低物质消费。&lt;br/&gt;
-我读完想了很久。李笑来教人延迟满足，这本书教人及时体验，到底哪个适合我自己？&lt;br/&gt;
-后来我想没有对错，场景不一样。&lt;br/&gt;
-对欲望，要延迟。因为欲望永远有下一个，你满足不完。&lt;br/&gt;
-对窗口期，要及时。因为孩子的童年只有一次，父母的身体不等人，你自己的健康，拖一天是一天的利息。&lt;br/&gt;
-《金钱心理学》里有一句话我特别喜欢——财富最真实的样子，不是账户上的数字，是你没用钱换掉的那些时间。&lt;br/&gt;
-所以绕了一大圈，我算是想明白了一点。&lt;br/&gt;
-我到底想要啥？&lt;br/&gt;
-两样东西。&lt;br/&gt;
-一份在长期增值的资产，和一堆想起来会笑的回忆。&lt;br/&gt;
-资产，是为了让你未来有一天，能对不想干的事说不。&lt;br/&gt;
-回忆，是为了让你在换资产的路上，没有把日子过成纯成本。&lt;br/&gt;
-至于钱，它从头到尾只是中间货币。&lt;br/&gt;
-我们从来不是在为钱工作，我们是在用钱，买那个最后由自己定义的人生。&lt;br/&gt;
-2026 读书记。&lt;/p&gt;
-
-	</description></item><item><title>[问与答] 升级 Gemini Ultra 无法获得差价退款怎么办</title><link>https://www.v2ex.com/t/1265925#reply3</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265925</guid><pubDate>Sat, 19 Dec 2026 08:58:20 +0000</pubDate><description>
-	&lt;p&gt;之前在黑五活动在 Apple Store 通过礼品卡开通了 99 美元/年的 Gemini Pro，最近发现不够用，用 Google play 升级到了 ultra，结果 Apple 拒绝了退款 pro 的差价，有 V 友遇到过这种情况吗？&lt;/p&gt;
-
-	</description></item><item><title>[Google] 「您的 Google 账号已遭停用」的解封方法</title><link>https://www.v2ex.com/t/1265922#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265922</guid><pubDate>Sat, 19 Dec 2026 08:50:21 +0000</pubDate><description>
-	&lt;p&gt;1.使用非万骑的线路登录 Google&lt;br/&gt;
-2.进行人机身份验证&lt;br/&gt;
-3.提示使用您的手机扫描二维码，点击「试试其他方法」 或 刷新页面，就会出现「请输入电话号码，以便通过短信接收验证码。」&lt;br/&gt;
-4.输入能够接收短信的电话号码（实测：移动⭕️、联通⭕️，电信❌，三号码均已开通国际长途、国际短信、国际漫游）&lt;br/&gt;
-5.输入手机上收到的 G-开头的验证码&lt;br/&gt;
-6.填写申诉理由&lt;br/&gt;
-7.留个接收申诉动态消息的邮箱&lt;br/&gt;
-8.Google 会在 1 天内给出审核结果&lt;br/&gt;
-9.收到「申诉已获批准」的邮件后尽快登录并验证&lt;br/&gt;
-10.账号已恢复&lt;/p&gt;
-
-	</description></item><item><title>[推广] 还没有被污染的代理 IP</title><link>https://www.v2ex.com/t/1265921#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265921</guid><pubDate>Sat, 19 Dec 2026 08:50:14 +0000</pubDate><description>
-	&lt;p&gt;是的。只要￥18 / ￥28 就可以买到还没被污染的代理 IP，可选网段，看看有没有 V 友感兴趣的。&lt;/p&gt;
-&lt;p&gt;&lt;img alt="rwdEGCUaQ0ioMhlcgnbggWua6flApfoR.webp" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://cdn.nodeimage.com/i/rwdEGCUaQ0ioMhlcgnbggWua6flApfoR.webp"/&gt;&lt;/p&gt;
-&lt;p&gt;我们的站点：&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://cheapproxy.net" rel="nofollow"&gt;https://cheapproxy.net&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[推广] 115 原石号，可在线选号</title><link>https://www.v2ex.com/t/1265920#reply0</link><guid>tag:www.v2ex.com,2026-12-19:/t/1265920</guid><pubDate>Sat, 19 Dec 2026 08:35:32 +0000</pubDate><description>
-	&lt;p&gt;去闲鱼、贴吧、NodeSeek、V2EX、恩山、知乎、B 站或者任意论坛，宣传咱们的选 115 靓号网址：&lt;a href="https://hotclaw.site" rel="nofollow"&gt;https://hotclaw.site&lt;/a&gt;&lt;br/&gt;
-口令：115888&lt;br/&gt;
-就可以免费领取一个 80T 永久空间的账号&lt;br/&gt;
-&lt;img alt="image" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/gTiW88d.png"/&gt;&lt;br/&gt;
-&lt;img alt="image" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/IdNF4Gl.png"/&gt;&lt;/p&gt;
 
 	</description></item></channel></rss>
