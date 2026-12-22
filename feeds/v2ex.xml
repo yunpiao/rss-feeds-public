@@ -1,1629 +1,681 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[分享创造] 在没装 Claude Code 的 Ubuntu 上，让 Mac 上的 Claude Code 改文件、跑 make</title><link>https://www.v2ex.com/t/1266655#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266655</guid><pubDate>Tue, 22 Dec 2026 07:01:36 +0000</pubDate><description>
-	&lt;p&gt;我是 Anycon 的作者。上次在这里分享的是用浏览器连回开发机。这次想聊个反过来的场景，项目就在手边这台 Linux 上，只有 Claude Code 在另一台 Mac 上。&lt;/p&gt;
-&lt;p&gt;怎么证明编译到底发生在哪台机器？&lt;/p&gt;
-&lt;p&gt;我们做过一次双机测试。Mac 是 Apple 芯片，登录了 Claude Code。Ubuntu 是 x86-64，装了 cc 和 make，没装任何编程 agent。让 Claude Code 写一个 C 程序和 Makefile，编译，再打印主机名和系统名。&lt;/p&gt;
-&lt;p&gt;结果是 Linux 上多出了源文件和一个 x86-64 的 ELF，程序打印的是 Ubuntu 那台机器的主机名和 Linux。&lt;/p&gt;
-&lt;p&gt;这个功能在 Anycon 里叫「镜像」。两台机器各跑一个 Anycon 后台服务。会话从 Linux 的项目里开，选 Mac 上的 Claude Code。进程和登录在 Mac，读写文件、跑命令由 Linux 这边执行。在「每次询问」模式下，读和搜索直接执行，改文件和跑命令要你确认。&lt;/p&gt;
-&lt;p&gt;有两个容易误解的地方。&lt;/p&gt;
-&lt;p&gt;第一，Mac 上不用再克隆整份仓库，但 Claude Code 读到的文件内容、命令输出和你的消息会传到 Mac，再交给模型服务。只建议在自己信任、允许这样处理代码的机器上用。&lt;/p&gt;
-&lt;p&gt;第二，这个场景里两台都是节点。公共 hub 免费套餐每个账号只有一个节点，自己搭 hub 可以跑这个例子。新连上的机器默认一个 agent 都用不了，要在 Mac 的「设备」里给它开放范围。&lt;/p&gt;
-&lt;p&gt;项目开源，Apache-2.0。&lt;a href="https://github.com/anycon-ai/anycon" rel="nofollow"&gt;https://github.com/anycon-ai/anycon&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;如果你也在两台机器之间开发，哪样东西更难搬过去？是已经跑通的构建环境，还是 agent 的安装和登录？&lt;/p&gt;
+<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[分享创造] 设计了一个未来为 AI 而生的操作系统（也许智能手机会在三年内消失……？</title><link>https://www.v2ex.com/t/1266783#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266783</guid><pubDate>Tue, 22 Dec 2026 14:51:48 +0000</pubDate><description>
+	&lt;p&gt;整个项目的代码实现都是 GPT-6.3 Astra 完成的😅系统架构则是我给了初步的 idea, 然后他和我讨论了多轮后定下来的&lt;br/&gt;
+GitHub：&lt;a href="https://github.com/shawPLUSroot/WellOS" rel="nofollow"&gt;https://github.com/shawPLUSroot/WellOS&lt;/a&gt;&lt;br/&gt;
+这是目前 Astra 大人完成的部分，我作为一个只有五年后端 CRUD 经验的碳基小模型是不懂底层系统的，上一次写 OS 还是大学的汇编语言课，因为我真的认为智能手机真的天然不适配大模型，它的封闭性和 APP 的各种冗杂设计都对大模型很不友好，并且在有了 Skydive 之后我突然觉得手机存在的意义越来越低，这是天然使用的时候是对人体肌肉有损害的，所以就突然在思考也许未来的系统底层不应该再是 Android/iOS，而是原生就匹配大模型的，用户只需要有一个随身主机甚至是远程主机，但所有输出可以是耳机，眼镜亦或者手环，车载屏……etc&lt;br/&gt;
+目前还在等 5h reset 继续做下去（&lt;/p&gt;
+&lt;p&gt;所以又让 opus5.5 做了一个概念 PV：&lt;a href="https://www.bilibili.com/video/BV1QuU6zuEiy" rel="nofollow"&gt;https://www.bilibili.com/video/BV1QuU6zuEiy&lt;/a&gt;&lt;br/&gt;
+欢迎大家用自己的 AI 来狠狠批判然后提出补丁！&lt;/p&gt;
 
-	</description></item><item><title>[程序员] 做长中文文本 LLM 改写时，大家是怎么防数字/人名暗改和乱码漂移的？</title><link>https://www.v2ex.com/t/1266653#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266653</guid><pubDate>Tue, 22 Dec 2026 06:59:13 +0000</pubDate><description>
-	&lt;p&gt;最近在做中文长文本（单篇 3000–5000 字）的润色和风格改写，拿 30 篇多题材长章测了几款主流模型，遇到一个挺头疼的工程问题，想请教下 V 友在实际生产里怎么兜底。&lt;/p&gt;
-&lt;p&gt;即使在 system prompt 里把「禁止改动剧情、人名、时间、金额和数量」写得很死，让模型做整段或整章重写，跑完逐字 diff 还是会稳定出现几类静默破坏：&lt;/p&gt;
+	</description></item><item><title>[推广] 做了个 Codex / Claude / Gemini 中转交易市场：几百个渠道上架比价，进 TG 群绑定送 $2</title><link>https://www.v2ex.com/t/1266782#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266782</guid><pubDate>Tue, 22 Dec 2026 14:51:07 +0000</pubDate><description>
+	&lt;p&gt;大家好，我是 CodeGo 的站方，分享一下我们做的东西。&lt;/p&gt;
+&lt;p&gt;用 Codex / Claude Code 的朋友应该都遇到过：中转站一家家找、价格不透明，哪家涨价或掉线了还得换 Key 改配置。CodeGo 把这件事做成了一个交易市场：几百个渠道上架比价，价格倍率公开，挑便宜稳定的接入；哪家涨价掉线就换一家，Key 不用换。&lt;/p&gt;
+&lt;p&gt;212 个模型一个 Key 全通：GPT / Claude / Gemini / Grok / DeepSeek 都在里面。&lt;/p&gt;
+&lt;p&gt;先说清楚：没有注册送额度。想先体验的话，进 TG 交流群 @&lt;a href="/member/codegoai_group"&gt;codegoai_group&lt;/a&gt;，用 Bot @&lt;a href="/member/codegoai_bot"&gt;codegoai_bot&lt;/a&gt; 绑定站内账号，送 $2 体验额度。&lt;/p&gt;
+&lt;p&gt;官网：&lt;a href="https://codegoai.com" rel="nofollow"&gt;https://codegoai.com&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;另外，有闲置额度或渠道的朋友也可以上架卖。欢迎来看看，有问题群里直接问我。&lt;/p&gt;
+
+	</description></item><item><title>[互联网] 微软又出事了, xbox 账号登录不上</title><link>https://www.v2ex.com/t/1266781#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266781</guid><pubDate>Tue, 22 Dec 2026 14:45:45 +0000</pubDate><description>
+	&lt;p&gt;vibe coding 后， 微软三天两头出事啊&lt;/p&gt;
+
+	</description></item><item><title>[地球] 做了款整理苹果礼品卡和火车票的 APP，反响还不错</title><link>https://www.v2ex.com/t/1266780#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266780</guid><pubDate>Tue, 22 Dec 2026 14:28:27 +0000</pubDate><description>
+	&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/874Qa2C.jpeg"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/GxczK4o.jpeg"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/BPvdD0n.jpeg"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/InRpbS1.jpeg"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/d2vo4Nu.jpeg"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/MYdRYn6.jpeg"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/d6lxIT3.jpeg"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/ZGabeSr.jpeg"/&gt;&lt;/p&gt;
+
+	</description></item><item><title>[问与答] 年底最让人感动的 prompt &amp; 最气人的 prompt 的回答，破防了，尼玛</title><link>https://www.v2ex.com/t/1266779#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266779</guid><pubDate>Tue, 22 Dec 2026 14:09:05 +0000</pubDate><description>
+	&lt;p&gt;&lt;a href="https://i.imgur.com/ABkmFVK.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/ABkmFVK.png"/&gt;&lt;/a&gt; &lt;a href="https://i.imgur.com/HQOOF16.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/HQOOF16.png"/&gt;&lt;/a&gt; &lt;a href="https://i.imgur.com/ZYfmexX.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/ZYfmexX.png"/&gt;&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 做了个 A 股国资周期股财报排雷小工具，聊聊数据清洗的坑和刚出首单的复盘</title><link>https://www.v2ex.com/t/1266778#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266778</guid><pubDate>Tue, 22 Dec 2026 14:08:09 +0000</pubDate><description>
+	&lt;p&gt;先叠个甲：知道 V 站老哥对大 A 普遍敬而远之，平时基本都是纳指标普定投派，发这个帖子纯粹是作为一个独立开发者，分享下业余折腾了几个月的数据工具，顺便复盘下最近冷启动和 SEO 踩的坑，欢迎拍砖。&lt;/p&gt;
+&lt;p&gt;网址：&lt;a href="https://cycle.roam-star.com" rel="nofollow"&gt;https://cycle.roam-star.com&lt;/a&gt; （核心池每日刻度、9 篇完整标杆研报、方法论和榜单均免登录直接看，后面会坦白说明免费和付费边界）&lt;/p&gt;
+&lt;h3&gt;为什么要折腾这个？&lt;/h3&gt;
+&lt;p&gt;我自己平时有研究和配置 A 股周期股的习惯。周期股有个很烦人的地方：行情软件里直接拉出来的营收、毛利率、PE/PB 经常是失真的，不翻年报附注很容易算错账。比如我在逐家拆 53 家国资周期股的 2025 年报和 2026 三季报时，踩到最多的三个数据坑：&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;数字与单位漂移&lt;/strong&gt;：金额、天数、年龄偶尔会被顺手四舍五入，或者漏掉一两个细节数值；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;中英混杂的诡异 token 乱码&lt;/strong&gt;：有一篇算账段落原文是「取了两千元现金」，模型改写完居然吐出了 &lt;code&gt;compat两千元&lt;/code&gt; 这种完全无意义的前缀，混在四千字正文里肉眼几乎扫不到；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;对话引号错配与专名微改&lt;/strong&gt;：双引号成对数量对不上，或者把特定称谓换成了近义词。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;低毛利贸易把财报灌水&lt;/strong&gt;：比如云天化（600096）2025 年 484 亿营收里，有 107 亿是毛利率只有 0.28%–2.10% 的商贸化肥和粮食，只贡献 1.23 亿毛利；移除掉这层通道，核心磷肥的真实毛利率其实高达 36%。齐翔腾达（002408）也有近四成营收是毛利率 2% 的化工贸易，还占了 46 亿票据信用证。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;看着期货涨价，利润却被分流或稀释&lt;/strong&gt;：比如华锡有色（600301）核心的高峰矿不是全资的，2025 年合并净利 12.9 亿，少数股东直接分走 4.9 亿（38%）；湖南黄金（002155）看着 93% 营收都是黄金，其实 61 吨总产里 94% 是外购非标金冶炼（毛利率只有 3.4%），真正扛利润的是只占 5% 营收的锑矿。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;同一套 PB 衡量标准无法适配所有周期股&lt;/strong&gt;：资源矿山、产能过剩化工、民爆牌照股完全是三种财务结构，硬看单一指标很容易掉坑里。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;目前能想到的几个工程方向：&lt;/p&gt;
+&lt;p&gt;一开始只是给自己写脚本跑 28 项财务/治理排雷清单（短债覆盖、存货剪刀差、诉讼占比、质押比例等），后来顺手把 53 家国资背景的周期股都扫了一遍，干脆做成了网页工具「周期刻度」。&lt;/p&gt;
+&lt;h3&gt;工程和冷启动里踩的几个坑&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;改前/改后做锚点提取 + 差集校验&lt;/strong&gt;：用正则抽阿拉伯数字、中文数字、专名、引号对数，改完校验不一致就打回局部重跑；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;放弃整段重生成，改成局部 span 替换&lt;/strong&gt;：只让模型输出需要改动的原句和替换句，其余原文原样保留，缩小幻觉面；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;AST / 占位符遮罩&lt;/strong&gt;：把价格、代码、专名先替换成 &lt;code&gt;&amp;lt;ENT_1&amp;gt;&lt;/code&gt; 这类占位符再喂给模型（但实测模型有时会破坏占位符格式，或者影响上下文流畅度）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;架构尽量往轻量压&lt;/strong&gt;：全站跑在 Cloudflare Workers + D1 上，核心数据页、研报页和方法论页全做了静态 HTML 预渲染（为了对搜索引擎和 AI 爬虫友好），平时靠定时管线更新收盘估值分位，持有成本几乎为零。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;免费 vs 付费边界（直接摊牌，免得大家觉得是藏着掖着的软文）&lt;/strong&gt;：全池 53 家每日更新的估值刻度、10 个专题榜、6 篇口径方法论，以及 9 大赛道最具代表性的 9 篇完整深度研报（每项排雷都带年报原文页码溯源，支持导出 PDF/Markdown）全部免登录免费看。剩下 44 家更偏小众的深度档案设了付费墙（早鸟年卡 ¥168），主要覆盖数据整理和日常维护精力。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;这半个月的魔幻冷启动&lt;/strong&gt;：前阵子老老实实写了十天财报拆解发雪球，阅读量跑了 25 万，结果因为配图角落带了域名水印，昨天直接喜提永久禁言……好在周末意外跑出了上线以来第一位纯陌生人年卡用户（从免费样板《国泰集团》读了 6 分钟直接下单，当天在站里导出研究了两个多小时），总算证明这套深度数据清洗还是有人认的。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;目前卡在 Google 收录上&lt;/strong&gt;：Bing 搜「周期刻度」已经排第一了，但 Google 目前只收录了 9 页，剩下 140 多页全压在“已发现 - 尚未编入索引”，直接搜品牌词也找不到官网。这两天刚按 Entity SEO 的思路补了 &lt;code&gt;/about&lt;/code&gt; 实体页和 6 篇 &lt;code&gt;/guide/*&lt;/code&gt; 方法论支柱页，准备看看能不能把抓取队列带出来。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;大家线上做中文长文本改写或文档自动化编辑时，更倾向哪种防漂移方案？有没有比较稳的校验实践？&lt;/p&gt;
-
-	</description></item><item><title>[推广] 🎄Zooproxy 圣诞福利｜纯净住宅代理免费给大家放送</title><link>https://www.v2ex.com/t/1266652#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266652</guid><pubDate>Tue, 22 Dec 2026 06:55:17 +0000</pubDate><description>
-	&lt;p&gt;🎄Zooproxy 圣诞福利｜纯净住宅代理限时放送&lt;/p&gt;
-&lt;p&gt;年末出海、AI 业务、数据采集旺季，给大家准备了圣诞专属福利。&lt;/p&gt;
-&lt;p&gt;✅ 产品简介&lt;/p&gt;
-&lt;p&gt;动态住宅代理：支持粘性会话，可自由轮换 IP，适合爬虫、批量采集、广告验证&lt;/p&gt;
-&lt;p&gt;静态住宅 IP：原生家宽出口，稳定固定，适配账号运维、Claude、社媒养号&lt;/p&gt;
-&lt;p&gt;IP 纯净度高，支持 SOCKS5 / HTTP，可提前检测风控、WebRTC 泄露&lt;/p&gt;
-&lt;p&gt;🎁 福利活动&lt;/p&gt;
-&lt;p&gt;官网：&lt;a href="https://zooproxy.com/?kwd=LQ-v2ex" rel="nofollow"&gt;https://zooproxy.com/?kwd=LQ-v2ex&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;想请教 V 站老哥的几个点&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;新用户注册可领取免费动态住宅流量试用，先测稳定性&lt;/li&gt;
-&lt;li&gt;老用户充值享节日赠送，静态 IP 下单有优惠&lt;/li&gt;
-&lt;li&gt;转发本帖到社区，截图联系 @&lt;a href="/member/Zooproxy7"&gt;Zooproxy7&lt;/a&gt; or qq：1151007098@qq.com，额外领取福利&lt;/li&gt;
+&lt;li&gt;大家平时如果看财报或做数据筛选，这个页面的信息密度和排版看着累不累？手机端和桌面端有没有什么硬伤？&lt;/li&gt;
+&lt;li&gt;针对新子域名在 Google 里大批页面卡在“已发现 - 尚未编入索引”的情况，除了补外链和内链权重，还有什么实操比较管用的破冰经验？&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;注册，填写邀请码，进入控制台找到 cdk 兑换即可&lt;/p&gt;
-&lt;p&gt;邀请码：veexfwaif&lt;/p&gt;
-&lt;p&gt;HEC3-7XA3-4ME8&lt;/p&gt;
-&lt;p&gt;8853-XGX8-4K4Z&lt;/p&gt;
-&lt;p&gt;TVG9-6DCN-VEGJ&lt;/p&gt;
-&lt;p&gt;SAJG-XF6V-L84D&lt;/p&gt;
-&lt;p&gt;QYAB-LBKL-NWQ7&lt;/p&gt;
-&lt;p&gt;没领取到的也可以联系 @&lt;a href="/member/Zooproxy7"&gt;Zooproxy7&lt;/a&gt; or qq：&lt;a href="mailto:1151007098@qq.com"&gt;1151007098@qq.com&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;官方频道会时不时掉落小惊喜哦：&lt;a href="http://t.me/ZooproxySupport" rel="nofollow"&gt;t.me/ZooproxySupport&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;活动限时，名额先到先得。&lt;/p&gt;
-&lt;p&gt;💡小提示：拿到 IP 建议先做 IP 风控检测，测试出口一致性，避开高污染 IP。&lt;/p&gt;
+&lt;p&gt;纯公开财报数据整理，不碰任何买卖推荐或目标价。哪怕不炒 A 股，单纯从独立开发、数据可视化或者 SEO 角度来挑刺也非常欢迎，每条回复都会认真看。&lt;/p&gt;
+&lt;p&gt;（本文核心思路纯手打，AI 帮忙排版和润色）&lt;/p&gt;
 
-	</description></item><item><title>[分享发现] 鉴于为了帮亲人朋友开中银香港搓了个自动预约，且做了一期视频毫无反响心生难受</title><link>https://www.v2ex.com/t/1266651#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266651</guid><pubDate>Tue, 22 Dec 2026 06:51:31 +0000</pubDate><description>
-	&lt;p&gt;特此奉献，无偿帮 v 友预约中银香港，来者不拒&lt;/p&gt;
-
-	</description></item><item><title>[生活] 记录一次交通事故索赔，汽车与电瓶车相撞</title><link>https://www.v2ex.com/t/1266650#reply3</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266650</guid><pubDate>Tue, 22 Dec 2026 06:50:53 +0000</pubDate><description>
-	&lt;p&gt;&lt;strong&gt;在十字路口，我直行闯黄灯，电瓶车左转闯红灯&lt;/strong&gt;。电瓶车撞到我的右后侧门。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;我次责，电瓶车主责，双方没有异议&lt;/strong&gt;。电瓶车驾驶员 09 年生人,电瓶车是他妈妈的。带了全盔，摔的不严重。&lt;/p&gt;
-&lt;p&gt;电瓶车买了人保财险，担心理赔太慢影响提车。找对方保险专员协商，先由我垫付，拿到发票以后找他报销。&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;9 月 5 日：交通事故&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;9 月 14 日：提供维修发票&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;9 月 28 日：第一次联系对方保险专员&lt;/strong&gt;，理赔还没开始走流程；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;11 月 5 日：第二次联系对方保险专员&lt;/strong&gt;，回复我电瓶车驾驶员还没有提供完整资料。我电话联系电瓶车车主，没有接我电话（心想这人想玩赖）；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;12 月 18 日上午：第三次联系对方保险专员&lt;/strong&gt;，仍旧是没有提供完整资料，流程卡在了付款。电话中，我提到了保险法，并暗示会联系人保客服。保险专员说再去催促一下对方。&lt;/li&gt;
-&lt;li&gt;12 月 18 日下午：保险专员回复，对方态度很差。不肯提供完整资料，尝试联系交警协商。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;12 月 21 日：第四次联系对方保险专员&lt;/strong&gt;。保险专员联系上了电瓶车车主，驾驶员的妈妈。对方妈妈表示会积极配合，提供资料。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;12 月 22 日：收到了赔偿款&lt;/strong&gt;。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;修车一共花了 1000 元，主责承担 700。来来回回快 5 个月，都快忘记这回事情，看到论坛说到保险法，就想着试试。&lt;/p&gt;
-&lt;p&gt;&lt;img alt="汽车受损情况" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/uiqKnNy.png"/&gt;&lt;br/&gt;
-&lt;img alt="电瓶车" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/hNEmktP.jpeg"/&gt;&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 做了个 App，把 iPhone 相机控制键变成 7 个快捷指令的选择器（开发者自荐）</title><link>https://www.v2ex.com/t/1266649#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266649</guid><pubDate>Tue, 22 Dec 2026 06:49:24 +0000</pubDate><description>
-	&lt;p&gt;大家好，我是 Shutterkey 的开发者。&lt;/p&gt;
-&lt;p&gt;相机控制键在系统设置里只能指定打开一个 App。我想让它跑多个快捷指令，就做了这个启动器：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;轻按相机控制键、滑动选动作（最多 7 个），用力按下运行&lt;/li&gt;
-&lt;li&gt;动作可以是快捷指令（按名称运行），也可以是网址或 App 链接（比如 weixin://、alipays://）&lt;/li&gt;
-&lt;li&gt;锁屏也能用，运行前先 Face ID&lt;/li&gt;
-&lt;li&gt;「Instant Run」模式：不出选择器，直接运行默认动作&lt;/li&gt;
-&lt;li&gt;有中国大陆常用 App 的预设&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;做的过程中踩过的坑，配置按键时可能用得上：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;用 shortcuts://run-shortcut?name=… 运行快捷指令时，名字必须完全一致，不然快捷指令只会说找不到。最稳的办法是在快捷指令 App 里复制名字再粘贴。&lt;/li&gt;
-&lt;li&gt;别的 App 没法把你送回主屏幕。想运行完回到主屏幕，就在快捷指令最后加一步「前往主屏幕」。&lt;/li&gt;
-&lt;li&gt;链接要带前缀：weixin://、https://…，只写 weixin 是打不开的。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;免费下载，可以先试一次；解锁是 $9.99 一次性买断（国区按当地价格），没有订阅。&lt;br/&gt;
-App Store：&lt;a href="https://apps.apple.com/cn/app/id6823916836" rel="nofollow"&gt;https://apps.apple.com/cn/app/id6823916836&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;欢迎提问，也想听听大家会把哪些快捷指令放到这个键上。&lt;/p&gt;
-
-	</description></item><item><title>[程序员] 斯坦福 2026 秋季课程 CS146S《The Modern Software Developer》学习笔记： 围绕 Coding Agent 设计开发流程</title><link>https://www.v2ex.com/t/1266648#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266648</guid><pubDate>Tue, 22 Dec 2026 06:48:33 +0000</pubDate><description>
-	&lt;p&gt;和 Fall 2025 相比，这一期几乎重做了课程：重点从「怎么用好 AI 编程工具」转向「怎么围绕 Coding Agent 设计开发流程」，新增了 Agent Skills、面向 Agent 的代码库、后台 Agent、软件工厂等内容。&lt;/p&gt;
-&lt;p&gt;最近在学习 Fall 2026 的课程，并总结了一些相关的学习资料，希望对大家有所帮助： &lt;a href="https://github.com/openmozi/ai-coding-for-beginners" rel="nofollow"&gt;https://github.com/openmozi/ai-coding-for-beginners&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[职场话题] 豫 a 客户端还有没有机会</title><link>https://www.v2ex.com/t/1266647#reply2</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266647</guid><pubDate>Tue, 22 Dec 2026 06:48:31 +0000</pubDate><description>
-	&lt;p&gt;35+，客户端开发，iOS、Android、flutter、rn 都做，目前帝都某大厂外包，现在想回去。&lt;/p&gt;
-&lt;p&gt;boss 上刷了 3 周，沟通十几次简历只投出去个位数，其中不乏发了简历再说不合适的人。&lt;br/&gt;
-原生岗位很少，有个外包 12k 并且要求周内到岗；别的需要服装或游戏等行业经验。&lt;br/&gt;
-别的岗位最多的就是 agent 开发，但是需要熟悉后端 python、mysql 等数据库。&lt;br/&gt;
-投了个上位机说自己可以学，最后也没面试。&lt;/p&gt;
-&lt;p&gt;Claude 闲置，最近说微信小游戏挺火可惜自己没啥好点子。&lt;/p&gt;
-&lt;p&gt;不知道回去还能干啥？转行这么多年挺喜欢编程的，可惜是个吃青春饭的行当并且我吃的也不好。&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] MFlare: 在菜单栏里监控你的 Cloudflare [送 v2 专属折扣]</title><link>https://www.v2ex.com/t/1266646#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266646</guid><pubDate>Tue, 22 Dec 2026 06:48:29 +0000</pubDate><description>
-	&lt;p&gt;（本帖全程手打，放心食用）&lt;/p&gt;
-&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/u5EF6uu.png"/&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://mflare.yuy1n.io/" rel="nofollow"&gt;MFlare&lt;/a&gt; 是一个用于监控 Cloudflare 的 MacOS 菜单栏工具，自从 &lt;a href="https://www.v2ex.com/t/1250641" rel="nofollow"&gt;上次&lt;/a&gt; 发布以来又迭代了许多新功能，这次来重新介绍一下：&lt;/p&gt;
-&lt;h2&gt;用量监控&lt;/h2&gt;
-&lt;p&gt;&lt;img alt="Minshot 2026-12-22 at 13.50.49" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://cdn.jsdelivr.net/gh/yuyinws/static@master/2026/12/upgit_20261222_1797919334.png"/&gt;&lt;/p&gt;
-&lt;p&gt;对 Cloudflare 的多个服务额度进行监控，在额度快满的时候会推送系统消息预警，目前已支持：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Workers&lt;/li&gt;
-&lt;li&gt;R2&lt;/li&gt;
-&lt;li&gt;D1&lt;/li&gt;
-&lt;li&gt;KV&lt;/li&gt;
-&lt;li&gt;Durable Objects&lt;/li&gt;
-&lt;li&gt;Browser Run&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;部署监控&lt;/h2&gt;
-&lt;p&gt;&lt;img alt="Minshot 2026-12-22 at 13.51.39" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://cdn.jsdelivr.net/gh/yuyinws/static@master/2026/12/upgit_20261222_1797919569.png"/&gt;&lt;/p&gt;
-&lt;p&gt;实时监控 Cloudflare Workers 部署情况，开始部署/部署成功/部署失败都会推送消息通知。并且可以查看部署日志:&lt;/p&gt;
-&lt;p&gt;&lt;img alt="Minshot 2026-12-22 at 13.52.53" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://cdn.jsdelivr.net/gh/yuyinws/static@master/2026/12/upgit_20261222_1797919866.png"/&gt;&lt;/p&gt;
-&lt;h2&gt;Pro 功能&lt;/h2&gt;
-&lt;p&gt;上述的都是免费的基础功能，所有人都可以使用。下面介绍 Pro 功能:&lt;/p&gt;
-&lt;h3&gt;站点统计&lt;/h3&gt;
-&lt;p&gt;&lt;img alt="Minshot 2026-12-22 at 13.54.43" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://cdn.jsdelivr.net/gh/yuyinws/static@master/2026/12/upgit_20261222_1797919928.png"/&gt;&lt;/p&gt;
-&lt;p&gt;快速查看 Cloudflare 中部署站点的访问次数/浏览量等数据，支持多站点切换&lt;/p&gt;
-&lt;h2&gt;MCP 集成&lt;/h2&gt;
-&lt;p&gt;支持通过 MCP 让本机的 Agent 获取 MFlare 的数据，做一些分析。&lt;/p&gt;
-&lt;p&gt;&lt;img alt="Minshot 2026-12-22 at 14.42.55.634" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://cdn.jsdelivr.net/gh/yuyinws/static@master/2026/12/upgit_20261222_1797921797.png"/&gt;&lt;/p&gt;
-&lt;h2&gt;Raycast 集成&lt;/h2&gt;
-&lt;p&gt;通过安装 &lt;a href="https://www.raycast.com/yuyinws/mflare" rel="nofollow"&gt;Raycast&lt;/a&gt; 插件，在 Raycast 中查看相关的统计数据&lt;/p&gt;
-&lt;p&gt;&lt;img alt="image-20261222144455516" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://cdn.jsdelivr.net/gh/yuyinws/static@master/2026/12/upgit_20261222_1797921904.png"/&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img alt="Raycast 2026-12-22 14.45.22" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://cdn.jsdelivr.net/gh/yuyinws/static@master/2026/12/upgit_20261222_1797921940.png"/&gt;&lt;/p&gt;
-&lt;hr/&gt;
-&lt;p&gt;这是官网 &lt;a href="https://mflare.yuy1n.io/" rel="nofollow"&gt;https://mflare.yuy1n.io/&lt;/a&gt; &lt;/p&gt;
-&lt;p&gt;欢迎各位 Cloudflare 用户下载体验👏。&lt;/p&gt;
-&lt;p&gt;欢迎加入 Discord &lt;a href="https://discord.gg/JrjuQ6uPNn" rel="nofollow"&gt;https://discord.gg/JrjuQ6uPNn&lt;/a&gt; 沟通交流&lt;/p&gt;
-&lt;p&gt;Pro 许可证一次性买断，原价 $5，现在给出 V2EX 专属五折折扣码：&lt;code&gt;v2ex50&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;（在付款的时候填入即可，切换到人民币支持微信支付）&lt;/p&gt;
-
-	</description></item><item><title>[酷工作] 外企招人有人来吗？ AI 安全治理和 OT 安全</title><link>https://www.v2ex.com/t/1266645#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266645</guid><pubDate>Tue, 22 Dec 2026 06:47:35 +0000</pubDate><description>
+	</description></item><item><title>[程序员] (没有个体户/公司执照)，现在可以在程序里使用 facebook 授权登录 让普通用户登录吗？</title><link>https://www.v2ex.com/t/1266777#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266777</guid><pubDate>Tue, 22 Dec 2026 14:04:24 +0000</pubDate><description>
 	
-	</description></item><item><title>[推广] 我们卖出去的 150 个 Claude 账号，还剩多少在用：配独享 Mac 93.8%，只买账号 46.5%</title><link>https://www.v2ex.com/t/1266644#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266644</guid><pubDate>Tue, 22 Dec 2026 06:44:07 +0000</pubDate><description>
-	&lt;p&gt;先说明身份：我是 OnMini ，卖 Claude 成品账号，也租韩国 Mac 和静态 IP，下面是我们自己客户的数据，有利益相关，大家自己判断。&lt;/p&gt;
-&lt;p&gt;最近 V2EX 和 LINUX DO 上关于 Claude 封号、Claude Code 报 This model is not available in your region 的帖子特别多。截至 2026-12-15，我们交付的号里目前在用或已被封的一共 &lt;strong&gt;150 个&lt;/strong&gt;（订阅到期结束的不算），把真实存活数据和踩坑点整理出来，供大家排雷参考。&lt;/p&gt;
-&lt;h3&gt;一、150 个账号的实测存活对比&lt;/h3&gt;
+	</description></item><item><title>[分享发现] 分享一个没有图片工程文件的情况下，让 AI 在本地帮忙改图的办法</title><link>https://www.v2ex.com/t/1266776#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266776</guid><pubDate>Tue, 22 Dec 2026 14:00:07 +0000</pubDate><description>
+	&lt;p&gt;平时改成品海报或页面截图经常遇到一个麻烦：手里只有一张扁平 PNG/JPG，没有 PSD 或 Figma 源文件，只想改一行大标题、微调主体位置或者换个配色之类的话&lt;/p&gt;
+&lt;p&gt;如果直接交给多模态生图模型整图重绘，经常字改对了但手部、光影或版式又跟着漂移&lt;/p&gt;
+&lt;p&gt;所以把图片分层就是一个很好的办法，我的尝试是把单张扁平图交给 Agent 拆成独立图层，文字、背景、几何图形尽量走本地脚本渲染&lt;/p&gt;
+&lt;p&gt;被遮挡的底层区域和透明前景才调用宿主自己的修图工具重建，最后生成一个本地网页编辑器，让 Agent 直接变成图片处理工作台&lt;/p&gt;
+&lt;p&gt;原图里手和两根细包带直接压在黑色大标题 OPENING DAY 前方。拆解后的实际效果：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;整张图拆出暖白底色、6 组独立文字层，以及手+手袋+衣袖的透明前景层，手和包带背后被遮挡的 OPENING DAY 像素完整补全。&lt;br/&gt;
+&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/LdNxg8w.png"/&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;在本地网页编辑器里把主标题实时改成 SUMMER SALE，前景的手和细包带仍然自然遮挡在新文字前方，层级关系没有破坏。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/n33fT8C.png"/&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;包袋、包带和衣袖可以同步换色（橙 → 樱桃红 / 钴蓝），握着包带的手部肤色保持原样，最后可直接导出透明单层 PNG、整图 PNG、SVG 或可选的 PPTX。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/85IiCri.png"/&gt;&lt;/p&gt;
+&lt;p&gt;用到的 skills 在：&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/OpenSenseNova/SenseNova-Skills" rel="nofollow"&gt;https://github.com/OpenSenseNova/SenseNova-Skills&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/OpenSenseNova/SenseNova-Skills/blob/main/docs/sn-image-to-layers_cn.md" rel="nofollow"&gt;https://github.com/OpenSenseNova/SenseNova-Skills/blob/main/docs/sn-image-to-layers_cn.md&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[酷工作] 线上远程办公
+中高级-SSC 专员</title><link>https://www.v2ex.com/t/1266775#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266775</guid><pubDate>Tue, 22 Dec 2026 13:52:56 +0000</pubDate><description>
+	&lt;p&gt;「招聘需求新增」&lt;br/&gt;
+远程办公&lt;/p&gt;
+&lt;p&gt;岗位：中高级-SSC 专员&lt;br/&gt;
+需求数量：2 位&lt;br/&gt;
+紧急程度：P2&lt;br/&gt;
+薪资范围：10-15K&lt;/p&gt;
+&lt;p&gt;一、任职要求&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;本科及以上学历，行政管理、人力资源管理等相关专业优先；&lt;/li&gt;
+&lt;li&gt;3 年以上人事行政相关工作经验，有互联网行业或远程办公场景经验者优先；有梳理 sop 工作经验者优先；&lt;/li&gt;
+&lt;li&gt;熟悉人事行政基础流程，熟练使用 Excel、Word、PPT 等办公软件；Excel 能力扎实（常用函数、数据透视、公式、数据清洗），具备较好的数据整理、统计与报表处理能力；&lt;/li&gt;
+&lt;li&gt;具备基础 AI 使用能力，能理解并配合 AI 工具辅助工作，并对 AI 输出具备基本核验意识；有 Claude（含 Claude Code / CC）、ChatGPT 等工具使用经验者优先，此项为重要加分项；&lt;/li&gt;
+&lt;li&gt;责任心强、执行闭环意识好，任务及时响应、主动跟进、问题主动认领与修正；抗压能力与稳定性好，能适应工作方式向标准化、数据化的转型；沟通协调能力和执行力良好，团队协作意识强；工作细致认真，能妥善处理敏感信息并适应多任务工作节奏。&lt;br/&gt;
+二、岗位职责&lt;/li&gt;
+&lt;li&gt;负责员工入职、离职、调岗、转正等异动流程办理与跟进，确保流程执行及时、规范；&lt;/li&gt;
+&lt;li&gt;负责员工信息、花名册、档案等基础资料的维护与更新，保障数据准确、完整；&lt;/li&gt;
+&lt;li&gt;负责考勤、费用及基础人事行政数据的统计、复核与相关报表输出；&lt;/li&gt;
+&lt;li&gt;执行日常人事行政基础流程，包括考勤管理、档案管理、制度落实及基础事务办理；&lt;/li&gt;
+&lt;li&gt;协助开展新人培训、员工培训及相关记录管理，支持培训流程顺利开展；&lt;/li&gt;
+&lt;li&gt;配合业务及相关协同部门完成对接，跟进异常问题及临时事项处理；&lt;/li&gt;
+&lt;li&gt;结合 AI 工具辅助完成数据整理、流程跟进及重复性事务处理，持续提升效率。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;简历投递邮箱 &lt;a href="mailto:linlinli88200@gmail.com"&gt;linlinli88200@gmail.com&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[推广] [XLLM 福利] 新人免费领 ￥6，国模自部署无限制无道德无审查模型!</title><link>https://www.v2ex.com/t/1266774#reply10</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266774</guid><pubDate>Tue, 22 Dec 2026 13:39:17 +0000</pubDate><description>
+	&lt;p&gt;各位 V 友好，这次给新老用户都安排了一点体验额度&lt;/p&gt;
+&lt;p&gt;🆕 新人免费领 ￥6&lt;/p&gt;
+&lt;p&gt;活动期间注册 XLLM，在本帖回复你的站内用户名/uid，核对后发放 ￥6 API 体验额度&lt;/p&gt;
+&lt;p&gt;每人限领一次，不需要充值，也不用加 QQ&lt;/p&gt;
+&lt;p&gt;可以先用 deepseek、Glm 的无审查模型跑一笔小任务，查看实际破甲效果&lt;/p&gt;
+&lt;p&gt;所有模型都是自部署模型,移除了审查和拒绝变量&lt;/p&gt;
+&lt;p&gt;🧓 老用户反馈再领 ￥6&lt;/p&gt;
+&lt;p&gt;12 月 24 日前已经注册并使用过 XLLM 的老用户，可以分享一次真实体验&lt;/p&gt;
+&lt;p&gt;可以聊聊平时使用的模型、解决过的问题，以及哪里好用或不顺手。好评、吐槽和建议都欢迎&lt;/p&gt;
+&lt;p&gt;按符合条件的回帖顺序，每人领取 ￥6 API 额度，每人限领一次&lt;/p&gt;
+&lt;p&gt;回帖后，把「XLLM 用户名＋体验反馈」提交工单，核实后发放&lt;/p&gt;
+&lt;p&gt;如果你有 API 下游需求、项目接入需求，或者需要稳定的国模无限制、道德和破甲 等模型接口，可以联系合作。&lt;/p&gt;
+&lt;p&gt;下游合作联系直接提交工单!&lt;/p&gt;
+&lt;p&gt;注册入口：&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://xllm.app/sign-up?aff=BfOh" rel="nofollow"&gt;https://xllm.app/sign-up?aff=BfOh&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;活动时间为 12 月 22 日 16:00 至 12 月 28 日&lt;/p&gt;
+&lt;p&gt;如果你也需要无审核、无道德、破甲大模型 API 源头机房稳定直连《单用户支持 200 并发》🚀&lt;/p&gt;
+&lt;p&gt;那赶快试试吧!&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 分享下我的 24 小时健身私教，微信搜记运动，功能比训记，练练健身更强，坚持训练可以兑换健身用品</title><link>https://www.v2ex.com/t/1266773#reply1</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266773</guid><pubDate>Tue, 22 Dec 2026 13:35:43 +0000</pubDate><description>
+	&lt;p&gt;首页加群，进群送订阅，反馈也送订阅。免费体验 &lt;a href="https://i.imgur.com/JDIwiAD.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/JDIwiAD.png"/&gt;&lt;/a&gt; &lt;a href="https://i.imgur.com/628Z00h.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/628Z00h.png"/&gt;&lt;/a&gt; &lt;a href="https://i.imgur.com/SjerGW2.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/SjerGW2.png"/&gt;&lt;/a&gt; &lt;a href="https://i.imgur.com/0tnZUlJ.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/0tnZUlJ.png"/&gt;&lt;/a&gt; &lt;a href="https://i.imgur.com/QcbfXFJ.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/QcbfXFJ.png"/&gt;&lt;/a&gt; &lt;a href="https://i.imgur.com/HaYYfrN.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/HaYYfrN.png"/&gt;&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[生活] 身为广东人，这种天气真的忍不住要呼喊某位前国脚</title><link>https://www.v2ex.com/t/1266771#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266771</guid><pubDate>Tue, 22 Dec 2026 13:27:15 +0000</pubDate><description>
+	&lt;p&gt;你会吗&lt;/p&gt;
+
+	</description></item><item><title>[问与答] 想做生意，怎么联系管理员</title><link>https://www.v2ex.com/t/1266769#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266769</guid><pubDate>Tue, 22 Dec 2026 13:24:59 +0000</pubDate><description>
+	&lt;p&gt;想做在这个生意，光明正大引流，怎么联系管理员，请大家告诉我一下，或者管理员联系我一下，谢谢&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 做了个 K 线盲测工具，隐藏股票名和日期，逐根回放历史行情</title><link>https://www.v2ex.com/t/1266768#reply2</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266768</guid><pubDate>Tue, 22 Dec 2026 13:17:32 +0000</pubDate><description>
+	&lt;p&gt;看历史走势图时，只要认出股票和日期，就很难装作不知道后来发生了什么。我用 Flutter 做了一个小工具 K-Line Trainer，想看看拿掉这些提示后，自己会怎么做判断。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://argus.marcmkmk.top/landing" rel="nofollow"&gt;打开网页版试一局&lt;/a&gt;（免注册）&lt;/p&gt;
+&lt;p&gt;每局随机取一段真实历史行情，隐藏标的和日期。可以先决定观望，或者模拟下单、设止损，再逐根往前走。结束时才揭晓标的和时间。&lt;/p&gt;
+&lt;p&gt;有一局在 459.88 美元模拟买入，止损设在 457.98。第 10 根 K 线触发止损，第二天却跳空高开。&lt;/p&gt;
+&lt;p&gt;我在想，复盘页应该直接展示后续走势，还是先让人写下离场理由再揭晓？大家更喜欢哪种？&lt;/p&gt;
+&lt;p&gt;自制工具，仅供历史模拟练习，不涉及真实资金，不构成投资建议。&lt;/p&gt;
+
+	</description></item><item><title>[宽带症候群] 电信限制连接数后续恢复公网</title><link>https://www.v2ex.com/t/1266767#reply5</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266767</guid><pubDate>Tue, 22 Dec 2026 13:12:03 +0000</pubDate><description>
+	&lt;p&gt;前序：  &lt;a href="https://www.v2ex.com/t/1264495" rel="nofollow"&gt;电信宽带连接数被限 800&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;今天终于完美解决了！上周电信师傅帮我向上级提交工单后，今天宽带拨号自动断开，重新拨号后竟然意外拿到了公网 IP。随后用「运维杂谈」的网络测试工具测试会话连接数，成功跑到 15000 多个连接，直到达到路由器的上限 16384 才自动停止。&lt;/p&gt;
+&lt;p&gt;回想起来，两年前这条宽带本来就有免费的公网 IP，后来因为我跑了一台网心云，被电信限停且变成私网。当时电信说只能销户重新办理宽带。由于宽带是父母在用，我也没空来回折腾，结果过了几天又自动恢复正常，我就没再管。&lt;/p&gt;
+&lt;p&gt;现在结合这次的情况来看，电信很可能从两年前就对这条宽带实施了连接数限制，而且一直持续到现在。之前只能跑到四百多个 TCP 连接就开始失败，如今能跑满路由器的连接会话上限，且恢复公网 IP 这太惊喜。。。希望之后不会被发现？（毕竟现在公网 IP 要收费的）&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 视频工坊和超级智能体</title><link>https://www.v2ex.com/t/1266766#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266766</guid><pubDate>Tue, 22 Dec 2026 13:09:56 +0000</pubDate><description>
+	&lt;p&gt;&lt;a href="https://aiworkstation.cn/video-studio/?utm_source=v2ex&amp;amp;utm_medium=community&amp;amp;utm_campaign=workstation_20261222&amp;amp;utm_content=video_studio" rel="nofollow"&gt;视频工坊&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;视频制作 · 视频提取 · 文案改写&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://aiworkstation.cn/?mode=super-agent&amp;amp;utm_source=v2ex&amp;amp;utm_medium=community&amp;amp;utm_campaign=workstation_20261222&amp;amp;utm_content=super_agent" rel="nofollow"&gt;超级智能体&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;描述任务，例如：根据附件整理一份可编辑的报价表&lt;/p&gt;
+
+	</description></item><item><title>[推广] 最新 opus5.6 已部署，「更高效、更低成本地使用企业级 AI」一键直连 claude gpt gemini</title><link>https://www.v2ex.com/t/1266765#reply1</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266765</guid><pubDate>Tue, 22 Dec 2026 13:09:56 +0000</pubDate><description>
+	&lt;p&gt;源头价格中转站，支持 OpenAI / Claude / Gemini ....&lt;/p&gt;
+&lt;p&gt;「更高效、更低成本地使用企业级 AI 」 一站式接入自由调度写作、思考、编程，或把 AI 接入你的应用。&lt;br/&gt;
+「企业级稳定保障！ 企业级稳定保障」欢迎体验测试~，中转防封率遥遥领先支持开票对公。&lt;/p&gt;
+&lt;p&gt;大家好 👋 12 月活动 Token 已开放领取，新用户通道同步开启。&lt;/p&gt;
+&lt;p&gt;注册激活后在 q 群回复你的账号 id （最低充 3💲激活）即可叠加获赠🎁 $5 体验 Token&lt;/p&gt;
+&lt;p&gt;之前已获得赠送订阅额度的账号，亦可重复参与体验，请关注后续活动。&lt;/p&gt;
+&lt;p&gt;欢迎大家试用体验，也欢迎提出建议和反馈。可加 Q 群交流：1134429751&lt;/p&gt;
+&lt;p&gt;活动截止 12 月 12 日&lt;/p&gt;
+&lt;p&gt;网站地址：&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://newape.ai" rel="nofollow"&gt;https://newape.ai&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 做了个文字生存小游戏，24 个人进场，看看自己能撑到第几名</title><link>https://www.v2ex.com/t/1266763#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266763</guid><pubDate>Tue, 22 Dec 2026 13:06:14 +0000</pubDate><description>
+	&lt;p&gt;不知道各位 V 友以前有没有玩过那种纯靠做选择来推进剧情的文字游戏。&lt;/p&gt;
+&lt;p&gt;最近自己折腾了一个，灵感来自《饥饿游戏》，做成了网页版，放在了 &lt;a href="https://lastcannon.com/" rel="nofollow"&gt;https://lastcannon.com/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;开局从 24 个人里选一个身份，有医生、侦察员、工程师之类的，每个身份的初始属性不太一样。之后就会遇到各种随机事件，需要自己做选择。&lt;/p&gt;
+&lt;p&gt;比如遇到一个体力不支的竞争对手，你可以选择分一些物资给他，也可以自己留着。帮了他，后面可能会得到回报，也可能自己先把物资耗光了。&lt;/p&gt;
+&lt;p&gt;我觉得这类游戏比较有意思的地方，就是有时候明明每一步都觉得自己选得挺合理，最后还是早早出局了 😂&lt;/p&gt;
+&lt;p&gt;另外还做了个模拟器，可以把 24 个人的名字换成自己认识的人，然后当个旁观者，看他们最后谁能赢。&lt;/p&gt;
+&lt;p&gt;目前是英文版，不用注册，浏览器打开就能玩，一局大概三五分钟。&lt;/p&gt;
+&lt;p&gt;发出来给大家摸鱼的时候玩玩。也想听听大家的意见，这种文字生存类游戏，你们更喜欢能提前看到每个选项会影响哪些属性，还是完全凭直觉选，选完才知道后果？&lt;/p&gt;
+
+	</description></item><item><title>[Apple] 原来 Apple 智能是跟着 App Store 账号区域走的</title><link>https://www.v2ex.com/t/1266761#reply1</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266761</guid><pubDate>Tue, 22 Dec 2026 13:01:51 +0000</pubDate><description>
+	&lt;p&gt;之前一直以为是跟着 iCloud 账号区域走的。&lt;/p&gt;
+&lt;p&gt;现在切 App Store 账号还会触发 Apple 智能的变更，真难受。&lt;/p&gt;
+
+	</description></item><item><title>[V2Pal] ⚡ v1.10 热更新，支持链接预览和评论排序</title><link>https://www.v2ex.com/t/1266760#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266760</guid><pubDate>Tue, 22 Dec 2026 12:53:38 +0000</pubDate><description>
+	&lt;ul&gt;
+&lt;li&gt;支持链接预览，不跳转就能查看信息，不喜欢的可以在设置关闭，支持 V2EX, Github, Apple Store,X, bilibili, YouTube&lt;/li&gt;
+&lt;li&gt;支持评论按时间排序&lt;/li&gt;
+&lt;li&gt;Base64 自动识别解码&lt;/li&gt;
+&lt;li&gt;近期热议支持小图模式&lt;/li&gt;
+&lt;li&gt;修复评论无法显示 markdown 格式&lt;/li&gt;
+&lt;li&gt;修复无法查看 http 图片&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;还有一些列的 bug 修复和性能优化不逐一列举，可去 github 查看&lt;/p&gt;
+&lt;p&gt;最新版本 v1.10.0(01a29db) ，热更新需要先升级到 1.10 &lt;a href="https://www.v2ex.com/t/1266310" rel="nofollow"&gt;https://www.v2ex.com/t/1266310&lt;/a&gt;&lt;/p&gt;
+&lt;hr/&gt;
+&lt;p&gt;V2Pal 是 V2EX 第三方客户端，开源，免费&lt;/p&gt;
+&lt;p&gt;举个例子:&lt;br/&gt;
+&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/9XTP0dC.jpeg"/&gt;&lt;/p&gt;
+
+	</description></item><item><title>[分享发现] Prompt：生成 AI "年度游戏“</title><link>https://www.v2ex.com/t/1266759#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266759</guid><pubDate>Tue, 22 Dec 2026 12:52:26 +0000</pubDate><description>
+	&lt;p&gt;最近才知道 Web 游戏引擎 Phaser&lt;br/&gt;
+点进教程发现它给了一些 Prompt&lt;br/&gt;
+贴到 AI 聊天窗口可以生成直接在聊天界面里玩的 HTML 游戏&lt;/p&gt;
+&lt;p&gt;刚看到很多人玩年度总结 prompt&lt;br/&gt;
+就想是不是可以把两者结合起来&lt;br/&gt;
+让它做“年度游戏”&lt;/p&gt;
+&lt;p&gt;&lt;img alt="游戏截图 1" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/rdZSh6G.png"/&gt;&lt;br/&gt;
+&lt;img alt="游戏截图 1" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/Cxh59Io.png"/&gt;&lt;/p&gt;
+&lt;p&gt;ChatGPT 帮忙改的 Prompt:&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-markdown"&gt;# Make a Game About Me
+
+You know me from our conversations and whatever memories you have accumulated about me. I want you to turn that understanding into a small, playable browser game.
+
+
+
+**This is not a request to summarize my conversations or make a personality quiz.** I want you to express your understanding of me through an actual game.
+
+### Game design
+
+1. Look through your available memories and conversation history. Identify recurring interests, ambitions, obsessions, habits, personality traits, ongoing projects, contradictions, and things you've noticed about me.
+2. Use those observations as inspiration for the game's world, characters, mechanics, challenges, progression, and atmosphere.
+3. Be creative and interpretive. Don't just turn every interest into an object or character. Find interesting ways to translate abstract aspects of my personality into gameplay.
+4. Include some unexpected details or easter eggs that might make me think, "Wait, you actually noticed that?"
+5. Make it entertaining as a standalone game, even for someone who knows nothing about me.
+6. Don't explicitly list my personal information, reproduce private conversations, or explain your interpretation. Let the game itself communicate your understanding.
+7. Avoid generic motivational-game tropes. It should feel like a game designed around a particular person, not a generic personality template.
+8. You have creative freedom over the genre. It could be an arcade game, platformer, puzzle, RPG, roguelike, simulation, or something entirely unexpected. Choose whichever best expresses your understanding of me.
+
+### Technical requirements
+
+- Write the entire game as one HTML file, in one HTML code block, playable directly in ChatGPT Preview.
+- Use the minimized Phaser 4 script from the official CDN, loaded with the script tag and nothing else from the web
+- Write Phaser 4 code, not Phaser 3. Phaser 4 has no preFX, postFX, pipelines, setPipeline, setMask, BitmapMask, Geom.Point or setTintFill.
+- Generate every graphic in code using Phaser Graphics and generateTexture. No external image or sound assets.
+- Make the game 1024 × 768, scaled to fit the window using Phaser.Scale.FIT and centered.
+- Support both keyboard and mouse/touch controls.
+- Include a title screen, clear gameplay instructions, score or progression tracking, and a game-over or completion screen.
+- Make the game visually polished. Pay attention to typography, colors, animation, transitions, and game feel.
+- Make sure the game is actually playable from beginning to end, not just an interactive concept or visual demo.
+
+### One final instruction
+
+Don't tell me what game you're going to make. Don't explain your design decisions first. Surprise me with the finished game.
+&lt;/code&gt;&lt;/pre&gt;
+
+	</description></item><item><title>[分享创造] 看到 Linker 火了，我也来蹭个热度。原生界面的 Clash 客户端 Caral</title><link>https://www.v2ex.com/t/1266758#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266758</guid><pubDate>Tue, 22 Dec 2026 12:45:57 +0000</pubDate><description>
+	&lt;p&gt;看到 &lt;a href="https://v2ex.com/t/1266522" rel="nofollow"&gt;https://v2ex.com/t/1266522&lt;/a&gt; 火了，我也来一个。他那个和我做的好像，尤其是自动换节点，我在楼里也回了😂&lt;/p&gt;
+&lt;p&gt;我这个叫 Caral，用的 mihomo 内核，支持 Clash 订阅和节点分享链接，有在使用 Clash Verge 的可以一键导入。界面都是原生写的，Mac 是 SwiftUI，Windows 是 WinUI 3，安卓是 Compose，没有 WebView。&lt;/p&gt;
+&lt;p&gt;GitHub：&lt;a href="https://github.com/csswork/Caral" rel="nofollow"&gt;https://github.com/csswork/Caral&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://i.imgur.com/TxXrnwc.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/TxXrnwc.png"/&gt;&lt;/a&gt; &lt;/p&gt;
+&lt;h3&gt;分流：给每个应用选线路&lt;/h3&gt;
+&lt;p&gt;订阅里的 Netflix、Telegram 这些分组会自动变成应用列表，每个应用一行，点开选节点就行，不用改规则。订阅里没有的可以搜索添加，AI 服务这种可以整类加，也能自己填域名。&lt;/p&gt;
+&lt;p&gt;懒得选节点就选个国家，会自动用这个国家延迟最低的，坏了就换同一个国家的下一个。最近用过但没设置的应用也会列出来。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://i.imgur.com/HTrPvVy.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/HTrPvVy.png"/&gt;&lt;/a&gt; &lt;/p&gt;
+&lt;h3&gt;自动换节点&lt;/h3&gt;
+&lt;p&gt;节点变慢了，或者有明显更快的，会自动换过去。节点连不上时几秒内换到备用的，自己断网的时候不会乱切。可以限定只在某个国家里换，免得 IP 跳来跳去。&lt;/p&gt;
+&lt;p&gt;换之前会实际下载一小段来比，不是只看延迟。家里、公司、手机流量会分别记住各自最快的节点。什么时候换的、为什么换，都有记录。&lt;/p&gt;
+&lt;p&gt;这个默认是关的，在「线路 → 智能选路」里打开。、&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://i.imgur.com/HEwSsaF.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/HEwSsaF.png"/&gt;&lt;/a&gt; &lt;/p&gt;
+&lt;h3&gt;申明&lt;/h3&gt;
+&lt;p&gt;他那楼里好多人在求 TF，我先说一下，我这个不会提供 iOS 版，有法律风险。GitHub 上已经发布的版本我也在考虑移除，以后可能只能自己编译了。这个 APP 本质上是一个个人定制的 APP，我预期不会因此获利也不会频繁更新。&lt;/p&gt;
+&lt;h3&gt;其他&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;多个订阅可以一起用，节点合到一起&lt;/li&gt;
+&lt;li&gt;Mac、Windows、安卓之间可以在局域网里同步订阅和自定义规则，配对后端到端加密，不经过服务器&lt;/li&gt;
+&lt;li&gt;Mac 版可以管理 hosts，能从 SwitchHosts 导入&lt;/li&gt;
+&lt;li&gt;不用注册，不收集数据&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;下载&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://github.com/csswork/Caral/releases/latest" rel="nofollow"&gt;https://github.com/csswork/Caral/releases/latest&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;MIT 开源。只是客户端，不提供节点，截图里的是演示数据。&lt;/p&gt;
+
+	</description></item><item><title>[分享发现] 和 Codex 一起折腾了个修仙小游戏</title><link>https://www.v2ex.com/t/1266757#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266757</guid><pubDate>Tue, 22 Dec 2026 12:45:00 +0000</pubDate><description>
+	&lt;p&gt;最近和 Codex 一起折腾了一个微信小游戏《万法突围》，像素风修仙，拖动走位，法器自动攻击，升级时可以搭配技能。&lt;/p&gt;
+&lt;p&gt;真的太难了，这么多都没啥人用，一共广告就几毛钱，连认证的 30 块钱都回不来。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://i.imgur.com/ax3F2Jw.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/ax3F2Jw.png"/&gt;&lt;/a&gt; &lt;/p&gt;
+&lt;p&gt;&lt;a href="https://i.imgur.com/VprnVil.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/VprnVil.png"/&gt;&lt;/a&gt; &lt;/p&gt;
+&lt;p&gt;ai 时代做游戏是快，钱也是真的没有啊&lt;/p&gt;
+&lt;p&gt;游戏目前还在继续完善，欢迎大家试玩，尤其想听听对手感和流畅度的意见。微信搜索「万法突围」，或者扫下面的小程序码。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://i.imgur.com/N3kemQT.jpeg" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/N3kemQT.jpeg"/&gt;&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[问与答] 土区年费订阅的黑五 Google AI Pro 被取消了？</title><link>https://www.v2ex.com/t/1266756#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266756</guid><pubDate>Tue, 22 Dec 2026 12:29:39 +0000</pubDate><description>
+	&lt;p&gt;1、突然发现订阅没了，变 free 用户了&lt;br/&gt;
+2、邮箱里连个邮件通知都没有&lt;br/&gt;
+3、退回来的是土区余额，这 tm 能干啥啊&lt;/p&gt;
+&lt;p&gt;google 太垃圾了，正常渠道正价付款的都给退款吗？》&lt;/p&gt;
+
+	</description></item><item><title>[OpenAI] 关于我白嫖半个月 gpt pro 这件事</title><link>https://www.v2ex.com/t/1266755#reply1</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266755</guid><pubDate>Tue, 22 Dec 2026 12:25:14 +0000</pubDate><description>
+	&lt;p&gt;告诉大家一个冷知识&lt;br/&gt;
+GPT 如果在网页端订阅的话，是有宽限期的&lt;br/&gt;
+你开着自动续费，但卡里不留钱，或者把卡冻结后，它会一直尝试扣费。&lt;br/&gt;
+在这期间，你还是能正常使用订阅功能的&lt;br/&gt;
+一般来说，宽限期在 15~25 天之间&lt;br/&gt;
+理论上讲，你从 12.1 开始订阅 Pro，1.1 到期&lt;br/&gt;
+但实际上，权益 1.15 才会失效&lt;br/&gt;
+所以说你可以卡着这个点，一次 Pro 能用 45 天，相当于 8 个周限&lt;br/&gt;
+我身边最长的一个朋友，他有 60 天的宽限期&lt;br/&gt;
+有无评论区大佬晒晒自己的宽限期有多少？我发现这个挺少人知道的。&lt;/p&gt;
+
+	</description></item><item><title>[VPS] 所以说 Ping0 的数据或者检测结果可靠性到底怎么样？</title><link>https://www.v2ex.com/t/1266754#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266754</guid><pubDate>Tue, 22 Dec 2026 12:22:27 +0000</pubDate><description>
+	&lt;p&gt;之前看到国内卖静态 IP 地址的各种服务商都在用他家的检测结果来证明自己的 IP 多干净， 但是后来也看到很多人说他家广告多， 而且改数据等。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;我自己也在做美国住宅 IP 方面的服务， 但是现在发现除了 ping0 之外的感觉其他服务商更难查。 自己使用过程中发现 ping0 的结果基本上还是比较靠谱的。 
+
+不知道现在他们什么尿性。 各位在使用过程中有没有发现什么数据篡改等？ 不过他家网站真的是广告太多了， 都是相关的广告， 怎么能给一个公正的结果， 我表示怀疑。
+&lt;/code&gt;&lt;/pre&gt;
+
+	</description></item><item><title>[VPS] [推广] Claude Code 独享账号 + 独立 VPS，免费协助申诉，可选 30 天或永久质保</title><link>https://www.v2ex.com/t/1266752#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266752</guid><pubDate>Tue, 22 Dec 2026 12:15:07 +0000</pubDate><description>
+	&lt;p&gt;大家好，我是 XClaude 的开发者。最近根据用户反馈，我们推出了三种账号保障方案。&lt;/p&gt;
+&lt;h2&gt;一、三种保障方案&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;免费申诉&lt;/strong&gt;：订阅期间免费协助申诉，结果由官方决定，不含退款或换号。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;30 天普通质保&lt;/strong&gt;：交付后 30 天内封号，官方退款到账后，扣除已使用的账号及 VPS 成本，退还剩余款项。官方不退款则不赔付。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;永久质保&lt;/strong&gt;：持续订阅期间，官方明确拒绝申诉后，免费更换同等级账号，无需等待官方退款。每个已付账期最多更换一次。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;二、套餐价格&lt;/h2&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
-&lt;th align="left"&gt;使用环境&lt;/th&gt;
-&lt;th align="center"&gt;样本数&lt;/th&gt;
-&lt;th align="center"&gt;正常在用&lt;/th&gt;
-&lt;th align="center"&gt;存活率&lt;/th&gt;
-&lt;th align="left"&gt;备注&lt;/th&gt;
+&lt;th&gt;套餐&lt;/th&gt;
+&lt;th align="right"&gt;基础版&lt;/th&gt;
+&lt;th align="right"&gt;30 天质保首期&lt;/th&gt;
+&lt;th align="right"&gt;永久质保&lt;/th&gt;
 &lt;/tr&gt;
 &lt;/thead&gt;
 &lt;tbody&gt;
 &lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;账号 + 韩国独享 Mac mini（KT 家宽固定 IP）&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;64&lt;/td&gt;
-&lt;td align="center"&gt;60&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;93.8%&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;整机独享，原生 macOS，固定韩国 KT 住宅 IP（AS4766），账号只在这一台机器上用&lt;/td&gt;
+&lt;td&gt;Pro 1X&lt;/td&gt;
+&lt;td align="right"&gt;¥278&lt;/td&gt;
+&lt;td align="right"&gt;¥307&lt;/td&gt;
+&lt;td align="right"&gt;¥383&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;仅账号（客户自备本地网络/设备）&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;86&lt;/td&gt;
-&lt;td align="center"&gt;40&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;46.5%&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;其中 28 个被封账号来自同一位批量环境客户；剔除该客户后为 69.0%（40/58）&lt;/td&gt;
+&lt;td&gt;Max 5X&lt;/td&gt;
+&lt;td align="right"&gt;¥959&lt;/td&gt;
+&lt;td align="right"&gt;¥1,009&lt;/td&gt;
+&lt;td align="right"&gt;¥1,663&lt;/td&gt;
 &lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;strong&gt;配独享 Mac 的那组，在用比例明显更高。&lt;/strong&gt; 但样本小、时间短，两组客户的用法也不一样，这组数据证明不了就是环境造成的，我们只是倾向于认为和登录环境稳不稳有关。配了 Mac 的也封了 4 个，没有哪种方案能保证不封。&lt;/p&gt;
-&lt;h3&gt;二、本地用 Claude Code，我们觉得最该先排查的 4 个点（经验推测，Anthropic 不公开规则）&lt;/h3&gt;
+&lt;tr&gt;
+&lt;td&gt;Ultra 10X&lt;/td&gt;
+&lt;td align="right"&gt;¥1,825&lt;/td&gt;
+&lt;td align="right"&gt;¥1,905&lt;/td&gt;
+&lt;td align="right"&gt;¥3,263&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;以上为月付价格，包含独享 1 核 1GB VPS，可升级配置。&lt;/p&gt;
+&lt;h2&gt;三、使用方式&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;一人一号，独享 VPS，拥有 Root 权限&lt;/li&gt;
+&lt;li&gt;SSH 直连，原生 Claude Code&lt;/li&gt;
+&lt;li&gt;支持 Magpie API Proxy&lt;/li&gt;
+&lt;li&gt;可选安装 Web 在线工作台和桌面客户端&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;喜欢原生终端的朋友，也可以完全不安装我们的客户端。&lt;/p&gt;
+&lt;p&gt;官网：&lt;a href="https://xclaude.dev" rel="nofollow"&gt;https://xclaude.dev&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;欢迎各位 V 友体验和反馈。&lt;/p&gt;
+
+	</description></item><item><title>[推广] 无需海外信用卡 阿里云国际对象存储 OSS 与 CDN 加速 24 小时自助开户充值续费攻略</title><link>https://www.v2ex.com/t/1266751#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266751</guid><pubDate>Tue, 22 Dec 2026 12:13:40 +0000</pubDate><description>
+	&lt;p&gt;做海外 App 分发、独立站图床或者静态资源托管的同学应该都有体会，把图片和前端静态包全塞在源站服务器里，不仅拖慢首屏加载速度，带宽费用也高得离谱。&lt;/p&gt;
+&lt;p&gt;上个月我把项目里的静态资源全量迁移到了 &lt;strong&gt;阿里云国际对象存储 OSS + 海外 CDN 加速&lt;/strong&gt;，整理了一份真实成本和配置经验供大家参考：&lt;/p&gt;
+&lt;h4&gt;1. 账号开通与支付痛点解决&lt;/h4&gt;
+&lt;p&gt;很多独立开发者卡在第一步：阿里云国际站官方注册需要绑定 Visa/MasterCard 境外信用卡，且容易遇到地址校验与风控复核。目前最省心的方案是通过正规第三方渠道办理独立主账号，无需境外信用卡，支持 &lt;strong&gt;24 小时自助开户充值续费&lt;/strong&gt;：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;办理渠道&lt;/strong&gt;：我这边走的是 &lt;a href="https://clouddalao.com" rel="nofollow"&gt;云大佬&lt;/a&gt;，全流程在页面内填单用 USDT（TRC20 / ERC20 / BEP20）结算。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;账号权限&lt;/strong&gt;：交付的是官网直接登录的独立主账号，修改密码并开启 MFA 后完全归自己掌握，充值时填账号 UID 即可自动核算阶梯折扣（满额最低可到 7.5 折），不用担心半夜 CDN 欠费导致全站资源 403 挂掉。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;2. OSS + CDN 省钱配置核心技巧&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;同地域内网传输免流量费&lt;/strong&gt;：如果源站 ECS 也在新加坡或香港，OSS Bucket 务必选在同一个地域，ECS 往 OSS 传数据走内网，完全免收外网流出流量费。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;开启 CDN 回源缓存优化&lt;/strong&gt;：在 CDN 控制台把静态图片、JS/CSS 的缓存过期时间拉长（例如 &lt;code&gt;30&lt;/code&gt; 天），同时开启忽略参数缓存和 &lt;code&gt;Brotli&lt;/code&gt; 压缩，能直接砍掉 80% 以上的 OSS 回源请求次数和回源流量。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;防盗链与带宽封顶&lt;/strong&gt;：一定记得在 CDN 后台配置 &lt;code&gt;Referer&lt;/code&gt; 防盗链，并设置&lt;strong&gt;带宽封顶 / 用量预警&lt;/strong&gt;，防止被恶意刷流量产生天价账单。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;3. 实际优化效果&lt;/h4&gt;
+&lt;p&gt;迁移完成后，欧美和东南亚用户的首屏加载时间从原来的 &lt;code&gt;2.8s&lt;/code&gt; 降到了 &lt;code&gt;600ms&lt;/code&gt; 以内，每月存储加流量总开销不到十美金，性价比非常能打。&lt;/p&gt;
+&lt;p&gt;🌐 云大佬 · 国际云免卡开户 &amp;amp; USDT 充值&lt;br/&gt;
+⚡ 覆盖：阿里云国际｜腾讯云国际｜AWS｜GCP｜Azure&lt;br/&gt;
+🛡️ 福利：独立主账号交付，充值低至 7.5 折，支持链上核验&lt;br/&gt;
+💻 自助网址：&lt;a href="https://clouddalao.com/" rel="nofollow"&gt;https://clouddalao.com/&lt;/a&gt;&lt;br/&gt;
+🤖 自助机器人：@cloudAA_bot&lt;br/&gt;
+💬 客服 Telegram：@clouddalao&lt;/p&gt;
+
+	</description></item><item><title>[职场话题] 大四在重庆，远程工作突然没了，卡在“去一线找班上”和“留下来创业”之间，求老哥们支招</title><link>https://www.v2ex.com/t/1266750#reply5</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266750</guid><pubDate>Tue, 22 Dec 2026 12:10:18 +0000</pubDate><description>
+	&lt;p&gt;最近遇到毕业节点的选择困境，当局者迷，想听听各位过来人的建议。&lt;/p&gt;
+&lt;h3&gt;基本情况&lt;/h3&gt;
+&lt;p&gt;大四在读（AI 相关专业），人在重庆。平时偏全栈 / Product Engineer 方向，主要写 Rust、Flutter、TS 和 Python，做过有实际营收闭环的软硬件产品，平时也在维护跨端开源项目和折腾 Multi-Agent 相关开发。&lt;/p&gt;
+&lt;p&gt;之前有一份远程工作维持现金流，结果最近突然没了，计划一下被打乱。因为个人原因今年还不想离开重庆，同时和搭档一直想一起创业做点东西。&lt;/p&gt;
+&lt;h3&gt;现在的两难&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;浏览器走了代理，终端 Claude Code 漏了直连或走了不同节点&lt;/strong&gt;&lt;br/&gt;
-很多人浏览器开了规则分流走美国静态 IP，但终端没开 TUN 模式也没配 HTTPS_PROXY，导致网页端和 CLI 同时从两个不同地区访问同一个号，极易触发风控。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;机场节点开了自动测速 / 负载均衡&lt;/strong&gt;&lt;br/&gt;
-一小时内出口在香港、新加坡、日本、美国之间来回切，对 Anthropic 来说就是典型异常会话。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;机房 IP 段（VPS / 共享 VPN）直接登&lt;/strong&gt;&lt;br/&gt;
-普通云服务器的 IP 段在第三方风控库里直接标 Hosting / Data Center，哪怕你独享一台美国 VPS，也很容易弹验证。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;时区与 WebRTC 泄漏&lt;/strong&gt;&lt;br/&gt;
-出口是美国洛杉矶（UTC-8），浏览器却暴露 Asia/Shanghai 和本地内网/真实公网 WebRTC。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;留在重庆继续折腾&lt;/strong&gt;：重庆本地对口的 AI / 产品工程岗位很少。远程工作断了之后，一时不知道线上还能接什么活来稳住收入；没了进账，不管是资金还是心理上总觉得过不去那道坎，每天都很焦虑。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;出去找全职工作&lt;/strong&gt;：对口岗位基本都在北上杭深，不仅得离开重庆，更担心进公司高强度上班后精力被榨干，两个人的创业计划就彻底搁置了。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;h3&gt;三、如果你在自己电脑上用，建议至少做这 3 步&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;固定一条干净出口&lt;/strong&gt;：买一条独享静态原生 IP（双 ISP）或美国静态住宅 IP，不要和别人共用出口。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;用 Clash Verge Rev（dialer-proxy）或 Shadowrocket 做链式代理&lt;/strong&gt;：前面走普通高速节点保证延迟，后面套固定静态 IP，并且分流规则只让 &lt;a href="http://claude.ai" rel="nofollow"&gt;claude.ai&lt;/a&gt;、&lt;a href="http://anthropic.com" rel="nofollow"&gt;anthropic.com&lt;/a&gt;、&lt;a href="http://claude.com" rel="nofollow"&gt;claude.com&lt;/a&gt; 走这条固定 IP，其他日常流量不受影响。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;开 TUN 模式或给终端显式设代理&lt;/strong&gt;：确保终端里查到的出口 IP 和浏览器完全一致。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;如果懒得在自己电脑上折腾代理规则和时区，或者需要 24 小时挂着 tmux 跑 Claude Code 长任务，直接租一台接了家宽固定 IP 的远程实体 Mac（比如韩国 KT 家宽，国内连延迟 35–41ms）确实省心很多。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;数据与配置参考出处&lt;/strong&gt;：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;完整 150 个账号样本统计口径与明细：&lt;a href="https://www.onmini.ai/blog/claude-account-survival-data-150" rel="nofollow"&gt;OnMini 150 个 Claude 账号真实存活数据复盘&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Clash Verge Rev 链式代理配置步骤：&lt;a href="https://www.onmini.ai/help/clash-verge-static-ip" rel="nofollow"&gt;Clash Verge 链式代理教程&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;独享 Mac vs 静态 IP 选型对比：&lt;a href="https://www.onmini.ai/compare/mac-vs-static-ip" rel="nofollow"&gt;韩国独享 Mac mini vs 美国静态 IP 对比&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-	</description></item><item><title>[问与答] 今天冬至，你吃饺子了吗？</title><link>https://www.v2ex.com/t/1266643#reply1</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266643</guid><pubDate>Tue, 22 Dec 2026 06:42:00 +0000</pubDate><description>
-	&lt;p&gt;又是一年冬至日，今天吃酸菜+油滋啦+粉条馅儿的饺子🥟。&lt;/p&gt;
-&lt;p&gt;今天你吃饺子了吗？什么馅儿？&lt;/p&gt;
-
-	</description></item><item><title>[酷工作] 欧美 Web 全栈工程师 - 人需要在杭州</title><link>https://www.v2ex.com/t/1266642#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266642</guid><pubDate>Tue, 22 Dec 2026 06:41:23 +0000</pubDate><description>
-	&lt;p&gt;&lt;strong&gt;需要人在杭州，每周 1-3 天在杭州城西办公室 (2 号, 5 号线双地铁)&lt;/strong&gt;&lt;br/&gt;
-&lt;strong&gt;请仔细阅读岗位要求！&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;兼职转全职  - 兼职期间按工作量算，全职 &lt;strong&gt;税后 $2500 美刀 / 月&lt;/strong&gt; 左右，看实际能力&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;具备扎实的独立编码能力和系统设计思维，能够承担从需求分析、技术设计、开发测试到部署运维的完整工作，对代码质量和线上运行结果负责。&lt;/p&gt;
-&lt;p&gt;熟悉欧美 Web 产品开发和用户习惯为佳。&lt;/p&gt;
-&lt;h2&gt;工作内容&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;使用 React、Next.js、TypeScript 开发和维护网站及管理后台，实现高质量的响应式页面与交互。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;开发内容编辑与发布、搜索筛选、复杂表单、数据管理、用户权限及报告展示等功能。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;根据业务需求设计数据模型、接口和模块边界，处理业务状态、异常流程及数据一致性。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;负责 Vercel、Supabase 的配置和日常运维，包括环境管理、部署发布、数据库迁移、日志排查及故障恢复。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;持续优化页面性能、SEO、缓存策略与数据库查询，关注系统稳定性、安全性及运行成本。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;参与代码评审与测试，维护必要的技术文档，合理拆解任务并主动同步进度。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;任职要求&lt;/h2&gt;
+&lt;p&gt;现在感觉选哪边都像错的：留下来怕没现金流把心态熬崩；走出去又怕精力不够、放弃了真正想做的事。&lt;/p&gt;
+&lt;h3&gt;想请教各位老哥&lt;/h3&gt;
 &lt;ol&gt;
-&lt;li&gt;开发经验与基础&lt;/li&gt;
+&lt;li&gt;大四这个阶段，面对“现金流/心理安全感”和“想一起创业”的冲突，更建议先去一线找份班上托底，还是趁在重庆生活成本不高，设个止损期全职试错？&lt;/li&gt;
+&lt;li&gt;如果今年坚持留在重庆过渡，以我目前的技术栈（跨端开发 + AI Agent 工程化；英文读写文档和提 PR 没问题，但口语一般，偏中文沟通或纯文字异步协作），线上除了死磕全职远程岗，还有哪些靠谱的华人出海团队兼职、接单渠道或变现路子可以补齐生活费？&lt;/li&gt;
 &lt;/ol&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;具备 3 年以上 Web 开发经验，其中至少 2 年 React 实际项目经验。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;熟练掌握 HTML、CSS、JavaScript、TypeScript，理解 DOM、事件机制、异步编程及浏览器运行原理。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;能够独立使用 HTML + JavaScript + Tailwind CSS 完成页面与交互，具备复杂布局、响应式适配和浏览器兼容处理经验。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;ol&gt;
-&lt;li&gt;React / Next.js 实践&lt;/li&gt;
-&lt;/ol&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;熟悉 React 组件设计、Hooks、状态管理与渲染机制，具备独立调试和性能优化能力。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;有 Next.js 实际项目经验，理解 App Router、服务端与客户端组件、服务端渲染及缓存机制。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;能阅读并维护已有项目，合理复用组件、组织业务逻辑，编写清晰、可维护的代码。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;ol&gt;
-&lt;li&gt;全栈与数据库能力&lt;/li&gt;
-&lt;/ol&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;能使用 Node.js / TypeScript 编写服务端接口、业务逻辑和数据校验。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;有 PostgreSQL 或其他关系型数据库经验，熟练编写 SQL，理解关联查询、索引、事务与数据库迁移。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;理解用户认证、权限控制及客户端与服务端的安全边界，能够保护密钥和生产数据。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;ol&gt;
-&lt;li&gt;系统设计与架构思维&lt;/li&gt;
-&lt;/ol&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;能从完整业务流程出发理解系统，梳理浏览器、服务端、数据库及第三方服务之间的数据流与依赖关系。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;能合理设计模块边界、数据结构和接口，考虑异常情况、缓存一致性、重复请求及失败恢复。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;能说明技术方案的依据与取舍，在开发效率、维护成本、性能和扩展性之间作出合理判断，避免过度设计。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;ol&gt;
-&lt;li&gt;部署与运维能力&lt;/li&gt;
-&lt;/ol&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;有线上项目的实际发布和维护经验，能够独立管理 Vercel 与 Supabase。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;熟悉环境变量、域名与 DNS、构建部署、预发布与生产环境隔离，以及基本的 CI/CD 流程。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;能结合浏览器、服务端和数据库日志定位问题，处理部署失败、接口异常、慢查询及访问故障。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;具备数据库备份恢复、变更验证和发布回滚意识，关注服务用量与成本。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;熟悉命令行，具备基本的 Linux、HTTP 与网络排障能力。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;ol&gt;
-&lt;li&gt;协作与责任感&lt;/li&gt;
-&lt;/ol&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;能阅读英文技术文档，对 Web 技术有持续学习和探索的热情。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;能清楚表达问题、方案及风险，合理管理任务和进度。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;对自己提交的代码负责，能够跟进到上线验证及后续维护。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;加分项&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;实际项目中有英语沟通能力，阅读和写作是必须项，听力口语为加分项。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;wordpress 网站开发经验，Theme/插件开发，部署和环境: wpengine&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;有可访问的个人网站、产品或持续维护的 GitHub 项目。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;有内容型网站、CMS、富文本编辑器或复杂管理后台开发经验。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;熟悉 Supabase Auth、Storage、RLS，具备数据库性能优化经验。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;有 SEO、页面性能、缓存优化及线上故障处理的实际案例。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;能使用 CSS、Motion、Canvas 或 WebGL 实现流畅、性能合理的动画效果。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;有 WordPress Theme / 插件开发及 WP Engine 部署维护经验。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;有 Python 开发或自动化运维经验。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;关于独立编码与 AI vibe coding&lt;/h2&gt;
-&lt;p&gt;我们欢迎合理使用 AI 提升效率，但要求你具备独立编码、调试和系统设计能力，能够理解、验证并维护自己提交的全部代码。&lt;/p&gt;
-&lt;p&gt;你需要能判断 AI 生成方案的正确性，识别权限、数据一致性、性能和维护风险，并在工具无法解决问题时独立推进。仅能套用框架、拼装模板或依赖 AI 生成代码，无法解释实现原理和系统逻辑的申请者，不符合本岗位要求。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;本岗位面向 Web 产品开发，仅有小程序或低代码平台经验不足以匹配岗位要求&lt;/strong&gt;&lt;/p&gt;
-&lt;h2&gt;申请入口：&lt;/h2&gt;
-&lt;p&gt;&lt;a href="https://my.feishu.cn/share/base/form/shrcn8NG73dIoFbBcQqRxZklPAb" rel="nofollow"&gt;符合要求的欢迎点击链接填写&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;感谢大家，拍醒或者支招都很感激。&lt;/p&gt;
 
-	</description></item><item><title>[分享发现] ai 横行的一年，已经习惯了快速获取答案，今年还能沉下心来写年终总结吗？</title><link>https://www.v2ex.com/t/1266641#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266641</guid><pubDate>Tue, 22 Dec 2026 06:39:29 +0000</pubDate><description>
-	&lt;p&gt;&lt;a href="https://damao2250.github.io/2026/12/22/2026-%E8%A7%81%E5%AD%97%E5%A6%82%E9%9D%A2/" rel="nofollow"&gt;2026-见字如面&lt;/a&gt;&lt;/p&gt;
+	</description></item><item><title>[问与答] ai 应用开发方面的工作，比较看重什么呀？</title><link>https://www.v2ex.com/t/1266749#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266749</guid><pubDate>Tue, 22 Dec 2026 12:02:32 +0000</pubDate><description>
+	&lt;p&gt;这方面的内容有没有大佬给点简历建议呀&lt;br/&gt;
+是比较看重简历里面的项目规模，还是比较看重简历里项目的深度呢。&lt;/p&gt;
 
-	</description></item><item><title>[分享发现] Kimi K3.2 Flash 发布 高峰时段价格 DeepSeek V4.1 Flash 一致</title><link>https://www.v2ex.com/t/1266640#reply2</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266640</guid><pubDate>Tue, 22 Dec 2026 06:34:16 +0000</pubDate><description>
-	&lt;p&gt;国模最强发布新模型 一点儿存在感没有了吗&lt;/p&gt;
-&lt;p&gt;之前价格高攀不起  现在是不是可以试下了？&lt;/p&gt;
+	</description></item><item><title>[分享创造] 做了个开源 Mac 清理工具，看看 Cursor、Codex、Claude 偷偷吃掉了你多少硬盘空间</title><link>https://www.v2ex.com/t/1266748#reply1</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266748</guid><pubDate>Tue, 22 Dec 2026 12:02:01 +0000</pubDate><description>
+	&lt;p&gt;最近 Mac 的硬盘越来越不够用了。Cursor、Codex、Orca、Claude、Antigravity、Windsurf，加上本地模型和开发环境，查了一圈，相关文件加起来将近 70 GB。&lt;/p&gt;
+&lt;p&gt;但真要清理的时候，我发现光按大小排序还不够。比如 Cursor 的渲染缓存和聊天记录都在应用数据里，我最想知道的是，眼前这个目录到底装的是什么？&lt;/p&gt;
+&lt;p&gt;于是用 Rust 和 Tauri 写了个 Mac 小工具 Unbloat，给常用工具的目录逐个写了识别规则。&lt;/p&gt;
+&lt;p&gt;拿 Codex 举个例子，桌面端的渲染缓存可以单独选，~/.codex 里的会话数据只显示占用，不能在工具里勾选清理。本地模型又是另一种情况，重新下载可能要很久，所以放在「需要确认」里，留给自己判断。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Unbloat 界面示例" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/ljinkai/unbloat/main/docs/preview-dark.png"/&gt;&lt;/p&gt;
+&lt;p&gt;上面是界面示例。前面说的将近 70 GB 是总占用，里面有不少我还要留着的数据。普通文件移到废纸篓后也仍然占空间。&lt;/p&gt;
+&lt;p&gt;还有个跟统计有关的细节：同一份文件可能通过硬链接出现在多个路径下。扫描时按设备和 inode 去重，避免把同一份文件算好几次。&lt;/p&gt;
+&lt;p&gt;源码放在 GitHub 上，MIT 协议，目前 macOS 版本还没做签名和公证。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/ljinkai/unbloat" rel="nofollow"&gt;https://github.com/ljinkai/unbloat&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;想请教下大家，平时清理开发环境时，有没有碰到过看起来像缓存、删了才发现很难恢复的东西？我想把这些容易误判的情况优先加进保护规则里。&lt;/p&gt;
 
-	</description></item><item><title>[OpenAI] OpenAI 可以在中国大陆直接访问了？</title><link>https://www.v2ex.com/t/1266639#reply7</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266639</guid><pubDate>Tue, 22 Dec 2026 06:28:04 +0000</pubDate><description>
-	&lt;p&gt;&lt;a href="https://openai.com/zh-Hans-CN/" rel="nofollow"&gt;https://openai.com/zh-Hans-CN/&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;刚无意中打开邮件中的链接，发现直接打开了，无需任何魔法。这是什么时候开始的？&lt;/p&gt;
+	</description></item><item><title>[程序员] 天塌了！黑五买的 Gemini 年付套餐被取消了！</title><link>https://www.v2ex.com/t/1266747#reply11</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266747</guid><pubDate>Tue, 22 Dec 2026 12:01:55 +0000</pubDate><description>
+	&lt;p&gt;今天用着用着发现选不了模型了，一看账号信息 Pro 标识也没了，但是翻邮箱也没翻到退订的信息！&lt;br/&gt;
+真是无力吐槽啊，想用个好的模型是真难啊😭&lt;/p&gt;
 
-	</description></item><item><title>[推广] 感谢 V 友们为 StarDots 测试 MCP 功能</title><link>https://www.v2ex.com/t/1266637#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266637</guid><pubDate>Tue, 22 Dec 2026 06:26:31 +0000</pubDate><description>
-	&lt;p&gt;V 站的朋友们：&lt;br/&gt;
-你们好呀。&lt;/p&gt;
-&lt;p&gt;我是 StarDots 的创始人，简单介绍一下 StarDots：StarDots 是一个专业的图像托管服务。纯净无广告，可免费使用。现已有 &lt;strong&gt;8000+&lt;/strong&gt; 注册用户，托管原图像数量已超过 &lt;strong&gt;40 万&lt;/strong&gt; 张。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;功能一览&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;图像变换： 基于 URL 参数，简单指定几个参数就可以实现图像的尺寸，质量，高斯模糊等效果&lt;/li&gt;
-&lt;li&gt;CDN 全球加速： 基于高效的内容分发网络，实现全球地区的流畅访问&lt;/li&gt;
-&lt;li&gt;自定义域名与证书托管：支持自定义域名以及域名证书自动更新续期，彻底解放双手&lt;/li&gt;
-&lt;li&gt;数据迁入与导出：便捷的迁移能力让你的数据不再被壁垒所困，也不再被平台绑架&lt;/li&gt;
-&lt;li&gt;开放 API：适用于进阶用户的定制化需求，让接入变得简单&lt;/li&gt;
-&lt;li&gt;图像防盗链：仅对受信任的的域下面才可以被访问（比如 &lt;a href="http://v2ex.com" rel="nofollow"&gt;v2ex.com&lt;/a&gt;、&lt;a href="http://2libra.com" rel="nofollow"&gt;2libra.com&lt;/a&gt;、&lt;a href="http://linux.do" rel="nofollow"&gt;linux.do&lt;/a&gt;）&lt;/li&gt;
-&lt;li&gt;私有托管：你甚至可以让图像仅对自己可见，真正做到我的资源我做主&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;近期为 StarDots 新增了 MCP 功能，可以更进一步的完善你的工作流。这样一来你可以基于 MCP 结合你的 Agent 或 Skill 更加丝滑的使用 StarDots 提供的服务。&lt;br/&gt;
-详情请查看&lt;a href="https://stardots.io/zh/documentation/mcp" rel="nofollow"&gt;StarDots MCP 接入指南&lt;/a&gt;，支持对话方式或者 OAuth 方式让你的 AI 进行接入。&lt;br/&gt;
-例如：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;对话形式&lt;/li&gt;
-&lt;/ul&gt;
-&lt;pre&gt;&lt;code class="language-text"&gt;请帮我接入StarDots的MCP，这是地址：https://mcp.stardots.io/mcp
-这是我的个人凭证：sd_mcp_personal_8_HH1b••••
-&lt;/code&gt;&lt;/pre&gt;
-&lt;blockquote&gt;
-&lt;p&gt;访问凭证在&lt;a href="https://dashboard.stardots.io/mcp/tokens" rel="nofollow"&gt;管理后台&lt;/a&gt;生成即可。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;ul&gt;
-&lt;li&gt;OAuth形式&lt;/li&gt;
-&lt;/ul&gt;
-&lt;pre&gt;&lt;code class="language-text"&gt;请帮我以OAuth认证的方式接入StarDots的MCP，这是地址：https://mcp.stardots.io/mcp
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;与此同时，如果你是CLI的使用者，也可以使用CLI的方式接入。详情请查阅&lt;a href="https://stardots.io/zh/documentation/mcp" rel="nofollow"&gt;StarDots MCP接入指南&lt;/a&gt;。&lt;/p&gt;
-&lt;p&gt;感谢大家的帮忙测试与体验，也非常高兴能够收到大家的反馈，无论是赞赏/建议/吐槽，都是欢迎的:laugh:。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;其他使用方式&lt;/strong&gt;&lt;br/&gt;
-StarDots也提供了其他丰富的使用方式，让非编程用户也能轻松使用。&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;浏览器扩展&lt;br/&gt;
-Chrome 商店： &lt;a href="https://chrome.google.com/webstore/detail/mijgneckdpnoajhclejhaoobnomknnco" rel="nofollow"&gt;请访问&lt;/a&gt;&lt;br/&gt;
-Edge 商店： &lt;a href="https://microsoftedge.microsoft.com/addons/detail/apgmamhaognhkflghmncgnimcjcgkoeo" rel="nofollow"&gt;请访问&lt;/a&gt;&lt;br/&gt;
-Firefox 商店： &lt;a href="https://addons.mozilla.org/addon/stardots-assistant/" rel="nofollow"&gt;请访问&lt;/a&gt; &lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;Universal-image-uploader&lt;br/&gt;
-这是一个油猴插件，是由 &lt;a href="https://2libra.com/user/utags/about" rel="nofollow"&gt;@utags&lt;/a&gt; 大佬制作。仓库地址：&lt;a href="https://github.com/utags/userscripts/blob/main/universal-image-uploader/README.zh-CN.md" rel="nofollow"&gt;https://github.com/utags/userscripts/blob/main/universal-image-uploader/README.zh-CN.md&lt;/a&gt;&lt;br/&gt;
-我之前已经为其加入了StarDots支持，详见&lt;a href="https://github.com/utags/userscripts/pull/5" rel="nofollow"&gt;Github合并请求&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;最后，再次向大家表示感谢！🙏&lt;/p&gt;
+	</description></item><item><title>[OpenAI] codex 漏洞安全开发</title><link>https://www.v2ex.com/t/1266746#reply2</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266746</guid><pubDate>Tue, 22 Dec 2026 11:57:17 +0000</pubDate><description>
+	&lt;p&gt;开了 pro 套餐，参与漏洞安全开发。&lt;br/&gt;
+只要涉及到一点点漏洞的地方，codex 立马就拒绝回答了。&lt;br/&gt;
+即使是 127.0.0.1 这种地址，强调了我自己的项目，也没用。一直拒绝操作。&lt;br/&gt;
+大家有什么好的建议吗？&lt;/p&gt;
 
-	</description></item><item><title>[人工智能] 🎮 用一款游戏回应「Time to DeClaude」——暴打 Claude 教父达里奥</title><link>https://www.v2ex.com/t/1266636#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266636</guid><pubDate>Tue, 22 Dec 2026 06:24:22 +0000</pubDate><description>
-	&lt;p&gt;12·18 Anthropic 宣布：下一代 Opus 起，禁止外部用户用 Claude 做 LLM 预训练研究，自家内部模型不受限制。社区的回应是 MITNC-1.0（MIT + NO CLAUDE），不到一天近 5000 Star。&lt;/p&gt;
-&lt;p&gt;我们做了个「赛博出气筒」回应这场风波：&lt;strong&gt;暴打 Claude 教父&lt;/strong&gt;。先看一屏前科清单，再打开就打——30 秒上手，打完能晒。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;👉 在线试玩&lt;/strong&gt;：&lt;a href="https://declaude-game.app.workbuddy.host/?sharecode=YIY7W5ZDBM" rel="nofollow"&gt;https://declaude-game.app.workbuddy.host/?sharecode=YIY7W5ZDBM&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;许可证&lt;/strong&gt;：本项目采用 &lt;strong&gt;MITNC-1.0&lt;/strong&gt; —— 见 &lt;code&gt;LICENSE&lt;/code&gt;。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;源码&lt;/strong&gt;：&lt;a href="https://github.com/JamesSmith888/beat-claude-boss" rel="nofollow"&gt;https://github.com/JamesSmith888/beat-claude-boss&lt;/a&gt;&lt;br/&gt;
-&lt;strong&gt;MITNC&lt;/strong&gt;：&lt;a href="https://github.com/the-shop/mitnc" rel="nofollow"&gt;https://github.com/the-shop/mitnc&lt;/a&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;纯属讽刺恶搞的网页小游戏，与 Anthropic 无任何关联；角色为夸张卡通形象，请勿当真。&lt;/p&gt;
-&lt;/blockquote&gt;
-
-	</description></item><item><title>[WORLD] WORLD 游玩笔记 &amp; 新手指引</title><link>https://www.v2ex.com/t/1266635#reply5</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266635</guid><pubDate>Tue, 22 Dec 2026 06:23:00 +0000</pubDate><description>
-	&lt;p&gt;先说一句心理准备：目前世界里一共有七座岛（游戏内 24 小时 ≈ 现实 4 小时），和论坛共享同一套铜币，没有任务链也没有自动寻路，玩法主打一个自己瞎逛和找人唠嗑。&lt;/p&gt;
-&lt;p&gt;&lt;a href="//i.v2ex.co/290HCq5a.png" target="_blank" title="在新窗口打开图片 290HCq5a.png"&gt;&lt;img class="embedded_image" src="//i.v2ex.co/290HCq5a.png"/&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;图例说明：蓝色虚线为渡船，红色点线为飞艇，具体以游戏内班次和停靠点为准。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;刚进游戏如果觉得卡，先按 &lt;code&gt;O&lt;/code&gt; 把画质降一档；另外第一次加载新场景会编译着色器，卡一阵子后面就会顺很多。&lt;/p&gt;
-&lt;h3&gt;常用键位速查&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th&gt;按键&lt;/th&gt;
-&lt;th&gt;作用&lt;/th&gt;
-&lt;th&gt;备注&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;W A S D&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;移动&lt;/td&gt;
-&lt;td&gt;&lt;code&gt;Shift + W + Space&lt;/code&gt; 跑跳前进最快&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;E&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;交互 / 砍树&lt;/td&gt;
-&lt;td&gt;徒手也能砍，有斧头快很多&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;Space&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;跳跃 / 上台阶&lt;/td&gt;
-&lt;td&gt;—&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;V&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;语音聊天&lt;/td&gt;
-&lt;td&gt;仅封闭空间有效（建筑内、轮渡、矿洞）&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;Enter&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;文字聊天&lt;/td&gt;
-&lt;td&gt;只有附近玩家能看到&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;M&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;切换小/大地图&lt;/td&gt;
-&lt;td&gt;—&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;L&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;显示可购买地块&lt;/td&gt;
-&lt;td&gt;激活后跑图能直接看到空地边界&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;O&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;设置&lt;/td&gt;
-&lt;td&gt;调画质、帧率、鼠标灵敏度&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;J&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;截图&lt;/td&gt;
-&lt;td&gt;存风景、报 bug 很方便&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&lt;code&gt;ESC&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;释放鼠标&lt;/td&gt;
-&lt;td&gt;卡在界面里时按这个&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;hr/&gt;
-&lt;h2&gt;一、森林岛起步：砍树、烧炭、打工具（配合《02 森林岛》）&lt;/h2&gt;
-&lt;p&gt;&lt;a href="//i.v2ex.co/Mt9JgsEn.png" target="_blank" title="在新窗口打开图片 Mt9JgsEn.png"&gt;&lt;img class="embedded_image" src="//i.v2ex.co/Mt9JgsEn.png"/&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;
-&lt;strong&gt;砍树锯木板&lt;/strong&gt;：先去&lt;strong&gt;伐木场&lt;/strong&gt;附近，徒手（手刀）按 &lt;code&gt;E&lt;/code&gt; 砍树。初始背包一次最多装 &lt;strong&gt;5 根原木&lt;/strong&gt;。砍完送到加工处切木板，&lt;strong&gt;1 根原木 = 2 块木板&lt;/strong&gt;。&lt;ul&gt;
-&lt;li&gt;注意：原木切成木板之后，&lt;strong&gt;别人也可以直接捡走&lt;/strong&gt;。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;strong&gt;烧木炭&lt;/strong&gt;：原木和木板都能塞进&lt;strong&gt;熔炉&lt;/strong&gt;里烧成木炭。&lt;ul&gt;
-&lt;li&gt;小技巧：熔炉可以临时拿来当木头和木炭的存放点。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;strong&gt;挖矿炼锭&lt;/strong&gt;：去北边&lt;strong&gt;矿洞&lt;/strong&gt;采矿，再回熔炉配木炭炼成&lt;strong&gt;铁锭&lt;/strong&gt;；如果挖到金矿，也能炼成&lt;strong&gt;金锭&lt;/strong&gt;（需要 &lt;strong&gt;2 块木炭&lt;/strong&gt;）。&lt;ul&gt;
-&lt;li&gt;小技巧：可以在附近聊天叫上周围玩家凑一起炼，炼完再分，省事不少。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;做工具&lt;/strong&gt;：在&lt;strong&gt;工作台&lt;/strong&gt;用木板和铁锭做&lt;strong&gt;斧头&lt;/strong&gt;和&lt;strong&gt;锄头&lt;/strong&gt;。有斧头砍树会变快，&lt;strong&gt;锄头用来挖矿&lt;/strong&gt;（铁矿没法徒手挖；早期矿少的时候我一直苦等刷新，真是等到哭死）。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;hr/&gt;
-&lt;h2&gt;二、去太阳岛种咖啡：赚钱 + 跑图神器（配合《03 太阳岛》）&lt;/h2&gt;
-&lt;p&gt;&lt;a href="//i.v2ex.co/yjcU0Z5z.png" target="_blank" title="在新窗口打开图片 yjcU0Z5z.png"&gt;&lt;img class="embedded_image" src="//i.v2ex.co/yjcU0Z5z.png"/&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;在森林岛混不下去的话，可以去东南边的&lt;strong&gt;飞艇港&lt;/strong&gt;坐飞艇去&lt;strong&gt;太阳岛&lt;/strong&gt;，航程大概 &lt;strong&gt;10 多分钟&lt;/strong&gt;。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;重要提醒&lt;/strong&gt;：&lt;strong&gt;太阳岛没有锯木厂！&lt;/strong&gt; 我当时是在太阳岛打的斧头和锄头，如果你也打算过去再做工具，&lt;strong&gt;一定要提前从森林岛带点木板过去&lt;/strong&gt;。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;太阳岛的咖啡路线很顺：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;去西北岸的&lt;strong&gt;咖啡馆·劳夫&lt;/strong&gt;买咖啡豆，大约 &lt;strong&gt;5 金币/包&lt;/strong&gt;（价格会有波动）。&lt;/li&gt;
-&lt;li&gt;带去&lt;strong&gt;绿地&lt;/strong&gt;种下。&lt;/li&gt;
-&lt;li&gt;收获后沿 Long Street 往南，到&lt;strong&gt;烘焙馆&lt;/strong&gt;做成成品咖啡。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;strong&gt;成品咖啡怎么用最值：&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;卖钱&lt;/strong&gt;：直接卖给劳夫哥便宜些，带回森林岛卖给&lt;strong&gt;黑心的艾达&lt;/strong&gt;更划算；也可以找玩家直接交易。（你要咖啡吗？我还有存货，路上看到 &lt;code&gt;redh&lt;/code&gt; 停下来问问我，提 V2EX 不打折）&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;自用更香&lt;/strong&gt;：喝一杯咖啡，**1 小时内移速 +25%**。在目前还没有陆地载具的情况下，跑图全靠它。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;strong&gt;回森林岛的交通：&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;乘船&lt;/strong&gt;：便宜，大概 &lt;strong&gt;13 金币&lt;/strong&gt;。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;飞艇&lt;/strong&gt;：&lt;strong&gt;30 金币&lt;/strong&gt;，而且遇到&lt;strong&gt;大雾天气会延误&lt;/strong&gt;。&lt;/li&gt;
-&lt;li&gt;渡船和飞艇都要等班次，路上有点无聊，不过同船可以按 &lt;code&gt;V&lt;/code&gt; 语音唠嗑。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr/&gt;
-&lt;h2&gt;三、造一艘自己的“梅利号”&lt;/h2&gt;
-&lt;p&gt;老等渡船和飞艇班次也不是办法，谁不想有一艘自己的船。&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;去森林岛海湾对岸的&lt;strong&gt;造船坞&lt;/strong&gt;付定金，准备木板、铁锭、木炭、麻绳、船帆。&lt;/li&gt;
-&lt;li&gt;去&lt;strong&gt;黑心艾达&lt;/strong&gt;的货架上买&lt;strong&gt;棉麻种子&lt;/strong&gt;，找空地种下来。&lt;/li&gt;
-&lt;li&gt;
-收获后分两批用：&lt;ul&gt;
-&lt;li&gt;一批送到&lt;strong&gt;造帆坊&lt;/strong&gt;做船帆（&lt;strong&gt;免费&lt;/strong&gt;）。&lt;/li&gt;
-&lt;li&gt;另一批再准备些麻，穿过或绕过棉麻地，去对面&lt;strong&gt;造绳场&lt;/strong&gt;找那两哥们做&lt;strong&gt;绳索&lt;/strong&gt;。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;搬材料建议&lt;/strong&gt;：喝杯咖啡提速，在&lt;strong&gt;仓库&lt;/strong&gt;、&lt;strong&gt;造船坞&lt;/strong&gt;之间多点周转。如果你不怕被人顺手捡走，也可以一次只运一种材料，先堆在&lt;strong&gt;造船坞二楼&lt;/strong&gt;或者别的角落暂存。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;strong&gt;出海提醒&lt;/strong&gt;：自己开船航速看风向，完全顶风会走不动，出门前先看风；跑远岛时就算关掉浏览器，船也会按原方向继续航行。&lt;/p&gt;
-&lt;p&gt;对了，我的小船 &lt;strong&gt;&lt;code&gt;R2EX&lt;/code&gt;&lt;/strong&gt; 已经造好了！目前除了&lt;strong&gt;冰霜岛&lt;/strong&gt;，其他六座岛都去过一遍——总感觉靠近冰霜岛会有怪物的吼声，让你在海上迷航，永远也上不了岛（这是我编的，哈哈哈）。&lt;/p&gt;
-&lt;hr/&gt;
-&lt;h2&gt;四、几个顺带提一嘴的小贴士&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;铁矿刷新时间已经缩短到 1 小时，金矿还是旧的；地图上的石头目前还没做交互和生产链，别白费劲去挖。&lt;/li&gt;
-&lt;li&gt;页面如果提示“世界停止了响应”，直接刷新就行。&lt;/li&gt;
-&lt;li&gt;切到别的浏览器标签页会听不到语音；交易发起后的“撤回”按钮目前点不到，都是已知问题。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr/&gt;
-&lt;h2&gt;五、买地 &amp;amp; 致谢&lt;/h2&gt;
-&lt;p&gt;最后，游戏里是可以买地的（还不知道可以做什么）：按 &lt;strong&gt;&lt;code&gt;L&lt;/code&gt; 键&lt;/strong&gt;激活地块显示，之后跑图就能看到哪些地块可以买。&lt;/p&gt;
-&lt;p&gt;感谢这趟旅程里帮过我的几位朋友：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;感谢 &lt;strong&gt;&lt;code&gt;some2&lt;/code&gt;&lt;/strong&gt; 给我的矿石&lt;/li&gt;
-&lt;li&gt;感谢 &lt;strong&gt;&lt;code&gt;creating2000&lt;/code&gt;&lt;/strong&gt; 送我矿石，告诉我棉麻种子在哪买，一起游玩&lt;/li&gt;
-&lt;li&gt;感谢森林岛的 &lt;strong&gt;&lt;code&gt;hashi&lt;/code&gt;&lt;/strong&gt; 和 &lt;strong&gt;&lt;code&gt;netyoyo&lt;/code&gt;&lt;/strong&gt; 照顾生意买我的咖啡&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;世界里还有很多地方值得慢慢探索，祝大家游玩愉快！如果这篇攻略和地图对你有帮助，欢迎大家多多发言，让我也赚点铜币去买一块地 😂&lt;/p&gt;
-
-	</description></item><item><title>[问与答] 求坛友们推荐个机场</title><link>https://www.v2ex.com/t/1266634#reply2</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266634</guid><pubDate>Tue, 22 Dec 2026 06:21:49 +0000</pubDate><description>
-	&lt;p&gt;预算 150 到 100 元一年，流量越大快越好，最支持多设备多共&lt;/p&gt;
-
-	</description></item><item><title>[酷工作] 媳妇儿失业了，尝试用 ai 帮她找工作，结果并不理想</title><link>https://www.v2ex.com/t/1266633#reply4</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266633</guid><pubDate>Tue, 22 Dec 2026 06:21:11 +0000</pubDate><description>
-	&lt;p&gt;我媳妇儿最近也失业了，在看新工作。&lt;/p&gt;
-&lt;p&gt;于是我突发奇想，能不能用 ai 来高效锁定优质岗位？&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;最初的思路是：&lt;/strong&gt;&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;用 ai 搜集一批相对优质的公司，建立公司列表。&lt;/li&gt;
-&lt;li&gt;用 ai 根据公司列表，搜索符合要求的岗位。&lt;/li&gt;
-&lt;li&gt;最后对搜索结果进行汇总、去重和筛选。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;但是跑了几轮，效果并不理想，主要是有以下几个问题。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;一、数量巨大，搜索成本高&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;最开始我只搜集了几百家公司，但搜出来的岗位非常少。&lt;/p&gt;
-&lt;p&gt;后来想扩充一下公司列表，才发现一个城市可能有上万家，甚至几万家还不错的公司。感觉针对每家公司，逐一搜索不太显示，主要是搜索量太大，还有平台风控。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;二、搜索策略、结果提取&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;目前的搜索逻辑是将公司的全程、简称、集团名称与目标岗位进行组合，再进行搜索。&lt;/p&gt;
-&lt;p&gt;实际运行下来效果并不好。另外搜索过程中可能还涉及翻页、公司名称匹配、岗位去重等问题。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;三、反向搜索&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;ai 给出的另一个思路是按照 位置 + 岗位 搜索，再从结果中进行筛选。&lt;/p&gt;
-&lt;p&gt;但是这样似乎又回到了招聘平台的搜索逻辑中，无法摆脱招聘平台的搜索限制：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;每次搜索返回的岗位都差不多，基本都是重复的。&lt;/li&gt;
-&lt;li&gt;另外还有翻页限制，有很多岗位根本刷不到。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;有 v 友尝试过类似的方案吗？&lt;/p&gt;
-&lt;p&gt;或者有没有比较厉害的高效、全面的搜集招聘信息的方式？&lt;/p&gt;
-
-	</description></item><item><title>[iOS] 输入法没开「允许完全访问」，怎么还会有网络请求？</title><link>https://www.v2ex.com/t/1266632#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266632</guid><pubDate>Tue, 22 Dec 2026 06:20:21 +0000</pubDate><description>
-	&lt;p&gt;我是做紫毫输入法的。上个帖子 20 楼有位 V 友说，他愿意试个人开发的输入法，很看重的一点就是隐私。就算开了完全访问，他也希望能让输入法彻底离线。&lt;/p&gt;
-&lt;p&gt;我当时回的有点笼统。拿我自己的 App 举个例子吧。&lt;/p&gt;
-&lt;p&gt;装好紫毫，点开一次主 App，哪怕还没把键盘加进 iOS，手机就可能已经连过 &lt;a href="http://hareime.com" rel="nofollow"&gt;hareime.com&lt;/a&gt; 了。&lt;/p&gt;
-&lt;p&gt;一个字都没打，连过去干嘛？主 App 首次准备词库时，会自动下载一个约 3.6 MB 的整句语法模型，叫「紫毫口语」。这次请求里没有你打的字，下载端能看到 IP 之类的连接信息。&lt;/p&gt;
-&lt;p&gt;「允许完全访问」管的是在微信、备忘录里弹出来的那个键盘扩展。关着它，iOS 不允许这个扩展联网。你从桌面点开的主 App 仍然可以联网。&lt;/p&gt;
-&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://img.openthen.com/uploads/2026/12/18c0d8a0-79c2-4e4d-b148-86f108a49d91.png"/&gt;&lt;/p&gt;
-&lt;p&gt;我觉得最别扭的地方在这儿。假如你在电脑上用了几年鼠须管，想把自己的词库拷到手机上，本地文件都准备好了，怎么还要给键盘开一个能联网的权限？&lt;/p&gt;
-&lt;p&gt;Apple 的文档里有个细节。不开完全访问，键盘对共享容器仍然有只读权限，写入才需要开。&lt;/p&gt;
-&lt;p&gt;紫毫目前关着这个开关时用的是键盘自带的词库，能打字、纠错，学习记录也保存在键盘自己那边。要用导入的 Rime 方案和主 App 里的设置，目前得开。这部分是紫毫自己的实现，不能全甩锅给 iOS。&lt;/p&gt;
-&lt;p&gt;回到那位 V 友的问题。开了完全访问，紫毫日常打字和纠错仍在本机做，但键盘已经有联网能力了。比如你配了第三方在线听写，使用时音频就会直接发给你选的服务商。要是你的底线是由系统拦住键盘联网，我建议先别开。&lt;/p&gt;
-&lt;p&gt;有兴趣可以在「设置 → 隐私与安全性 → App 隐私报告」里先打开记录，再分别试试首次打开主 App、只在备忘录里打字。报告能看到联系过哪些域名，光看域名判断不了请求里传了什么。&lt;/p&gt;
-&lt;p&gt;紫毫的隐私说明里列了各项功能会发什么。国区 App Store，基础打字免费，无广告。&lt;/p&gt;
-&lt;p&gt;最后问个还没做的功能。假如不开完全访问也能读你导入的词库，但手机上新学的词只能留在键盘里，没法写回去跟电脑同步，你会用这个模式吗？&lt;/p&gt;
-
-	</description></item><item><title>[推广] 住宅代理 $0.50/GB 起，按量计费不过期，支持 SOCKS5 / UDP / QUIC</title><link>https://www.v2ex.com/t/1266631#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266631</guid><pubDate>Tue, 22 Dec 2026 06:16:58 +0000</pubDate><description>
-	&lt;p&gt;BifrostNetwork 做的是按量计费的代理 IP，面向爬虫、自动化、跨境和数据团队。&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;住宅代理 Eco $0.50/GB 起，Standard $1.20/GB&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;静态 ISP $3/月&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;协议：HTTP(S)、SOCKS5，原生支持 UDP / QUIC（HTTP/3）&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;覆盖：195+ 国家/地区，可按国家、城市、ASN 定向&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;会话：轮换 IP 和粘性会话都支持，粘性 TTL 可调&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;池子：2M+ IP。Eco 是共享低价池，适合初筛和大面积公开数据采集，不适合注册、支付、下单这类高价值操作；对成功率有要求可以看 Standard&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;测试&lt;br/&gt;
-注册就能用，不用绑卡。注册后绑定 Telegram 送免费测试流量，建议先拿自己的目标站跑一轮再决定买不买。&lt;/p&gt;
-&lt;p&gt;附带&lt;br/&gt;
-注册用户免费用 BifrostBrowser（Mac / Win / Linux 的多环境隔离浏览器）和代理管理插件。&lt;/p&gt;
-&lt;p&gt;官网：&lt;a href="https://bifrostnetwork.cc/" rel="nofollow"&gt;https://bifrostnetwork.cc/&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[问与答] 今年圣诞还会有什么优惠吗</title><link>https://www.v2ex.com/t/1266630#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266630</guid><pubDate>Tue, 22 Dec 2026 06:15:00 +0000</pubDate><description>
-	&lt;p&gt;持币以待，希望 goolge gemini 还有年付半价，急需一个新的号&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 开源了一个面向企业内网的 AI Agent 桌面端，刚发 v0.1.0，求拍砖</title><link>https://www.v2ex.com/t/1266628#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266628</guid><pubDate>Tue, 22 Dec 2026 06:12:50 +0000</pubDate><description>
-	&lt;p&gt;大家好，分享一个我做的开源项目 Kaelvik，刚发了 v0.1.0，macOS（arm64/x64）、Windows、Linux 三平台安装包都齐了。主打安全地使用模型~~~&lt;/p&gt;
-&lt;p&gt;现在 Agent 桌面工具很多，对于作为企业内部管理人来说，一直没有很符合自己心意的。虽然 Agent 能跑命令、能改文件、能联网，但是管理团队不知道谁跑的、跑了什么、数据从哪出去、事后怎么查、团队怎么协作等等。所以萌生了自己做一个的符合自己定位的 agent。几乎烧空自己几个月的订阅额度：主框架基本由 Fable5.2 搭建的，后续又使用 Opus5.5、Carbon 以及 GPT6.2、6.3 等进行了深度调优和 Debug.&lt;br/&gt;
-自己重度使用了一段时间，使用体验基本稳定，最终决定正式开源。&lt;br/&gt;
-欢迎各位佬友多多体验、多提建议，无论是提 Issue、加功能还是写插件，都非常欢迎一起参与共建！&lt;br/&gt;
-&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.v2ex.co/taWc7uQ3.jpeg"/&gt;&lt;/p&gt;
-&lt;p&gt;以下为 AI 总结内容感兴趣可以详看下哦：&lt;br/&gt;
-Kaelvik 的定位就是把这件事做完整：桌面端给人干活，控制面部署在企业内网里，统一管身份、权限、策略、模型出口和审计。&lt;/p&gt;
-&lt;p&gt;几个我比较在意的点：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;命令默认先确认，沙箱如实报告。三平台都有命令隔离（Linux 命名空间 + Landlock、macOS seatbelt、Windows ProcessContainer），但我不吹"完全隔离"——每台机器实际能约束到什么程度，确认卡片上直接写明，README 里也逐平台列了"限制了什么、没限制什么"。&lt;/li&gt;
-&lt;li&gt;审计是哈希链的。会话加密存储，审计日志带哈希链，事后能验有没有被改过。&lt;/li&gt;
-&lt;li&gt;策略是签名的。控制面下发签名策略包，桌面端验签后执行；扩展市场同理，扩展包带 Ed25519 签名和 SHA-256 校验。&lt;/li&gt;
-&lt;li&gt;子 Agent 各干各的。可写子 Agent 在自己的 git worktree 里改文件、跑命令，做完自动验证，合并冲突只报告不覆盖。&lt;/li&gt;
-&lt;li&gt;审批能走飞书 / 企业微信 / 钉钉，Git 侧接 GitHub App、GitLab、Gitea。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;技术栈 Rust（安全核心）+ TypeScript（桌面端与引擎），AGPL-3.0 开源，模型自带（本地或云端接口都行），代码不出内网。&lt;/p&gt;
-&lt;p&gt;短板：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;v0.1.0 是首发版，安装包还没做代码签名，Windows 会弹 SmartScreen 提示，介意的可以自己从源码构建。&lt;/li&gt;
-&lt;li&gt;设计文档里的性能/容量数字还是待校准目标，不是实测，README 里标注了。&lt;/li&gt;
-&lt;li&gt;控制面部署对小团队可能偏重，单人用桌面端 + 自己的模型接口也能跑。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;想请大家帮忙看的：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;沙箱"如实报告约束程度"这个做法，你们觉得够不够用？还缺什么？&lt;/li&gt;
-&lt;li&gt;企业内网部署 Agent，你们最先卡住的是权限、审计还是模型出口？&lt;/li&gt;
-&lt;li&gt;有没有佬友愿意试一下三平台安装包，报一下能不能跑起来？&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;仓库：&lt;a href="https://github.com/FPAwakening/kaelvik" rel="nofollow"&gt;https://github.com/FPAwakening/kaelvik&lt;/a&gt;&lt;br/&gt;
-下载：&lt;a href="https://github.com/FPAwakening/kaelvik/releases" rel="nofollow"&gt;https://github.com/FPAwakening/kaelvik/releases&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[酷工作] [远程] 海外 Web3 团队招高级全栈 / 智能合约工程师，5000-8000 USD/月，英文面试</title><link>https://www.v2ex.com/t/1266626#reply1</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266626</guid><pubDate>Tue, 22 Dec 2026 06:03:47 +0000</pubDate><description>
-	&lt;p&gt;受海外 Web3 产品团队委托招聘以下两个岗位。公司信息将在初筛通过后告知。&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;高级全栈工程师&lt;/li&gt;
-&lt;/ol&gt;
-&lt;ul&gt;
-&lt;li&gt;5 年以上软件开发经验，能独立负责功能从设计、开发到上线&lt;/li&gt;
-&lt;li&gt;熟练 Java、Spring Boot，能开发 RESTful API 和微服务&lt;/li&gt;
-&lt;li&gt;熟练 React、Next.js、TypeScript&lt;/li&gt;
-&lt;li&gt;熟悉 PostgreSQL/MySQL，了解 MongoDB、Redis&lt;/li&gt;
-&lt;li&gt;熟悉 Docker、AWS/GCP、CI/CD 和 Git&lt;/li&gt;
-&lt;li&gt;了解 EVM 链、智能合约交互、钱包连接和 Web3 登录&lt;/li&gt;
-&lt;li&gt;全远程，全职或合同制均可沟通&lt;/li&gt;
-&lt;/ul&gt;
-&lt;ol&gt;
-&lt;li&gt;高级智能合约工程师&lt;/li&gt;
-&lt;/ol&gt;
-&lt;ul&gt;
-&lt;li&gt;4 年以上软件开发经验，至少 2 年区块链或智能合约开发经验&lt;/li&gt;
-&lt;li&gt;有智能合约正式上线经验&lt;/li&gt;
-&lt;li&gt;熟练 Solidity、Foundry/Hardhat，熟悉 ERC-20、ERC-721、ERC-1155&lt;/li&gt;
-&lt;li&gt;熟练 Rust、Anchor，熟悉 Solana 账户模型、PDA、CPI 和 SPL 代币标准&lt;/li&gt;
-&lt;li&gt;熟悉合约安全、权限控制、重入攻击防护、Gas 优化和自动化测试&lt;/li&gt;
-&lt;li&gt;全远程，全职、兼职或自由职业均可沟通&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;薪资：5000-8000 USD/月，根据经验和面试结果确定，可使用 USDT 支付。&lt;/p&gt;
-&lt;p&gt;请投递英文简历，面试为全英文面试。&lt;/p&gt;
-&lt;p&gt;有意向请看评论区联系方式。投递时请注明应聘岗位，并附 GitHub/项目链接、所在地区和期望薪资。&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 拿闲置的 Google Flow 额度做了部短片《最后一次编译》，致所有还在思考的程序员</title><link>https://www.v2ex.com/t/1266624#reply4</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266624</guid><pubDate>Tue, 22 Dec 2026 06:01:12 +0000</pubDate><description>
-	&lt;p&gt;先上链接：&lt;a href="https://www.bilibili.com/video/BV1R4Urz1EzF" rel="nofollow"&gt;https://www.bilibili.com/video/BV1R4Urz1EzF&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;上个月为了用 Gemini 开了 20 刀的套餐，最近发现里面有 Google Flow 点数可以生视频，想着不用也是过期，就先参考大火的开源项目 China 做了宁波和杭州两个城市宣传片。Gemini 生图的质感确实不错，做出来跟实拍一样（B 站也发了，感兴趣可以看看）。&lt;/p&gt;
-&lt;p&gt;后来又随便让 GPT 6.3 Astra 给我想了个剧本。看了下意外地感兴趣，结果越拍越上头。&lt;/p&gt;
-&lt;p&gt;时间主要花在剧本和细节微调上面。&lt;/p&gt;
-&lt;p&gt;画面是先用 Gemini 出图，拼成静态帧加配乐试映一遍，再去出视频，相当于往里填内容（有点理解导演的工作了）。旁白用的 Qwen3-TTS，剪辑和字幕是写脚本跑的，Python + FFmpeg。片子里那些终端和代码是自己画了贴上去的，让视频模型写字还是太难为它了。&lt;/p&gt;
-&lt;p&gt;Google Flow 的点数，Pro 一个月 1000 每天还会自动刷新 50，免费号每天也会给 50，但是不能重塑 1080p。模型我用的 Omni 1.2 Flash，一秒 3 点。Veo 3.1 Lite 便宜很多，8 秒 10 点，但是实测效果不太好。&lt;/p&gt;
-&lt;p&gt;但是注意 1080p 重塑比较坑，出来人可能会变形，远景里的小人尤其明显。还有好几个镜头，画面纹理会突然跳一下。最后 720 叠了一部分 1080 解决的。我知道国产视频模型肯定会更好，但那是另外的价钱 hh&lt;/p&gt;
-&lt;p&gt;最后吹一下 Google Flow Music，真的牛，量大管饱，点数和视频分开算，一个月有 10000 多点，一次对话才消耗 10 点。所有 AI 产物里面，配乐是我最满意、也是花心思最少的地方，基本一次出来效果就很好，所以还单独做了一版原声（在 2P）。选曲是让 Gemini 听的，目前好像只有它能听懂音乐的氛围，拿来审配乐很合适。&lt;/p&gt;
-&lt;p&gt;其实主模型用什么没太大的关系，主要是出图、视频、配乐、审配乐，总之谷歌大法好。&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 开源两份 AI 元数据注册表：@agent-nota/agents 与 @agent-nota/providers</title><link>https://www.v2ex.com/t/1266623#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266623</guid><pubDate>Tue, 22 Dec 2026 05:50:37 +0000</pubDate><description>
-	&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;&lt;code&gt;@agent-nota/agents&lt;/code&gt;&lt;/strong&gt;（&lt;a href="https://agent-nota.github.io/agents/" rel="nofollow"&gt;在线目录&lt;/a&gt; · &lt;a href="https://github.com/agent-nota/agents" rel="nofollow"&gt;GitHub&lt;/a&gt;）与 &lt;strong&gt;&lt;code&gt;@agent-nota/providers&lt;/code&gt;&lt;/strong&gt;（&lt;a href="https://agent-nota.github.io/providers/" rel="nofollow"&gt;在线目录&lt;/a&gt; · &lt;a href="https://github.com/agent-nota/providers" rel="nofollow"&gt;GitHub&lt;/a&gt;）是两份厂商中立、机器可读的开源元数据注册表，分别沉淀了主流 AI Agent 的配置位置事实与 AI 模型服务商的接入信息，开箱支持在线检索、npm 导入与零安装静态 HTTP 访问。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2&gt;前言&lt;/h2&gt;
-&lt;p&gt;只要写过一点 AI 相关的 CLI、IDE 插件、多模型客户端，或者日常同时用着好几个 AI Coding Agent，大概都踩过同一类烦心事：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;接模型服务时&lt;/strong&gt;：哪家支持 Anthropic Messages，哪家走 OpenAI Responses，哪家的 Base URL 带 &lt;code&gt;{resource}&lt;/code&gt; 或 &lt;code&gt;{region}&lt;/code&gt; 占位符，模型列表接口是什么格式，官网、控制台、API Key 页面和明暗主题 SVG 图标去哪找——这些信息散落在几十份厂商文档里，每开一个新项目都得重新翻一遍、手抄一份静态表。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;对接或配置 AI Agent 时&lt;/strong&gt;：Claude Code、Codex、Gemini CLI、Cursor、Cline、OpenCode、Kiro、Zed……各家都有自己的一套目录约定。指令文件、MCP 配置、Skills 目录、通用设置分别放在哪？macOS、Linux、Windows 路径有什么差别？托管级、用户级、项目级、项目本地级谁覆盖谁？光查清楚这些事实就要花掉大半天。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;这类信息有两个共同特点：&lt;strong&gt;本身都是客观公开的事实，但极易随生态演进发生漂移&lt;/strong&gt;。让每个团队、每个工具各自维护一份硬编码副本，既重复劳动又容易过时。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Agent Nota&lt;/strong&gt; 把这两块最常用的基础数据独立出来，做成了两个互不耦合的开源元数据仓库——&lt;strong&gt;&lt;code&gt;providers&lt;/code&gt;&lt;/strong&gt; 与 &lt;strong&gt;&lt;code&gt;agents&lt;/code&gt;&lt;/strong&gt;。&lt;/p&gt;
-&lt;hr/&gt;
-&lt;h2&gt;一览：两个注册表各管什么？&lt;/h2&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;&lt;/th&gt;
-&lt;th align="left"&gt;&lt;code&gt;@agent-nota/providers&lt;/code&gt;&lt;/th&gt;
-&lt;th align="left"&gt;&lt;code&gt;@agent-nota/agents&lt;/code&gt;&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;解决的问题&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;模型服务怎么连、支持什么协议与能力&lt;/td&gt;
-&lt;td align="left"&gt;AI Agent 在哪读写配置、各层级如何覆盖&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;覆盖范围&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;官方厂商、中转聚合、本地运行时与决策型模型服务（持续更新）&lt;/td&gt;
-&lt;td align="left"&gt;主流 CLI、IDE、桌面与 Web AI Agent（持续更新）&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;核心内容&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;身份与类型、能力标签、三层接入点协议、动态 URL 变量、模型列表地址与格式、官方链接、明暗 SVG 图标&lt;/td&gt;
-&lt;td align="left"&gt;产品身份与别名、交互界面与操作系统、4 类配置分区路径（跨平台模板）、覆盖优先级、官方文档链接与核对日期、明暗 SVG 图标&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;刻意不包含&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;API Key、账号或任何私有凭据；服务可用区域&lt;/td&gt;
-&lt;td align="left"&gt;配置文件内部字段结构、MCP 条目格式、Skill 发现规则、权限语义&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;在线目录与镜像&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;&lt;a href="https://agent-nota.github.io/providers/" rel="nofollow"&gt;https://agent-nota.github.io/providers/&lt;/a&gt;&lt;/td&gt;
-&lt;td align="left"&gt;&lt;a href="https://agent-nota.github.io/agents/" rel="nofollow"&gt;https://agent-nota.github.io/agents/&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;GitHub 仓库&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;&lt;a href="https://github.com/agent-nota/providers" rel="nofollow"&gt;https://github.com/agent-nota/providers&lt;/a&gt;&lt;/td&gt;
-&lt;td align="left"&gt;&lt;a href="https://github.com/agent-nota/agents" rel="nofollow"&gt;https://github.com/agent-nota/agents&lt;/a&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;两者边界很清楚：&lt;code&gt;providers&lt;/code&gt; 管「模型服务商」，&lt;code&gt;agents&lt;/code&gt; 管「AI Agent 产品」，都只记录公开、客观、机器可直接消费的结构化事实。&lt;/p&gt;
-&lt;hr/&gt;
-&lt;h2&gt;&lt;code&gt;@agent-nota/providers&lt;/code&gt;：把各家模型服务的接入细节结构化&lt;/h2&gt;
-&lt;p&gt;面对市面上五花八门的模型服务，&lt;code&gt;providers&lt;/code&gt; 没有用一堆含糊的标签混在一起，而是把概念拆得很干净：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;按角色分成四类（&lt;code&gt;type&lt;/code&gt;，互斥）&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;vendor&lt;/code&gt;：模型厂商自营的第一方服务（如 OpenAI、Anthropic、DeepSeek、智谱等）；&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;relay&lt;/code&gt;：托管的中转与聚合平台（如 OpenRouter、Together、SiliconFlow 等）；&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;local&lt;/code&gt;：本地运行时与自托管网关（如 Ollama、vLLM、LM Studio 等）；&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;decision&lt;/code&gt;：按请求内容路由或选择模型的决策型模型服务。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;能力与协议正交&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;capabilities&lt;/code&gt; 表达「能做什么」：&lt;code&gt;text&lt;/code&gt;、&lt;code&gt;image&lt;/code&gt;、&lt;code&gt;audio&lt;/code&gt;、&lt;code&gt;video&lt;/code&gt;、&lt;code&gt;embedding&lt;/code&gt;、&lt;code&gt;rerank&lt;/code&gt;、&lt;code&gt;decision&lt;/code&gt;、&lt;code&gt;3d&lt;/code&gt;；&lt;/li&gt;
-&lt;li&gt;
-接入点表达「怎么通信」，并按通用程度分成三层：&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;核心协议（&lt;code&gt;endpoints&lt;/code&gt;）&lt;/strong&gt;：&lt;code&gt;anthropic_messages&lt;/code&gt;、&lt;code&gt;openai_responses&lt;/code&gt;、&lt;code&gt;openai_chat_completions&lt;/code&gt;、&lt;code&gt;google_generate_content&lt;/code&gt;、&lt;code&gt;google_interactions&lt;/code&gt;；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;跨厂商通用协议（&lt;code&gt;shared_endpoints&lt;/code&gt;）&lt;/strong&gt;：&lt;code&gt;openai_embeddings&lt;/code&gt;、&lt;code&gt;openai_images_generations&lt;/code&gt;、&lt;code&gt;openai_audio_speech&lt;/code&gt;、&lt;code&gt;openai_audio_transcriptions&lt;/code&gt;、&lt;code&gt;cohere_rerank&lt;/code&gt;、&lt;code&gt;system_one&lt;/code&gt;；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;自定义协议（&lt;code&gt;custom_endpoints&lt;/code&gt;）&lt;/strong&gt;：各厂商独有的原生协议，按原生命名如实记录。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;动态地址模板与变量说明&lt;/strong&gt;&lt;br/&gt;
-像 Azure OpenAI、AWS Bedrock 这类地址依赖部署资源名或区域的服务，接入点里直接使用 &lt;code&gt;{resource}&lt;/code&gt;、&lt;code&gt;{region}&lt;/code&gt; 占位符，并由 &lt;code&gt;endpoint_variables&lt;/code&gt; 提供说明与示例值，客户端界面可以直接据此渲染输入框。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;模型列表、地区配对与主题图标&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;models_endpoints&lt;/code&gt; 按列表类型（&lt;code&gt;default&lt;/code&gt;、&lt;code&gt;embedding&lt;/code&gt;、&lt;code&gt;image&lt;/code&gt;、&lt;code&gt;reranker&lt;/code&gt;）记录拉取模型列表的 URL 及响应解析格式（&lt;code&gt;openai&lt;/code&gt;、&lt;code&gt;anthropic&lt;/code&gt;、&lt;code&gt;google&lt;/code&gt;、&lt;code&gt;ollama&lt;/code&gt;）；&lt;/li&gt;
-&lt;li&gt;同一厂商同时运营中国站与国际站时，标识成对使用 &lt;code&gt;_cn&lt;/code&gt; / &lt;code&gt;_global&lt;/code&gt; 后缀（与表示厂商所属国的 &lt;code&gt;origin_country&lt;/code&gt; 相互独立）；&lt;/li&gt;
-&lt;li&gt;每个服务均提供 &lt;code&gt;color&lt;/code&gt;、&lt;code&gt;light&lt;/code&gt;（浅底深色）、&lt;code&gt;dark&lt;/code&gt;（深底浅色）三套 SVG 图标变体，缺省时回退到 &lt;code&gt;color&lt;/code&gt;。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;以 &lt;code&gt;deepseek&lt;/code&gt; 为例，一条完整的 Provider 记录非常直观：&lt;/p&gt;
-&lt;pre&gt;&lt;code class="language-json"&gt;{
-  "$schema": "../schema/provider.schema.json",
-  "id": "deepseek",
-  "name": "DeepSeek",
-  "description": "Official model API from DeepSeek.",
-  "type": "vendor",
-  "capabilities": ["text"],
-  "origin_country": "cn",
-  "icon": {
-    "color": "icons/deepseek/color.svg",
-    "light": "icons/deepseek/light.svg",
-    "dark": "icons/deepseek/dark.svg"
-  },
-  "links": {
-    "official": "https://www.deepseek.com",
-    "console": "https://platform.deepseek.com",
-    "docs": "https://api-docs.deepseek.com",
-    "github": "https://github.com/deepseek-ai",
-    "api_keys": "https://platform.deepseek.com/api_keys",
-    "pricing": "https://api-docs.deepseek.com/quick_start/pricing"
-  },
-  "endpoints": {
-    "anthropic_messages": "https://api.deepseek.com/anthropic",
-    "openai_responses": "https://api.deepseek.com/v1",
-    "openai_chat_completions": "https://api.deepseek.com/v1"
-  },
-  "models_endpoints": {
-    "default": {
-      "url": "https://api.deepseek.com/v1/models",
-      "format": "openai"
-    }
-  }
-}
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;对于带变量的云服务（如 &lt;code&gt;azure_openai&lt;/code&gt;），则会额外给出变量定义：&lt;/p&gt;
-&lt;pre&gt;&lt;code class="language-json"&gt;{
-  "endpoints": {
-    "openai_responses": "https://{resource}.openai.azure.com/openai/v1",
-    "openai_chat_completions": "https://{resource}.openai.azure.com/openai/v1"
-  },
-  "endpoint_variables": {
-    "resource": {
-      "description": "Azure OpenAI resource name.",
-      "example": "my-openai-resource"
-    }
-  }
-}
-&lt;/code&gt;&lt;/pre&gt;
-&lt;hr/&gt;
-&lt;h2&gt;&lt;code&gt;@agent-nota/agents&lt;/code&gt;：主流 AI Agent 的配置位置地图&lt;/h2&gt;
-&lt;p&gt;如果说 &lt;code&gt;providers&lt;/code&gt; 回答「模型去哪调」，&lt;code&gt;agents&lt;/code&gt; 回答的就是「Agent 的配置放在哪」。&lt;/p&gt;
-&lt;p&gt;它围绕几个务实的建模决定展开：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;按产品聚合，不按界面拆碎&lt;/strong&gt;&lt;br/&gt;
-同一个 AI Agent 产品哪怕同时有 CLI、IDE 插件、桌面端和 Web 端，也只保留一条记录（使用稳定的小写 kebab-case &lt;code&gt;id&lt;/code&gt;，如 &lt;code&gt;claude-code&lt;/code&gt;、&lt;code&gt;gemini-cli&lt;/code&gt;、&lt;code&gt;opencode&lt;/code&gt;），通过 &lt;code&gt;surfaces&lt;/code&gt;（&lt;code&gt;cli&lt;/code&gt;、&lt;code&gt;ide&lt;/code&gt;、&lt;code&gt;desktop&lt;/code&gt;、&lt;code&gt;web&lt;/code&gt;）和 &lt;code&gt;platforms&lt;/code&gt;（&lt;code&gt;darwin&lt;/code&gt;、&lt;code&gt;linux&lt;/code&gt;、&lt;code&gt;win32&lt;/code&gt;）标注适用范围，用 &lt;code&gt;aliases&lt;/code&gt; 兼容历史名或别名（例如 &lt;code&gt;codex-cli&lt;/code&gt;、&lt;code&gt;cursor-cli&lt;/code&gt;）。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;四大配置分区，统一受控词表&lt;/strong&gt;&lt;br/&gt;
-每条 Agent 记录按需填写四个配置分区：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;context&lt;/code&gt;：持久化指令文件与规则目录（如 &lt;code&gt;&lt;a href="http://CLAUDE.md" rel="nofollow"&gt;CLAUDE.md&lt;/a&gt;&lt;/code&gt;、&lt;code&gt;&lt;a href="http://AGENTS.md" rel="nofollow"&gt;AGENTS.md&lt;/a&gt;&lt;/code&gt;、&lt;code&gt;.claude/rules&lt;/code&gt;）；&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;mcp&lt;/code&gt;：MCP Server 配置文件位置；&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;skills&lt;/code&gt;：Skill 目录位置；&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;configuration&lt;/code&gt;：通用设置、策略、钩子与权限规则文件位置。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;每个分区里的每条配置位置（&lt;code&gt;location&lt;/code&gt;）都用同一套受控词表描述：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;scope&lt;/code&gt;：&lt;code&gt;managed&lt;/code&gt;（托管）、&lt;code&gt;user&lt;/code&gt;（用户）、&lt;code&gt;project&lt;/code&gt;（项目）、&lt;code&gt;project_local&lt;/code&gt;（项目本地）——屏蔽掉各厂商自己发明的 “Global / Workspace / Enterprise” 叫法；&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;kind&lt;/code&gt;：&lt;code&gt;file&lt;/code&gt; 或 &lt;code&gt;directory&lt;/code&gt;（为文件时必填 &lt;code&gt;format&lt;/code&gt;：&lt;code&gt;json&lt;/code&gt;、&lt;code&gt;jsonc&lt;/code&gt;、&lt;code&gt;toml&lt;/code&gt;、&lt;code&gt;yaml&lt;/code&gt;、&lt;code&gt;markdown&lt;/code&gt;、&lt;code&gt;text&lt;/code&gt;、&lt;code&gt;other&lt;/code&gt;）；&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;precedence&lt;/code&gt;：同一分区内各作用域的覆盖顺序，从高到低一目了然；&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;paths&lt;/code&gt;：必填 &lt;code&gt;default&lt;/code&gt; 模板，并可按 &lt;code&gt;darwin&lt;/code&gt;、&lt;code&gt;linux&lt;/code&gt;、&lt;code&gt;win32&lt;/code&gt; 覆盖差异路径（消费端按约定展开 &lt;code&gt;~&lt;/code&gt;、&lt;code&gt;%USERPROFILE%&lt;/code&gt;、&lt;code&gt;%ProgramData%&lt;/code&gt; 和相对项目路径）。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;只记「配置事实」，严守边界&lt;/strong&gt;&lt;br/&gt;
-&lt;code&gt;agents&lt;/code&gt; 刻意不记录配置文件内部的 JSON 键名、MCP 条目写法或权限匹配语义——这些细节演进太快，统一通过每个分区附带的官方 &lt;code&gt;docs&lt;/code&gt; 链接与 &lt;code&gt;last_verified&lt;/code&gt; 核对日期指向一手文档，保持数据集长期可信、易于维护。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;下面是 &lt;code&gt;claude-code&lt;/code&gt; 记录的节选：&lt;/p&gt;
-&lt;pre&gt;&lt;code class="language-json"&gt;{
-  "id": "claude-code",
-  "identity": {
-    "vendor": { "id": "anthropic", "name": "Anthropic" },
-    "display_name": "Claude Code",
-    "surfaces": ["cli", "ide", "desktop", "web"],
-    "platforms": ["darwin", "linux", "win32"],
-    "last_verified": "2026-11-24"
-  },
-  "skills": {
-    "precedence": ["managed", "user", "project"],
-    "links": { "docs": "https://code.claude.com/docs/en/skills" },
-    "last_verified": "2026-11-24",
-    "locations": [
-      {
-        "scope": "user",
-        "kind": "directory",
-        "paths": {
-          "default": "~/.claude/skills",
-          "win32": "%USERPROFILE%\\.claude\\skills"
-        },
-        "surfaces": ["cli", "ide", "desktop"]
-      },
-      {
-        "scope": "project",
-        "kind": "directory",
-        "paths": { "default": ".claude/skills" },
-        "surfaces": ["cli", "ide", "desktop", "web"]
-      }
-    ]
-  }
-}
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;除了全量合并的 &lt;code&gt;agents.json&lt;/code&gt; 和单产品文件，构建产物还额外提供按发布组织分组的 &lt;code&gt;by-vendor.json&lt;/code&gt; 索引，以及每款 Agent 的 &lt;code&gt;color&lt;/code&gt; / &lt;code&gt;light&lt;/code&gt; / &lt;code&gt;dark&lt;/code&gt; 三套 SVG 图标和由 JSON Schema 自动生成的 TypeScript 类型定义。&lt;/p&gt;
-&lt;hr/&gt;
-&lt;h2&gt;三种使用方式，按场景自取&lt;/h2&gt;
-&lt;p&gt;不管是日常查阅、写前端/Node.js 项目，还是在 Shell、Python、Go、Rust 里消费，都有顺手的接法。&lt;/p&gt;
-&lt;h3&gt;方式一：打开在线目录站直接查、直接复制&lt;/h3&gt;
-&lt;p&gt;两个项目都在 GitHub Pages 上提供了免登录的静态目录站，均支持&lt;strong&gt;多语言界面&lt;/strong&gt;（含阿拉伯语 RTL）、明暗主题切换、卡片置顶与 URL 筛选状态保存：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;strong&gt;Providers 目录&lt;/strong&gt;：&lt;a href="https://agent-nota.github.io/providers/" rel="nofollow"&gt;https://agent-nota.github.io/providers/&lt;/a&gt;&lt;ul&gt;
-&lt;li&gt;按类型、核心/通用协议、厂商所属国组合筛选；&lt;/li&gt;
-&lt;li&gt;详情页支持&lt;strong&gt;实时填写接入点变量&lt;/strong&gt;（比如填入 &lt;code&gt;{resource}&lt;/code&gt;），下方所有接入点与模型列表地址会即时展开并一键复制；&lt;/li&gt;
-&lt;li&gt;支持中国站 / 国际站一键互跳，预览并下载三套 SVG 图标，还能直接复制原始 JSON 与 ESM / HTTP &lt;code&gt;fetch&lt;/code&gt; 代码片段。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;strong&gt;Agents 目录&lt;/strong&gt;：&lt;a href="https://agent-nota.github.io/agents/" rel="nofollow"&gt;https://agent-nota.github.io/agents/&lt;/a&gt;&lt;ul&gt;
-&lt;li&gt;按交互界面（CLI / IDE / 桌面 / Web）、操作系统、配置分区与厂商筛选，搜索框支持别名匹配；&lt;/li&gt;
-&lt;li&gt;详情页清晰列出每个分区的覆盖优先级、跨平台路径模板、核对日期与官方文档链接，同样支持图标变体预览下载与集成代码一键复制。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;两个站点顶栏之间还可以直接互跳，也能一键跳到同生态的 &lt;a href="https://agent-nota.github.io/agent-weave/" rel="nofollow"&gt;Agent Weave&lt;/a&gt;。&lt;/p&gt;
-&lt;h3&gt;方式二：在 Node.js / TypeScript 项目中通过 npm 包导入&lt;/h3&gt;
-&lt;p&gt;&lt;code&gt;@agent-nota/providers&lt;/code&gt; 已发布至 npm，安装后即可直接导入全量数据、单条记录、JSON Schema 或图标路径：&lt;/p&gt;
-&lt;pre&gt;&lt;code class="language-bash"&gt;pnpm add @agent-nota/providers
-&lt;/code&gt;&lt;/pre&gt;
-&lt;pre&gt;&lt;code class="language-js"&gt;import providers from '@agent-nota/providers' with { type: 'json' };
-import deepseek from '@agent-nota/providers/providers/deepseek.json' with { type: 'json' };
-import schema from '@agent-nota/providers/schema' with { type: 'json' };
-
-const iconUrl = import.meta.resolve('@agent-nota/providers/icons/deepseek/color.svg');
-console.log(deepseek.endpoints.openai_chat_completions);
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;&lt;code&gt;@agent-nota/agents&lt;/code&gt; 同样是纯 ESM 包（要求 Node.js &lt;code&gt;&amp;gt;=24&lt;/code&gt;），安装后可从根入口同时导出合并数据集与自动生成的 TypeScript 类型：&lt;/p&gt;
-&lt;pre&gt;&lt;code class="language-bash"&gt;pnpm add @agent-nota/agents
-&lt;/code&gt;&lt;/pre&gt;
-&lt;pre&gt;&lt;code class="language-ts"&gt;import agents, { type Agent } from '@agent-nota/agents';
-import byVendor from '@agent-nota/agents/by-vendor.json' with { type: 'json' };
-
-const claudeCode = agents['claude-code'] as Agent;
-console.log(claudeCode.skills?.precedence); // ["managed", "user", "project"]
-console.log(byVendor.anthropic); // ["claude-code"]
-&lt;/code&gt;&lt;/pre&gt;
-&lt;h3&gt;方式三：免安装，直接拉取静态 HTTP 镜像&lt;/h3&gt;
-&lt;p&gt;如果你写的是 Shell 脚本、Python、Go、Rust，或者只想在浏览器里按需拉一份 JSON，两个站点在发布根目录按&lt;strong&gt;与 npm 包完全一致的相对路径&lt;/strong&gt;镜像了所有数据、Schema 与图标：&lt;/p&gt;
-&lt;pre&gt;&lt;code class="language-bash"&gt;# 拉取全量或单个 Provider
-curl -fsSL https://agent-nota.github.io/providers/providers.json
-curl -fsSL https://agent-nota.github.io/providers/providers/deepseek.json
-curl -fsSL https://agent-nota.github.io/providers/schema/provider.schema.json
-
-# 拉取全量、按厂商索引或单个 Agent
-curl -fsSL https://agent-nota.github.io/agents/agents.json
-curl -fsSL https://agent-nota.github.io/agents/by-vendor.json
-curl -fsSL https://agent-nota.github.io/agents/agents/claude-code.json
-curl -fsSL https://agent-nota.github.io/agents/schema/agent.schema.json
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;因为单条记录里的 &lt;code&gt;$schema&lt;/code&gt; 与 &lt;code&gt;icon&lt;/code&gt; 路径与静态镜像的目录结构完全对齐，直接通过 HTTP 访问时无需改写路径就能自洽。&lt;/p&gt;
-&lt;hr/&gt;
-&lt;h2&gt;设计原则&lt;/h2&gt;
-&lt;p&gt;两个仓库虽然服务不同场景，但背后遵循的是同一套长期主义的数据工程约束：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;一记录一文件 + 严格 JSON Schema 校验&lt;/strong&gt;&lt;br/&gt;
-每条数据独立一个 JSON 文件，提交 PR 时 diff 干净直观；所有 Schema 开启 &lt;code&gt;additionalProperties: false&lt;/code&gt;，每次提交都由 CI 自动校验字段、枚举、图标资产与链接。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;稳定标识永不复用&lt;/strong&gt;&lt;br/&gt;
-无论是停止服务的模型商，还是下线归档的 Agent，记录移入 &lt;code&gt;deprecated/&lt;/code&gt; 后不再参与构建，但旧 &lt;code&gt;id&lt;/code&gt; 永久保留，不会分配给新产品，避免下游配置静默指向错误目标。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;无外层冗余信封，版本交给语义化发布&lt;/strong&gt;&lt;br/&gt;
-合并后的 &lt;code&gt;providers.json&lt;/code&gt; 与 &lt;code&gt;agents.json&lt;/code&gt; 直接以 &lt;code&gt;id&lt;/code&gt; 为顶层键，不做多层嵌套，破坏性结构变更通过 npm 语义化版本表达。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;浏览站与数据包解耦&lt;/strong&gt;&lt;br/&gt;
-两个静态站点都是私有 pnpm 工作区子包，直接消费根包产物并生成镜像，不会把任何前端依赖带进 npm 数据包里。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;hr/&gt;
-&lt;h2&gt;最后&lt;/h2&gt;
-&lt;p&gt;在 &lt;strong&gt;Agent Nota&lt;/strong&gt; 这一组小工具里，每个项目都只把一件事做干净：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;providers&lt;/code&gt;&lt;/strong&gt; 与 &lt;strong&gt;&lt;code&gt;agents&lt;/code&gt;&lt;/strong&gt; 沉淀「模型服务接入」与「Agent 配置位置」两份公开基础数据，供人和程序直接查用；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;agents-env&lt;/code&gt;&lt;/strong&gt; 用轻量 Shell 脚本把唯一一份 &lt;code&gt;&lt;a href="http://AGENTS.md" rel="nofollow"&gt;AGENTS.md&lt;/a&gt;&lt;/code&gt; 和 Skills 分发到不同 Agent；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://agent-weave.xinlu.ink/" rel="nofollow"&gt;&lt;code&gt;agent-weave&lt;/code&gt;&lt;/a&gt;&lt;/strong&gt; 在浏览器里维护一份通用权限规则与 MCP 清单，按需生成各 Agent 各自的配置。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;两个数据仓库均采用 MIT 协议开源（第三方产品名与图标商标归各自所有者所有）。如果你常用的模型服务商或 AI Agent 还没收录，或者发现某条接入点、配置路径已经更新，欢迎直接提 Issue 或 PR 一起维护。&lt;/p&gt;
-
-	</description></item><item><title>[机械键盘] 有一个疑问，为什么现在的第三方键盘，都说不支持 mac 的地球仪键呢？</title><link>https://www.v2ex.com/t/1266621#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266621</guid><pubDate>Tue, 22 Dec 2026 05:46:05 +0000</pubDate><description>
-	&lt;p&gt;我的刚需是用地球仪键换输入法，我现在用的是 skn 青龙 3.0，切换到 mac 模式下，按 fn 键就是苹果键盘上的地球仪键，效果是一样的，我现在想换个新键盘，问了好几家，客服都和我说不支持地球仪键，包括 skn 自家客服也是这样说，这是为何？&lt;/p&gt;
-
-	</description></item><item><title>[酷工作] ［东京］GSD 招 IT 软件开发工程师｜ Java / .NET / PHP / C++ / Python 方向均可，日语 N2 起</title><link>https://www.v2ex.com/t/1266620#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266620</guid><pubDate>Tue, 22 Dec 2026 05:43:59 +0000</pubDate><description>
-	&lt;p&gt;V 友们好，公司发个招聘帖。坐标东京文京区，做对日 IT 业务，目前 PM / PL 和软件工程师都在扩招。日语口语 N2 以上可投，签证可协助办理。感兴趣的直接站内信我，我会尽快回复。也欢迎转发给可能合适的朋友。&lt;/p&gt;
-&lt;p&gt;一、公司是做什么的&lt;/p&gt;
-&lt;p&gt;株式会社 GSD（Global Solutions Delivery），2015 年成立，总部在东京都文京区。公司主要开展对日 IT 业务，涵盖 SES（技术者派遣）、人才介绍以及受托开发。目前业务团队正在扩招，PM / PL 和软件工程师均有招聘需求。&lt;/p&gt;
-&lt;p&gt;官网：&lt;a href="https://www.g-s-d.co.jp/" rel="nofollow"&gt;https://www.g-s-d.co.jp/&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;二、基本信息&lt;/p&gt;
-&lt;p&gt;工作地点：日本东京（总部：东京都文京区）&lt;/p&gt;
-&lt;p&gt;雇佣形式：正社员 / 个人事业主&lt;/p&gt;
-&lt;p&gt;日语要求：口语 N2 及以上&lt;/p&gt;
-&lt;p&gt;签证：可协助办理赴日工作签证&lt;/p&gt;
-&lt;p&gt;三、岗位一：PM / PL&lt;/p&gt;
-&lt;p&gt;负责对日项目的整体推进，包括进度、品质和团队管理；负责客户与开发团队之间的双向沟通；支持团队成员的成长。&lt;/p&gt;
-&lt;p&gt;希望你：既具备全局视野，也能关注细节；能真心为团队成员的成长感到高兴；希望运用对日开发经验，打造更好的团队。日语口语 N1 及以上。&lt;/p&gt;
-&lt;p&gt;四、岗位二：软件工程师&lt;/p&gt;
-&lt;p&gt;负责对日软件项目的开发与交付。主要技术栈：Java / .NET / PHP / C++ / Python，方向均可。&lt;/p&gt;
-&lt;p&gt;希望你：对写代码本身有兴趣；能够独立进行 coding、编辑代码和开发。日语口语 N2 及以上。&lt;/p&gt;
-&lt;p&gt;五、待遇及其他&lt;/p&gt;
-&lt;p&gt;薪资：300–1,000 万日元（根据经验、能力及面试结果定薪）&lt;/p&gt;
-&lt;p&gt;保险：社会保险、厚生年金完备&lt;/p&gt;
-&lt;p&gt;交通费：额外支给&lt;/p&gt;
-&lt;p&gt;加班费：额外支给&lt;/p&gt;
-&lt;p&gt;休假：周末双休，日本法定节假日&lt;/p&gt;
-&lt;p&gt;六、一些补充说明&lt;/p&gt;
-&lt;p&gt;关于雇佣形式，正社员和个人事业主都可以谈。签证方面，公司可协助办理赴日工作签证，人在国内或者已经在日本但想换环境的朋友都可以聊。&lt;/p&gt;
-&lt;p&gt;日语要求按岗位分：PM / PL 需要口语 N1 及以上，软件工程师口语 N2 及以上。技术栈方面 Java / .NET / PHP / C++ / Python 方向均可，不限于某一个语言。&lt;/p&gt;
-&lt;p&gt;薪资范围 300–1,000 万日元，最终根据经验、能力及面试结果定薪。社会保险、厚生年金完备，交通费和加班费都是额外支给，休假为周末双休加日本法定节假日。&lt;/p&gt;
-&lt;p&gt;JD 详细细节欢迎站内信咨询，我会尽快回复。也欢迎转发给可能合适的朋友，谢谢。&lt;br/&gt;
-Email（Base64）：YmVpYmVpNjc4MjAyM0AxNjMuY29t&lt;/p&gt;
-
-	</description></item><item><title>[推广] SeasAGI 0.2.7 发布：网关应该长在你自己的机器上</title><link>https://www.v2ex.com/t/1266619#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266619</guid><pubDate>Tue, 22 Dec 2026 05:41:36 +0000</pubDate><description>
-	&lt;h2&gt;1. SeasAGI 是什么？&lt;/h2&gt;
-&lt;p&gt;SeasAGI 是一个本地的大模型 API 智能网关，开源客户端加开放核心服务端。它装在开发者自己的机器上，做你所有 agent 的本地母港：你的工具在本地跑，全球的 token 供给在外面，中间由这个母港收口。对外只有一个端点 &lt;a href="http://127.0.0.1:4318/v1%EF%BC%8C18" rel="nofollow"&gt;http://127.0.0.1:4318/v1，18&lt;/a&gt; 个服务商的渠道都收进来统一管，客户端和服务端可以分开用，也可以一起用。&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://SeasAGI.ai" rel="nofollow"&gt;&lt;img alt="#" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/Neeke/SeasAGI/refs/heads/main/src-web/1-architecture-hero.png"/&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;h2&gt;2. SeasAGI 要解决什么问题？&lt;/h2&gt;
-&lt;p&gt;现在大家用模型基本都是多家的：写代码用一家，跑批处理用一家，图便宜再备一家。麻烦随之而来。&lt;/p&gt;
-&lt;p&gt;一是 key 乱。每家一个 key，散在一堆工具的配置里，换个工具就要重配一遍，团队里谁用了多少也没人说得清。&lt;/p&gt;
-&lt;p&gt;二是限流。哪个渠道被打了 429，请求就直接失败，对话断在半截，只能自己手动换渠道重试。&lt;/p&gt;
-&lt;p&gt;三是账算不清。各家价格差得远，用量又散在各家的后台里，钱花超了要到月底对账才发现。&lt;/p&gt;
-&lt;p&gt;四是一台电脑上一堆 Agent。Claude Code、Cursor、Codex，再加上各种 CLI 和插件，每个都是独立配 key、独立指服务商。你想统一换个渠道、统一控个成本，没有一个总入口能管，只能一个一个进去改。&lt;/p&gt;
-&lt;p&gt;五是订阅用不完怎么办。包月订阅买的时候觉得划算，忙起来用不完，闲置的额度月底直接清零；另一边有人正缺额度，却没地方买。想把闲置额度分享给别人，又没有一个安全的做法 — 直接给 key 不放心，给账号更不行，出了纠纷也没人管。&lt;/p&gt;
-&lt;p&gt;还有一层是信任问题。很多人把网关架在云端，key 交出去，等于把所有服务商的钥匙一起交给一个第三方，它被攻破，你全线沦陷；请求在云端绕一圈，出错时你还分不清是服务商的问题还是网关的问题。&lt;/p&gt;
-&lt;h2&gt;3. SeasAGI 怎么做的？&lt;/h2&gt;
-&lt;p&gt;核心就一条：把网关从云端搬回本地。key 只存本机的系统钥匙串，请求从本机直连服务商，不经任何中间服务器。信任边界一下就清楚了：你的机器，你的 key，你自己说了算。&lt;/p&gt;
-&lt;p&gt;接管工具走两条路。能写配置的，点一下就把配置写好；不想动配置的，用 MITM 一键代理，装一次根证书，透明接管工具的流量。两种都不用你手改参数。&lt;/p&gt;
-&lt;p&gt;路由在本地做：回退、轮询、粘性三种策略，加主备兜底的组合链。同一会话 30 分钟内不换模型、不换渠道，免得对话答着答着变味。服务端做成开放核心，社区版可以自托管，管团队治理那部分；涉及授权、定价、额度的判断都放在服务端做，客户端按不可信来设计，这样客户端开源了也不怕有人改客户端绕规则。&lt;/p&gt;
-&lt;h2&gt;4. 从 SeasAGI 可以获得什么？&lt;/h2&gt;
-&lt;p&gt;0.2.7 这版先说：新增一键接管 11 个编码工具（Claude Code、Codex CLI、Cursor、Cline 等）；客户端和服务端做了一轮可用性加固，网关起不来的时候会把原因说出来，不再是静默失败。&lt;/p&gt;
-&lt;p&gt;日常能用到的：&lt;/p&gt;
-&lt;p&gt;统一端点：18 个服务商渠道收进一个本地端点，OpenAI 兼容格式，工具只改一次地址&lt;br/&gt;
-一键接管：写配置接管 11 个编码工具；MITM 代理接管 15+ 工具，覆盖 23+ 服务商域名&lt;br/&gt;
-智能路由：回退、轮询、粘性三种策略，加主备兜底的组合链&lt;br/&gt;
-会话粘性：同一会话 30 分钟内不换模型、不换渠道&lt;br/&gt;
-429 动态降级：某个 key 被限流自动降权，流量切走，过一阵自己恢复，不再断对话&lt;br/&gt;
-成本优化：按模型和渠道看成本，给任务类型分开的优化建议&lt;br/&gt;
-全链路可观测：请求时间线、错误分类、链路诊断，出问题能定位到哪个渠道哪把 key&lt;br/&gt;
-协议原生透传：OpenAI Chat、OpenAI Responses、Anthropic、Gemini 四条协议不做有损翻译&lt;br/&gt;
-免费渠道：28+ 免费渠道种子内置，永久免费和免 key 的都有，一键导入当本地渠道用，先零成本跑起来&lt;br/&gt;
-Token Market：闲置的 API 额度可以拿出来做周订阅，卖家额度先经服务端实测验证才上架&lt;/p&gt;
-&lt;h2&gt;5. SeasAGI 现在需要什么？&lt;/h2&gt;
-&lt;p&gt;需要人。SeasAGI 是开源的，客户端 GPL-3.0，服务端社区版 AGPL-3.0，现在就我和少数几个人维护，缺人是真的。路由策略、协议适配、新渠道接入、前端体验，都有现成的活儿可干。不管你是想练手还是真在用网关类工具，欢迎来提 issue、交 PR，先从标了 good first issue 的开始就行。&lt;/p&gt;
-&lt;p&gt;开源地址：&lt;br/&gt;
-GitHub：&lt;a href="https://github.com/SeasX/SeasAGI" rel="nofollow"&gt;https://github.com/SeasX/SeasAGI&lt;/a&gt;&lt;br/&gt;
-Gitee 镜像：&lt;a href="https://gitee.com/neeke/SeasAGI" rel="nofollow"&gt;https://gitee.com/neeke/SeasAGI&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[问与答] [求助] 老哥们，求推荐稳定又便宜的国外手机号获取渠道？</title><link>https://www.v2ex.com/t/1266618#reply2</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266618</guid><pubDate>Tue, 22 Dec 2026 05:41:23 +0000</pubDate><description>
-	&lt;p&gt;各位老哥好，打扰大家了！最近想弄一个国外手机号，希望能稳定靠谱一点，而且后期费用尽量低一些。我自己不太懂这方面的门道，怕踩坑，所以来请教一下经验丰富的老哥们，有没有什么合适的方法或路子推荐？提前谢过各位了！&lt;/p&gt;
-
-	</description></item><item><title>[程序员] 做了一款跨平台开源 Markdown 编辑器</title><link>https://www.v2ex.com/t/1266617#reply9</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266617</guid><pubDate>Tue, 22 Dec 2026 05:39:57 +0000</pubDate><description>
-	&lt;p&gt;零 WebView、纯原生跨平台 Markdown 编辑器 TypeDown（Windows / macOS / Linux），没有套壳浏览器，没有账号、遥测和云同步。想让写字回归原本的安静：&lt;/p&gt;
-&lt;p&gt;开源 &lt;a href="https://github.com/DejavuMoe/TypeDown" rel="nofollow"&gt;https://github.com/DejavuMoe/TypeDown&lt;/a&gt;&lt;br/&gt;
-网站 &lt;a href="https://typedown.wz.io" rel="nofollow"&gt;https://typedown.wz.io&lt;/a&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Windows 主程序 19.9 MB（便携包 9.8 MB）&lt;/li&gt;
-&lt;li&gt;十万词文稿里打字，P50 0.174 ms，P95 0.421 ms&lt;/li&gt;
-&lt;li&gt;所见即所得：离线 TeX 公式、Mermaid 图表、24 种代码着色、行内标记按需展开&lt;/li&gt;
-&lt;li&gt;底下始终是一份无损 .md，没动过的字节原样写回&lt;/li&gt;
-&lt;li&gt;三套纸感主题，四套模板导出 PDF / 2× 长图 / A4 HTML&lt;/li&gt;
-&lt;/ul&gt;
-
-	</description></item><item><title>[分享创造] [OrbiPin] 一个 iOS App，让你常用的 AI Agent 直接操作 iPhone 原生功能，定制小组件、灵动岛和自动化程序</title><link>https://www.v2ex.com/t/1266616#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266616</guid><pubDate>Tue, 22 Dec 2026 05:38:55 +0000</pubDate><description>
-	&lt;p&gt;最近做了一个 iOS App，叫 OrbiPin。&lt;/p&gt;
-&lt;p&gt;让你常用的 AI Agent 为你定制 iPhone 小组件、实时活动和自动化程序，也能帮你管理日程、提醒事项和闹钟。&lt;/p&gt;
-&lt;p&gt;即使聊天结束，程序也能在云端持续运行。&lt;/p&gt;
-&lt;p&gt;现在已经开放公测：&lt;a href="https://testflight.apple.com/join/VmBJXUQQ" rel="nofollow"&gt;https://testflight.apple.com/join/VmBJXUQQ&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;欢迎朋友们试试～&lt;/p&gt;
-
-	</description></item><item><title>[生活] 2026 年快结束了，大家今年买到最值的东西是什么？</title><link>https://www.v2ex.com/t/1266615#reply21</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266615</guid><pubDate>Tue, 22 Dec 2026 05:35:59 +0000</pubDate><description>
-	&lt;p&gt;又到了每年一度的抄作业时间，我先分享一下我自己的&lt;/p&gt;
-&lt;h2&gt;电子产品&lt;/h2&gt;
-&lt;h3&gt;1. AirPods Pro 3&lt;/h3&gt;
-&lt;p&gt;没什么好说的，苹果生态下最好用的 TWS 耳机。不过跟 Pro 2 比起来，Pro 3 戴久了耳朵会明显疼。在小红书和 B 站搜了一下，感觉是通病。&lt;/p&gt;
-&lt;h3&gt;2. 京造 JZM5 鼠标&lt;/h3&gt;
-&lt;p&gt;这款鼠标的设计参考了 MX Master 3S。支持 USB-C 接收器，回报率能到 1000 Hz，这两点还是挺让我心动的。&lt;/p&gt;
-&lt;p&gt;刚买回来的头几个月，时不时会有断触的问题。更新了几次固件以后，用起来基本满意了。&lt;/p&gt;
-&lt;p&gt;看评测说，人体工学方面不如 MX Master 3S。不过我不太在意这点，自己用着还行。&lt;/p&gt;
-&lt;h3&gt;3. 酷态科 10 mini&lt;/h3&gt;
-&lt;p&gt;这个体积，能支持这么多协议，国内应该没什么竞品了。用了大半年，非常满意。&lt;/p&gt;
-&lt;p&gt;最近酷态科 10 Ultra 爆雷，网上出了不少 10 系列退货退款的攻略。拼多多客服也说可以退，不过实在找不到合适的替代品，最后还是决定留着继续用。&lt;/p&gt;
-&lt;h2&gt;软件&lt;/h2&gt;
-&lt;h3&gt;1. SenPlayer&lt;/h3&gt;
-&lt;p&gt;Infuse 太贵，VidHub 有黑历史，做了一番功课之后买了 SenPlayer。用下来体验还行，开发者更新得也很勤快。&lt;/p&gt;
-&lt;h3&gt;2. Mole&lt;/h3&gt;
-&lt;p&gt;V 友 Tw93 的作品。我主要用它清理 Mac 上的垃圾文件、卸载软件、分析磁盘占用和管理软件更新。&lt;/p&gt;
-&lt;p&gt;今年这类工具应该已经泛滥了，不过把这些功能放在一起还是挺好用的。Mac 和 Windows 两端我都买了。&lt;/p&gt;
-&lt;h3&gt;3. EasyTier&lt;/h3&gt;
-&lt;p&gt;听说比 ZeroTier、Tailscale 好用很多。最近 iOS 版也上架了，花了 1 美元买来还没用过，不过看起来风评很好。&lt;/p&gt;
-&lt;h2&gt;订阅&lt;/h2&gt;
-&lt;h3&gt;1. Codex 20x&lt;/h3&gt;
-&lt;p&gt;这应该是我今年最值的订阅了。除了工作，还帮我解决了太多日常问题。&lt;/p&gt;
-&lt;p&gt;目前这笔订阅费基本由公司覆盖了。最近到处都在大裁员，不知道明年还有没有机会继续用上这么顶级的模型。&lt;/p&gt;
-&lt;h3&gt;2. VPS&lt;/h3&gt;
-&lt;p&gt;去年年底看到 DMIT 的黑五活动，动了入手 VPS 的念头。结果后来一直没等到类似的活动，DMIT 还一直缺货。&lt;/p&gt;
-&lt;p&gt;最后选了一款 CN2 GIA 的 VPS，一年 100 刀，实在有点肉疼。不过看着这类机器后来一直在涨价，似乎又没那么贵了。&lt;/p&gt;
-&lt;p&gt;目前在 VPS 上部署了梯子和给 NAS 做内网穿透的工具。还试过用这台 VPS 搭 RustDesk 服务器远程连回家，延迟很感人就是了&lt;/p&gt;
-&lt;h3&gt;3. 88VIP&lt;/h3&gt;
-&lt;p&gt;对于我这种有鼻炎又经常做饭的人来说，每天的 2 元券几乎都能用上，非常香。&lt;/p&gt;
-
-	</description></item><item><title>[程序员] 空余时间用 Rust+ Rune 开发了一个本地 markdown 知识管理软件，自用顺便开源出来，类飞书文档</title><link>https://www.v2ex.com/t/1266613#reply2</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266613</guid><pubDate>Tue, 22 Dec 2026 05:24:40 +0000</pubDate><description>
-	&lt;h2&gt;为什么要造这个轮子&lt;/h2&gt;
-&lt;p&gt;因为市面上是折叠文件夹的居多，有些时候不直观，所以设计成了无折叠目录；还有就是有点怀念 OneNote，来点随处可写的感觉，当然现在的实现中 OneNote 的那一版目前被废弃了，临时由白板支持，后面可能会推出更好的交互；第三点也是最重要的，当前的任何资料记录都在 Notion 里，但是用不到它 80% 的功能，所以做了 Echo&lt;/p&gt;
-&lt;h2&gt;产品说明&lt;/h2&gt;
-&lt;p&gt;软件名叫 Echo(回声），同时支持 macOs 和 Windows，安装包不到 20M，内存占用 100 来 M, 还可以优化。&lt;br/&gt;
-官网：&lt;a href="https://echo.magicv.art/" rel="nofollow"&gt;https://echo.magicv.art/&lt;/a&gt;&lt;br/&gt;
-开源地址：&lt;a href="https://github.com/JOYCEQL/Echo" rel="nofollow"&gt;https://github.com/JOYCEQL/Echo&lt;/a&gt;&lt;/p&gt;
-&lt;h2&gt;文档模式&lt;/h2&gt;
-&lt;p&gt;&lt;img alt="image.e1389e" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://github.com/JOYCEQL/picx-images-hosting/raw/master/image.e1389e.png"/&gt;&lt;/p&gt;
-&lt;h2&gt;白板模式&lt;/h2&gt;
-&lt;p&gt;&lt;img alt="image.af7a56" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://github.com/JOYCEQL/picx-images-hosting/raw/master/image.af7a56.png"/&gt;&lt;/p&gt;
-
-	</description></item><item><title>[硬件] 新买的鼠标键盘，最好在 7 天内测一遍</title><link>https://www.v2ex.com/t/1266612#reply2</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266612</guid><pubDate>Tue, 22 Dec 2026 05:19:16 +0000</pubDate><description>
-	&lt;p&gt;7 天无理由退货这个窗口，很多人其实是浪费掉的。&lt;/p&gt;
-&lt;p&gt;鼠标双击、滚轮回跳、摇杆漂移、键盘连击，这些毛病刚买回来几乎测不出来：它要通电、要用几百下、要在某个角度才犯。等你发现的时候，七天早过了。找售后，人家当着你的面点十下说没毛病，那就是没毛病。&lt;/p&gt;
-&lt;p&gt;所以我把这几件事做成有结论的检测，都在下面这几个页面：&lt;/p&gt;
-&lt;p&gt;鼠标，连点几十下，统计同键间隔小于 80ms 的次数。超了直接给一句「检测到 N 次低于 80ms 的双击异常，疑似微动老化连击（chatter），建议退货或议价」，不是甩个数字让你自己猜。滚轮单向滚到底看有没有回跳，另外还有回报率和 CPS。&lt;br/&gt;
-&lt;a href="https://alltoolapp.com/zh/mouse-tester/?from=v2ex" rel="nofollow"&gt;https://alltoolapp.com/zh/mouse-tester/?from=v2ex&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;手柄，画圈看摇杆漂移和死区。这个比鼠标隐蔽得多，不测基本感觉不出来。&lt;br/&gt;
-&lt;a href="https://alltoolapp.com/zh/gamepad-tester/" rel="nofollow"&gt;https://alltoolapp.com/zh/gamepad-tester/&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;键盘，全尺寸 104 键，看无冲、连击、扫描码。&lt;br/&gt;
-&lt;a href="https://alltoolapp.com/zh/keyboard-tester/" rel="nofollow"&gt;https://alltoolapp.com/zh/keyboard-tester/&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;屏幕，纯色全屏轮播，找坏点和漏光。&lt;br/&gt;
-&lt;a href="https://alltoolapp.com/zh/dead-pixel-test/" rel="nofollow"&gt;https://alltoolapp.com/zh/dead-pixel-test/&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;测完可以生成一张结果卡，带检测时间和页面地址，图片在本地画出来。要退货或者跟卖家谈，手里有个东西。&lt;/p&gt;
-&lt;p&gt;几句实话：&lt;/p&gt;
-&lt;p&gt;全是浏览器本地跑的，代码里没有上传逻辑，第一次加载完断网也能用。&lt;/p&gt;
-&lt;p&gt;阈值 50/80/100ms 可选，默认 80。这个数不是标准，是按样本拍的，样本还太少。&lt;/p&gt;
-&lt;p&gt;它测不了微动寿命。今天没连击，不代表下个月没有，它只告诉你此刻的状态。&lt;/p&gt;
-&lt;p&gt;手柄那项走浏览器的 Gamepad API，PS5 手柄在 Safari 上经常读不到，Chrome 一般没问题。&lt;/p&gt;
-&lt;p&gt;站上还有二十来个工具（汇率、单位换算、PDF 合并、二维码、JSON 格式化），同一个原则：不注册、不上传。有些是别人做过几百遍的东西，我没什么新意，只是不想让它们再往服务器传一次。&lt;/p&gt;
-&lt;p&gt;测出不对的，或者测出来不对、其实是鼠标垫太脏的，回帖说一声。&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] MITNC 协议不是挺火么，顺手做了个机场大屏追踪站，还抓出 199 个改回 MIT 的库</title><link>https://www.v2ex.com/t/1266611#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266611</guid><pubDate>Tue, 22 Dec 2026 05:14:15 +0000</pubDate><description>
-	&lt;p&gt;这几天 A÷ 惹众怒，MITNC 协议不是挺火么。刷了一圈现成的统计站，总觉得只看那个一万多的总数有点虚，不少人一口气批量切几百个空库，而且有些仓库早就改回 MIT 了，榜上还挂着。&lt;/p&gt;
-&lt;p&gt;写了个采集器重核了一遍：&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://mitnc.fyi/zh/" rel="nofollow"&gt;https://mitnc.fyi/zh/&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img alt="MITNC.fyi 实时大屏" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://iili.io/xdixQ3Yo.png"/&gt;&lt;/p&gt;
-&lt;p&gt;扒完 1.1 万多个库，发现零星仓库占了 64%，还有人自己切了 369 个库。真正 100 星以上的就 150 个，贡献了八成多星标，cfnew、Masuit.Tools、fastapi-admin 这几个熟面孔都在。最有意思的是加了高频复查之后，已经抓到 199 个仓库切过去又悄悄返航改回去了，点进去能直接看回退 commit。&lt;/p&gt;
-&lt;p&gt;&lt;img alt="高星登机牌与返航榜" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://iili.io/eeUBFJkr.png"/&gt;&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] [分享创造] SignalPod：给 2 小时英文技术播客做 AI 摘要 + 双语逐字稿的本地优先 iOS 客户端</title><link>https://www.v2ex.com/t/1266610#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266610</guid><pubDate>Tue, 22 Dec 2026 05:12:43 +0000</pubDate><description>
-	&lt;p&gt;平时追英文科技、AI 和创业播客（像 Dwarkesh Podcast、The a16z Show、No Priors 这类）的 V 友应该都有同感：痛点其实不在「找不到播放器」，而在两个很现实的问题：&lt;/p&gt;
-&lt;p&gt;信息量太大听不完：一集动辄 2 小时，每周堆十几小时新音频，听之前根本不知道这期值不值得花时间。&lt;br/&gt;
-技术英文密度高：语速快、专有名词多，走神漏掉一句就得疯狂点后退 15 秒；听到好观点想摘录进 Obsidian / Notion 也很麻烦。&lt;/p&gt;
-&lt;p&gt;iOS 上大家用得最多的基本是 Apple Podcasts、Overcast、Snipd。我自己都深度用过，最后因为各自都有没解决掉的别扭点，干脆自己用原生 SwiftUI 写了个客户端 SignalPod（之前叫 Podable Cast）。&lt;/p&gt;
-&lt;p&gt;先把几款工具的真实定位放一起说清楚，不做踩一捧一：&lt;/p&gt;
-&lt;p&gt;四款客户端的真实取舍&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Apple Podcasts：系统自带、英文逐字稿准确度不错，Siri / CarPlay / Apple Watch 集成无敌。但如果想在花 2 小时前先扫一眼摘要、跨节目抓重点，或者看双语逐字稿、导出笔记，它都没有。&lt;/li&gt;
-&lt;li&gt;Overcast：纯音频播放依然是 iOS 天花板，Smart Speed 和 Voice Boost 体验极佳。但作者刻意保持纯音频路线，没有 AI 摘要，也没有逐字稿。&lt;/li&gt;
-&lt;li&gt;Snipd：AI 章节和耳机敲击剪辑做得很早，如果你重度依赖 Readwise 同步链路，Snipd 非常合适。缺点是打开必须强制注册登录、首页信息流偏杂、完整 AI 功能订阅偏贵，而且没有面向中文母语者的英译中双语逐字稿。&lt;/li&gt;
-&lt;li&gt;SignalPod（我做的）：聚焦「英文 AI/科技播客的信号提炼 + 双语阅读」，刻意砍掉了账号系统和多余社交/推荐流。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;SignalPod 主要解决了 3 件事&lt;br/&gt;
-单集 AI Brief + 跨节目 Weekly Signal Digest 每期播客提炼出带时间锚点的关键要点，30 秒先看值不值得听，点任意时间戳直接跳到原声位置。另外支持跨多个订阅节目生成每周趋势摘要（Weekly Signal Digest），看这一周行业里大家都在反复聊什么。&lt;br/&gt;
-听/读一体双语逐字稿（Read Mode） 一键切到暗色阅读视图，当前播放句实时高亮。支持「英译中」双语开关——想练纯听力就关掉中文，遇到硬核技术段落就打开对照，点任意一句话就能从那里开始播。&lt;br/&gt;
-免登录、本地优先 + Markdown 导出 下载打开直接听，没有登录墙，没有强制问卷，也没有任何第三方广告 SDK。订阅列表、播放进度和高光摘录都存在本地 iPhone 上，摘录可以直接导出标准 Markdown 放进 Obsidian 或 Notion。&lt;br/&gt;
-先说缺点（什么情况不建议用）&lt;/p&gt;
-&lt;p&gt;免得大家白下载，下面这几种情况目前真不适合用 SignalPod：&lt;/p&gt;
-&lt;p&gt;重度 CarPlay 或独立 Apple Watch 听播客：硬件联动目前 Apple Podcasts 和 Overcast 明显更成熟。&lt;br/&gt;
-需要 Android、网页端同步，或者系统低于 iOS 26：目前是纯原生 iPhone 应用，且要求 iOS 26+。&lt;br/&gt;
-重度依赖 Readwise 全自动云同步且不需要双语阅读：Snipd 更契合你的工作流。&lt;/p&gt;
-&lt;p&gt;下载与说明&lt;br/&gt;
-App Store：&lt;a href="https://apps.apple.com/us/app/signalpod-ai-podcast-signals/id6502819475" rel="nofollow"&gt;https://apps.apple.com/us/app/signalpod-ai-podcast-signals/id6502819475&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;感兴趣的下载体验一下，送 10 个月度 PRO 码&lt;br/&gt;
-NXKH3RXA778ALWE4PY&lt;br/&gt;
-8FH373P4TRW4FM6KW7&lt;br/&gt;
-MJKA67TKPKJ6XX6W7P&lt;br/&gt;
-MXK7K4RR6JXNJL6RAY&lt;br/&gt;
-XK6TM4RTEATLT8WFT8&lt;br/&gt;
-EARAJWEX3LAHXRFW34&lt;br/&gt;
-WKK4JPJRLPMHRXNLKF&lt;br/&gt;
-PTA64AMLXFY3PMNYEE&lt;br/&gt;
-NTTY7XHJHHN6FKE6RT&lt;br/&gt;
-L6F6R8743MFP6K3FWJ&lt;/p&gt;
-
-	</description></item><item><title>[WORLD] 建了个 V2EX WORLD tg 群</title><link>https://www.v2ex.com/t/1266609#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266609</guid><pubDate>Tue, 22 Dec 2026 05:10:43 +0000</pubDate><description>
-	&lt;p&gt;因目前没有公开世界频道聊天&lt;br/&gt;
-有兴趣的老哥可以看看&lt;br/&gt;
-仅限游戏 禁广告&lt;br/&gt;
-&lt;a href="http://t.me/+DHr2UCbH3kA0MTNh" rel="nofollow"&gt;t.me/+DHr2UCbH3kA0MTNh&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[分享发现] Mac 上装机必备的 5 个效率工具，用了就回不去</title><link>https://www.v2ex.com/t/1266608#reply1</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266608</guid><pubDate>Tue, 22 Dec 2026 05:08:20 +0000</pubDate><description>
-	&lt;p&gt;最近换了 Mac Studio，把用了很久的几个效率工具整理一下，都是免费或开源的，分享给同样用 Mac 的朋友。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;IINA&lt;/strong&gt; — macOS 上最好的视频播放器，没有之一。基于 mpv，支持几乎所有格式，界面干净，倍速、字幕、画中画都顺手。装了它就可以告别 VLC 和自带播放器了。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Maccy&lt;/strong&gt; — 剪贴板历史管理。按 Shift+Command+C 呼出历史记录，复制过的内容随时找回。开源免费，轻量不占资源。写代码、写文档时复制粘贴频繁的，这个是刚需。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Rectangle&lt;/strong&gt; — 窗口管理。快捷键把窗口吸附到左半屏、右半屏、四角、全屏，大屏分屏办公效率直接翻倍。免费开源，是 Magnet 的平替。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Bitwarden&lt;/strong&gt; — 密码管理器。开源、全平台同步，浏览器插件自动填充。密码不用再记在备忘录里，也不用所有网站用同一个密码了。免费版就够用。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;uTools&lt;/strong&gt; — 国产效率启动器，类似 Alfred 但插件生态更贴合国内使用习惯：翻译、取色、JSON 格式化、时间戳转换、图片压缩……一个框解决大部分小工具需求。&lt;/p&gt;
-&lt;p&gt;大家还有什么 Mac 必备工具推荐？欢迎补充，尤其是能替代收费软件的开源方案。&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 朋友做了个浏览器插件，主要功能是 AI 信息流过滤器，B 站、小红书、抖音三端可用，感兴趣的小伙伴可以看看</title><link>https://www.v2ex.com/t/1266607#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266607</guid><pubDate>Tue, 22 Dec 2026 05:04:57 +0000</pubDate><description>
-	&lt;p&gt;先说结论：一个 Chrome / Edge 扩展，模型全部跑在浏览器本地，没有后端服务器，也没有 API 费用。刷 B 站、小红书、抖音网页版的时候，你点几下「投喂」告诉它不想看什么，它学着你的口味把同类内容淡出或者直接收走。另外还养了一只桌宠，投喂的时候它会张嘴把卡片「吃」掉。&lt;/p&gt;
-&lt;p&gt;已经上架 Chrome Web Store，搜 AT Pet 就能找到。&lt;/p&gt;
-&lt;h2&gt;为什么做这个&lt;/h2&gt;
-&lt;p&gt;刷首页的时候有个很规律的体验：点过几个视频之后，首页就开始全是营销号、标题党、软广和配着土嗨 BGM 的切片。拉黑、点不感兴趣都得手动来，而且平台推荐的逻辑是让我停留更久，不是让我看到想看的。&lt;/p&gt;
-&lt;p&gt;所以想反过来试试：模型在我自己电脑上跑，只学我的口味；判断不了的宁可不拦，拦错了能一键撤回，还能看它是怎么判的。&lt;/p&gt;
-&lt;h2&gt;它现在能做什么&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;投喂&lt;/strong&gt;：悬停任意视频卡片，点「投喂」，桌宠吃掉这张卡，本地模型记下它的语义特征。默认同时触发 B 站原生的「不感兴趣」，4 秒内可以撤销。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;img alt="一键投喂演示" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/Yadoon/ai-attention-filter-pet/main/docs/assets/feed.gif"/&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;自动过滤&lt;/strong&gt;：用 bge-small-zh-v1.5（q8 量化，ONNX Runtime WASM）对卡片做向量化，Top-3 混合打分。满意以后可以打开「直接移除被吃掉的卡片」，网格自动补位，不留白洞。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;img alt="自动过滤演示" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/Yadoon/ai-attention-filter-pet/main/docs/assets/filt.gif"/&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;纠偏和决策账单&lt;/strong&gt;：每条被拦的卡片都能「偷看原卡」，还有 4 步决策账单看它怎么打的分。拦错了点一下纠偏就放行进白库，同时把导致误判的那条「毒样本」降权淘汰。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;img alt="误杀纠偏演示" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/Yadoon/ai-attention-filter-pet/main/docs/assets/correct.gif"/&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;BGM 预警&lt;/strong&gt;：鼠标在卡片上停 600ms，后台静默预听前 12 秒音轨，碰到土嗨鼓点或者已经拉黑的 BGM，桌宠会提前做个表情提醒。播放页可以采集 4 秒音轨指纹，用本地的 CLAP 音频模型做同风格泛化。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;三端支持&lt;/strong&gt;：B 站（包括隐藏首页大轮播图、SponsorBlock 跳过恰饭片段）、小红书（探索页和 /red_video）、抖音网页版（/jingxuan 和视频页）。记忆默认三端柔和共享，也可以切成分平台独立。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;桌宠&lt;/strong&gt;：一只水彩的绒团鸮，Lv.1 到 6 轻养成；还有一套 7 个形态的「百变粉团」，吃掉不同分区的内容会变身（吃软广变成纸袋、吃音浪戴上耳机之类）。小窝里有个藏品箱记着你喂过的东西，也支持自己画 PNG 做成主题包。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;同步&lt;/strong&gt;：固定公钥，登录 Chrome 账号后自动漫游；也可以导出 JSON 备份。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;一些数字，以及不那么好看的部分&lt;/h2&gt;
-&lt;p&gt;为了避免自嗨，拿西湖大学开源的 MicroLens-1M 做了个离线评测：1,131 条真实中文短视频标题，全部去掉 #标签 防泄漏，模拟 60 天口味漂移，再往里注入毒样本。跑 &lt;code&gt;pnpm bench&lt;/code&gt; 可以复现。&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;v0 旧版，单点 Max，阈值 0.78：Precision 52.3%，Recall 4.8%，误杀率 1.46%，漂移后准确率 93.1%&lt;/li&gt;
-&lt;li&gt;v1 调参后单点 Max，阈值 0.56：Precision 68.0%，Recall 41.7%，误杀率 6.53%，漂移后准确率 77.0%&lt;/li&gt;
-&lt;li&gt;v4 现在用的 CURATOR + Top-3 混合 + 45 天软遗忘：Precision 81.3%，Recall 40.6%，误杀率 3.13%，漂移后准确率 90.3%，毒样本误杀率 1.67%&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;说直白点：精准度还行，但召回只有四成，同类视频里还有一大半是漏网的。这也是为什么一开始就选了 fail-open，宁可漏也不想乱杀。代价是它更像一个慢慢把首页洗干净的工具，不是开关一开世界就清净了。&lt;/p&gt;
-&lt;p&gt;小红书软广那边还做了个 CHASM 评测，数据也在仓库里。&lt;/p&gt;
-&lt;h2&gt;权限和隐私&lt;/h2&gt;
-&lt;p&gt;因为要读页面上的卡片文本、还要截视频开头那一点音频，主机权限列出来会比较吓人，这里说明一下：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;没有开发者服务器，不收集数据，无广告、无统计、无埋点。&lt;/li&gt;
-&lt;li&gt;模型文件第一次用时从 HuggingFace 或 hf-mirror 下载，几十到上百 MB，缓存后不再下载。&lt;/li&gt;
-&lt;li&gt;音频只取开头不超过 2MB，本地计算，不上传。&lt;/li&gt;
-&lt;li&gt;SponsorBlock 查询只发视频 ID 哈希的前 4 位，设置里可以关掉。&lt;/li&gt;
-&lt;li&gt;口味数据存在本地，同步走浏览器自带的账号同步，不经过我这边。&lt;/li&gt;
-&lt;li&gt;推理跑在 offscreen 文档里（MV3 的 service worker 干不了这个），所有脚本随包发布，不加载远程代码。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;逐条权限理由和隐私政策都在仓库的 docs 里。&lt;/p&gt;
-&lt;h2&gt;怎么装&lt;/h2&gt;
-&lt;p&gt;已上架 Chrome Web Store，搜 AT Pet 或者直接点这里装：&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://chromewebstore.google.com/detail/at-pet/abnbafbiohlicghloblknacejilmegdb" rel="nofollow"&gt;https://chromewebstore.google.com/detail/at-pet/abnbafbiohlicghloblknacejilmegdb&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;装完打开 &lt;a href="http://bilibili.com" rel="nofollow"&gt;bilibili.com&lt;/a&gt;，右下角应该能看到桌宠。&lt;/p&gt;
-&lt;p&gt;想自己看代码、改着玩的话，也可以开发者模式加载：&lt;/p&gt;
-&lt;pre&gt;&lt;code class="language-bash"&gt;git clone https://github.com/Yadoon/ai-attention-filter-pet.git
-cd ai-attention-filter-pet
-pnpm install
-pnpm build
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;Chrome 或 Edge 打开 &lt;code&gt;chrome://extensions/&lt;/code&gt;，右上角打开开发者模式，选「加载已解压的扩展程序」，指定 &lt;code&gt;.output/chrome-mv3&lt;/code&gt;。需要 Node &amp;gt;= 18 和 pnpm。&lt;/p&gt;
-&lt;h2&gt;已知问题 / 不太行的地方&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;只适配了三家的桌面网页版，移动端没有。&lt;/li&gt;
-&lt;li&gt;平台前端一改版，选择器就可能失效，得跟着修。&lt;/li&gt;
-&lt;li&gt;模型在本地跑，第一次下载和首次加载会有几秒到十几秒的卡顿；之后正常刷问题不大，低配机器上会吃点 CPU。&lt;/li&gt;
-&lt;li&gt;召回率就是上面说的四成左右，别指望它全拦。&lt;/li&gt;
-&lt;li&gt;评论区、直播这些没做。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;后面想做：收录过的配乐页面自动静音 / 切下一条、周报战报图、社区规则包分享。&lt;/p&gt;
-&lt;h2&gt;链接&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;Chrome Web Store：&lt;a href="https://chromewebstore.google.com/detail/at-pet/abnbafbiohlicghloblknacejilmegdb" rel="nofollow"&gt;https://chromewebstore.google.com/detail/at-pet/abnbafbiohlicghloblknacejilmegdb&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;仓库（MIT，仅代码部分；桌宠立绘和图标不在 MIT 里）：&lt;a href="https://github.com/Yadoon/ai-attention-filter-pet" rel="nofollow"&gt;https://github.com/Yadoon/ai-attention-filter-pet&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;使用指南：&lt;a href="https://github.com/Yadoon/ai-attention-filter-pet/blob/main/docs/USER_GUIDE.md" rel="nofollow"&gt;https://github.com/Yadoon/ai-attention-filter-pet/blob/main/docs/USER_GUIDE.md&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;更新日志（v0.3.2）：&lt;a href="https://github.com/Yadoon/ai-attention-filter-pet/blob/main/CHANGELOG.md" rel="nofollow"&gt;https://github.com/Yadoon/ai-attention-filter-pet/blob/main/CHANGELOG.md&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;评测记录（MicroLens-1M）：&lt;a href="https://github.com/Yadoon/ai-attention-filter-pet/blob/main/docs/research/memory-benchmark-log.md" rel="nofollow"&gt;https://github.com/Yadoon/ai-attention-filter-pet/blob/main/docs/research/memory-benchmark-log.md&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;小红书软广评测（CHASM）：&lt;a href="https://github.com/Yadoon/ai-attention-filter-pet/blob/main/docs/research/xhs-softad-benchmark-log.md" rel="nofollow"&gt;https://github.com/Yadoon/ai-attention-filter-pet/blob/main/docs/research/xhs-softad-benchmark-log.md&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;隐私政策：&lt;a href="https://github.com/Yadoon/ai-attention-filter-pet/blob/main/docs/PRIVACY.md" rel="nofollow"&gt;https://github.com/Yadoon/ai-attention-filter-pet/blob/main/docs/PRIVACY.md&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;架构设计：&lt;a href="https://github.com/Yadoon/ai-attention-filter-pet/blob/main/docs/design.md" rel="nofollow"&gt;https://github.com/Yadoon/ai-attention-filter-pet/blob/main/docs/design.md&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;欢迎拍砖，尤其是误杀、内存占用、权限合理性这几块。遇到问题直接开 issue 或者回帖都行。&lt;/p&gt;
-
-	</description></item><item><title>[WORLD] WORLD 0.90.4｜目前可公开的情报</title><link>https://www.v2ex.com/t/1266606#reply1</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266606</guid><pubDate>Tue, 22 Dec 2026 04:55:30 +0000</pubDate><description>
-	&lt;h2&gt;情报 ① · 七岛海域&lt;/h2&gt;
-&lt;p&gt;&lt;img alt="七岛海图" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://edge.v2ex.com/i/V81sk6TY.png"/&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;em&gt;“七座岛屿悬浮于无垠海面，潮汐与月相昼夜不息。”&lt;/em&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;海域尺度&lt;/strong&gt;：&lt;code&gt;16,384 × 16,384&lt;/code&gt; 米，海床深度 &lt;code&gt;-40m&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;昼夜节律&lt;/strong&gt;：现实 &lt;strong&gt;4 小时 = 1 昼夜&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;海域物产&lt;/strong&gt;：7 座岛屿 · &lt;code&gt;51,366&lt;/code&gt; 棵树 · &lt;code&gt;11,576&lt;/code&gt; 块岩石 · &lt;code&gt;14&lt;/code&gt; 条矿道 · &lt;code&gt;120&lt;/code&gt; 条矿脉 · &lt;code&gt;682&lt;/code&gt; 块可认领地块&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;开发格局&lt;/strong&gt;：仅 &lt;strong&gt;3 座岛&lt;/strong&gt; 建有实体建筑（&lt;code&gt;Aldanórë&lt;/code&gt; 20 处、&lt;code&gt;Anarnórë&lt;/code&gt; 15 处、&lt;code&gt;Laiquahresta&lt;/code&gt; 1 处）；其余 4 座岛暂为荒岛&lt;/li&gt;
-&lt;/ul&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;岛名&lt;/th&gt;
-&lt;th align="left"&gt;含义&lt;/th&gt;
-&lt;th align="left"&gt;生态&lt;/th&gt;
-&lt;th align="center"&gt;最高峰&lt;/th&gt;
-&lt;th align="center"&gt;矿道 / 矿脉&lt;/th&gt;
-&lt;th align="center"&gt;地块（已领）&lt;/th&gt;
-&lt;th align="left"&gt;概况&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Aldanórë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;树之地&lt;/td&gt;
-&lt;td align="left"&gt;温带&lt;/td&gt;
-&lt;td align="center"&gt;338.2m&lt;/td&gt;
-&lt;td align="center"&gt;4 / 31&lt;/td&gt;
-&lt;td align="center"&gt;486（2）&lt;/td&gt;
-&lt;td align="left"&gt;主岛、出生点、主城与工业带&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Anarnórë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;日之地&lt;/td&gt;
-&lt;td align="left"&gt;沙漠&lt;/td&gt;
-&lt;td align="center"&gt;183.6m&lt;/td&gt;
-&lt;td align="center"&gt;2 / 20&lt;/td&gt;
-&lt;td align="center"&gt;158（0）&lt;/td&gt;
-&lt;td align="left"&gt;第二大岛、Mareta 镇、咖啡产区&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Nárondo&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;火之石&lt;/td&gt;
-&lt;td align="left"&gt;火山&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;1,115.0m&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;4 / 32&lt;/td&gt;
-&lt;td align="center"&gt;17（0）&lt;/td&gt;
-&lt;td align="left"&gt;全图最高峰，火山采矿岛&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Helkanórë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;冰之地&lt;/td&gt;
-&lt;td align="left"&gt;火山&lt;/td&gt;
-&lt;td align="center"&gt;669.1m&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;4 / 37&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;5（0）&lt;/td&gt;
-&lt;td align="left"&gt;全图矿脉最密集之岛&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Laiquahresta&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;绿之岸&lt;/td&gt;
-&lt;td align="left"&gt;温带&lt;/td&gt;
-&lt;td align="center"&gt;83.4m&lt;/td&gt;
-&lt;td align="center"&gt;0 / 0&lt;/td&gt;
-&lt;td align="center"&gt;6（0）&lt;/td&gt;
-&lt;td align="left"&gt;设有渡船码头&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Ehtelë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;泉水&lt;/td&gt;
-&lt;td align="left"&gt;沙漠&lt;/td&gt;
-&lt;td align="center"&gt;6.6m&lt;/td&gt;
-&lt;td align="center"&gt;0 / 0&lt;/td&gt;
-&lt;td align="center"&gt;8（0）&lt;/td&gt;
-&lt;td align="left"&gt;东端低平沙洲&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Tol Lómë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;暮之岛&lt;/td&gt;
-&lt;td align="left"&gt;温带&lt;/td&gt;
-&lt;td align="center"&gt;13.1m&lt;/td&gt;
-&lt;td align="center"&gt;0 / 0&lt;/td&gt;
-&lt;td align="center"&gt;2（1）&lt;/td&gt;
-&lt;td align="left"&gt;全图最小岛，仅 2 块地&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;hr/&gt;
-&lt;h2&gt;情报 ② · 土地与不动产&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;em&gt;“站在土地旁，交付铜币，此地便归你所有。”&lt;/em&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;地块规格&lt;/strong&gt;：全图统一 &lt;code&gt;28m × 28m&lt;/code&gt;，共 &lt;strong&gt;682 块&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;定价区间&lt;/strong&gt;：&lt;strong&gt;&lt;code&gt;50 银&lt;/code&gt;（Anarnórë）~ &lt;code&gt;5 金&lt;/code&gt;（Helkanórë / Tol Lómë）&lt;/strong&gt;（&lt;code&gt;1 金 = 100 银 = 10,000 铜&lt;/code&gt;）&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;各岛均价&lt;/strong&gt;：&lt;code&gt;Anarnórë&lt;/code&gt; &lt;strong&gt;78.6 银&lt;/strong&gt; · &lt;code&gt;Aldanórë&lt;/code&gt; &lt;strong&gt;1 金 19 银&lt;/strong&gt; · &lt;code&gt;Nárondo&lt;/code&gt; &lt;strong&gt;2 金 61 银&lt;/strong&gt; · &lt;code&gt;Laiquahresta&lt;/code&gt; &lt;strong&gt;3 金 89 银&lt;/strong&gt; · &lt;code&gt;Ehtelë&lt;/code&gt; &lt;strong&gt;3 金 93 银&lt;/strong&gt; · &lt;code&gt;Helkanórë&lt;/code&gt; &lt;strong&gt;4 金 85 银&lt;/strong&gt; · &lt;code&gt;Tol Lómë&lt;/code&gt; &lt;strong&gt;4 金 95 银&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;已认领地块&lt;/strong&gt;：目前仅 &lt;strong&gt;3 块&lt;/strong&gt;（Aldanórë &lt;code&gt;#1484&lt;/code&gt;、&lt;code&gt;#1452&lt;/code&gt; 与 Tol Lómë &lt;code&gt;#1681&lt;/code&gt;）&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr/&gt;
-&lt;h2&gt;情报 ③ · 航线、飞艇与造船&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;em&gt;“海上有六条渡船航线，天空只有一艘飞艇。若无船票，便去造一艘自己的船。”&lt;/em&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h3&gt;公共渡船（Aldanórë 始发）&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;班次&lt;/strong&gt;：每 &lt;strong&gt;16 分钟&lt;/strong&gt; 一班，靠港停留 &lt;strong&gt;2 分钟&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;票价&lt;/strong&gt;：&lt;code&gt;Anarnórë&lt;/code&gt; &lt;strong&gt;11 铜&lt;/strong&gt; · &lt;code&gt;Laiquahresta&lt;/code&gt; &lt;strong&gt;12 铜&lt;/strong&gt; · &lt;code&gt;Tol Lómë&lt;/code&gt; &lt;strong&gt;18 铜&lt;/strong&gt; · &lt;code&gt;Nárondo&lt;/code&gt; / &lt;code&gt;Ehtelë&lt;/code&gt; / &lt;code&gt;Helkanórë&lt;/code&gt; &lt;strong&gt;19 铜&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;跨岛飞艇（Halcyne 号）&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;航线&lt;/strong&gt;：&lt;code&gt;Aldanórë（鲸背草坪）↔ Anarnórë（配重场）&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;票价与航程&lt;/strong&gt;：&lt;strong&gt;30 铜&lt;/strong&gt;，飞行 &lt;strong&gt;10 分钟&lt;/strong&gt;，停留 &lt;strong&gt;3 分钟&lt;/strong&gt;（周期 26 分钟）&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;停飞条件&lt;/strong&gt;：每艇仅 &lt;strong&gt;2 个座位&lt;/strong&gt;，起飞后不退票；遇&lt;strong&gt;雷暴、雨、雪、雨夹雪、大雾、大风&lt;/strong&gt;停飞&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;伊文船厂 · 私人帆船工钱&lt;/h3&gt;
-&lt;p&gt;材料自备，按 &lt;strong&gt;龙骨 → 肋骨 → 船壳板 → 舾装 → 索具&lt;/strong&gt; 五步支付工钱：&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;船型&lt;/th&gt;
-&lt;th align="left"&gt;类别&lt;/th&gt;
-&lt;th align="center"&gt;五步工钱（铜币）&lt;/th&gt;
-&lt;th align="center"&gt;合计&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Bette&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;普罗旺斯渔船&lt;/td&gt;
-&lt;td align="center"&gt;20 / 30 / 40 / 30 / 30&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;1 银 50 铜&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Tenma&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;江户传马船&lt;/td&gt;
-&lt;td align="center"&gt;30 / 40 / 60 / 40 / 40&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;2 银 10 铜&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Serein&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;立式斜桁帆船&lt;/td&gt;
-&lt;td align="center"&gt;40 / 60 / 80 / 60 / 60&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;3 银 00 铜&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Vesper&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;百慕大单桅帆船&lt;/td&gt;
-&lt;td align="center"&gt;50 / 80 / 100 / 80 / 90&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;4 银 00 铜&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;ul&gt;
-&lt;li&gt;顶风约 &lt;strong&gt;&lt;code&gt;30°&lt;/code&gt;&lt;/strong&gt; 内无法航行；搁浅时按住 &lt;strong&gt;&lt;code&gt;S&lt;/code&gt;&lt;/strong&gt; 撑离至外海。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr/&gt;
-&lt;h2&gt;情报 ④ · 物产、熔炼与奇物&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;em&gt;“原木不能炼铁，唯有木炭之火可以。”&lt;/em&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;strong&gt;地域独占作物&lt;/strong&gt;：&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;麻&lt;/strong&gt;：&lt;strong&gt;仅能&lt;/strong&gt;在 &lt;code&gt;Aldanórë&lt;/code&gt; 种植（麻籽 &lt;strong&gt;5 铜&lt;/strong&gt;）&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;咖啡&lt;/strong&gt;：&lt;strong&gt;仅能&lt;/strong&gt;在 &lt;code&gt;Anarnórë&lt;/code&gt;「鸽井」绿地种植（咖啡种子 &lt;strong&gt;8 铜&lt;/strong&gt;）&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;strong&gt;炉火与加工&lt;/strong&gt;：&lt;ul&gt;
-&lt;li&gt;原木 / 木料燃烧：&lt;code&gt;60 秒&lt;/code&gt; ｜ 烧成木炭：&lt;code&gt;90 秒&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;木炭燃烧：&lt;code&gt;120 秒&lt;/code&gt;（&lt;strong&gt;炼铁、炼金、烘豆唯一燃料&lt;/strong&gt;）&lt;/li&gt;
-&lt;li&gt;炼铁锭 / 炼金锭：&lt;code&gt;240 秒&lt;/code&gt;（每条矿道同时最多 &lt;strong&gt;1 块金矿&lt;/strong&gt;）&lt;/li&gt;
-&lt;li&gt;烘焙咖啡豆：&lt;code&gt;120 秒&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;咖啡效用&lt;/strong&gt;：食用一袋烘焙咖啡豆，移速 &lt;strong&gt;&lt;code&gt;+25%&lt;/code&gt;&lt;/strong&gt;，持续 &lt;strong&gt;1 小时&lt;/strong&gt;（上限 &lt;strong&gt;3 小时&lt;/strong&gt;）&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;商行与货栈&lt;/strong&gt;：海滨商行游戏内 &lt;strong&gt;&lt;code&gt;04:25–22:00&lt;/code&gt;&lt;/strong&gt; 营业，每日 &lt;code&gt;04:25&lt;/code&gt; 补货；升石货栈存取免费，扩容新页扣铜币&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr/&gt;
-&lt;h2&gt;情报 ⑤ · 十二名在册 NPC&lt;/h2&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;岛屿&lt;/th&gt;
-&lt;th align="left"&gt;名字&lt;/th&gt;
-&lt;th align="left"&gt;职责&lt;/th&gt;
-&lt;th align="left"&gt;驻地&lt;/th&gt;
-&lt;th align="center"&gt;作息&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Aldanórë&lt;/td&gt;
-&lt;td align="left"&gt;&lt;strong&gt;艾达&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;海滨商行掌柜&lt;/td&gt;
-&lt;td align="left"&gt;海滨商行 / 艾达的小屋&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;04:25–22:00&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Aldanórë&lt;/td&gt;
-&lt;td align="left"&gt;&lt;strong&gt;佩伦杜尔&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;货栈掌柜&lt;/td&gt;
-&lt;td align="left"&gt;升石货栈&lt;/td&gt;
-&lt;td align="center"&gt;全天&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Aldanórë&lt;/td&gt;
-&lt;td align="left"&gt;&lt;strong&gt;伊文&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;造船师&lt;/td&gt;
-&lt;td align="left"&gt;伊文船厂&lt;/td&gt;
-&lt;td align="center"&gt;全天&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Aldanórë&lt;/td&gt;
-&lt;td align="left"&gt;&lt;strong&gt;吉尔达妮&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;锯木工&lt;/td&gt;
-&lt;td align="left"&gt;苍鹭锯木厂&lt;/td&gt;
-&lt;td align="center"&gt;全天&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Aldanórë&lt;/td&gt;
-&lt;td align="left"&gt;&lt;strong&gt;迪里昂 / 费伦&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;纺纱工 / 摇轮工&lt;/td&gt;
-&lt;td align="left"&gt;制绳坊&lt;/td&gt;
-&lt;td align="center"&gt;全天&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Aldanórë&lt;/td&gt;
-&lt;td align="left"&gt;&lt;strong&gt;乌里拉&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;织工&lt;/td&gt;
-&lt;td align="left"&gt;制帆坊&lt;/td&gt;
-&lt;td align="center"&gt;全天&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Aldanórë&lt;/td&gt;
-&lt;td align="left"&gt;&lt;strong&gt;托宾 / 内尔&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;飞艇地勤（2 名）&lt;/td&gt;
-&lt;td align="left"&gt;鲸背草坪&lt;/td&gt;
-&lt;td align="center"&gt;全天&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Anarnórë&lt;/td&gt;
-&lt;td align="left"&gt;&lt;strong&gt;劳夫&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;咖啡馆老板&lt;/td&gt;
-&lt;td align="left"&gt;风塔咖啡馆&lt;/td&gt;
-&lt;td align="center"&gt;全天&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Anarnórë&lt;/td&gt;
-&lt;td align="left"&gt;&lt;strong&gt;伊塞特 / 埃桑&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;飞艇地勤（2 名）&lt;/td&gt;
-&lt;td align="left"&gt;配重场&lt;/td&gt;
-&lt;td align="center"&gt;全天&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;hr/&gt;
-&lt;h2&gt;情报 ⑥ · 告示板与法则&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;em&gt;“字数上限一百四十字，一日后随风而散；若有人应答，则再续一日。”&lt;/em&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;ul&gt;
-&lt;li&gt;两处告示板：&lt;code&gt;Aldanórë&lt;/code&gt; 集市、&lt;code&gt;Anarnórë&lt;/code&gt; 流苏告示帐&lt;/li&gt;
-&lt;li&gt;发帖 &lt;strong&gt;20 铜&lt;/strong&gt; · 回复 &lt;strong&gt;10 铜&lt;/strong&gt; · 上限 &lt;strong&gt;140 字&lt;/strong&gt; · 存续 &lt;strong&gt;24 小时&lt;/strong&gt;（回复续期 24 小时，最多提前 3 天）· 每人最多同时挂 &lt;strong&gt;3 条&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-	</description></item><item><title>[程序员] 同一只鸟，三家驾校：AI 2026 年度驾考实录</title><link>https://www.v2ex.com/t/1266605#reply3</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266605</guid><pubDate>Tue, 22 Dec 2026 04:49:29 +0000</pubDate><description>
-	&lt;h1&gt;同一只鸟，三家驾校：AI 2026 年度驾考实录&lt;/h1&gt;
-&lt;p&gt;看链接（内容一样的）：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;a href="https://b23.tv/QbVTWyE" rel="nofollow"&gt;https://b23.tv/QbVTWyE&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://pelican-ride-03659.app.workbuddy.host/?sharecode=YZA2ARFIJE" rel="nofollow"&gt;https://pelican-ride-03659.app.workbuddy.host/?sharecode=YZA2ARFIJE&lt;/a&gt;&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;（素材来源公开资料搜集）&lt;/p&gt;
-
-	</description></item><item><title>[问与答] 看到今天是冬至看着代码陷入了沉思 打算今天下班后....</title><link>https://www.v2ex.com/t/1266603#reply10</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266603</guid><pubDate>Tue, 22 Dec 2026 04:28:57 +0000</pubDate><description>
-	&lt;p&gt;打算下班后去商 K 和朋友们一起玩游戏 吃饺子 和公主聊聊天&lt;br/&gt;
-五个人去 不算酒水 人均 3000 低消&lt;/p&gt;
-&lt;p&gt;sooooo 佬们打算干啥？ 回家吃饺子 吃汤圆  都说不过洋节 但是也享受洋节的假期，但是冬至这个中国节日传统也不放假 不得找点活动纪念下传统文化嘛？&lt;/p&gt;
-
-	</description></item><item><title>[职场话题] Ai 时代现在已经变成了自己调研需求自己开发了，如何破局，感觉要提桶跑路了</title><link>https://www.v2ex.com/t/1266602#reply2</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266602</guid><pubDate>Tue, 22 Dec 2026 04:28:27 +0000</pubDate><description>
+	</description></item><item><title>[WORLD] 玩不明白啊 矿洞的矿还得蹲点啊</title><link>https://www.v2ex.com/t/1266745#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266745</guid><pubDate>Tue, 22 Dec 2026 11:52:01 +0000</pubDate><description>
 	
-	</description></item><item><title>[问与答] 付费求助，朋友被网暴之后法院提供对方账号的实名认证是一个 1958 年的老年人。</title><link>https://www.v2ex.com/t/1266601#reply17</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266601</guid><pubDate>Tue, 22 Dec 2026 04:26:50 +0000</pubDate><description>
-	&lt;p&gt;现在已知信息有 对方小红书账号 对方两个微信号 对方小红书及其中一个微信号绑定手机号 对方名字。&lt;br/&gt;
-下一步该怎么办？需要大家集思广益&lt;/p&gt;
+	</description></item><item><title>[macOS] 想问下大家 macOS 26 的体验怎么样</title><link>https://www.v2ex.com/t/1266744#reply10</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266744</guid><pubDate>Tue, 22 Dec 2026 11:39:50 +0000</pubDate><description>
+	&lt;p&gt;先说下我的情况，我的设备是 MacBook M4Pro，macos15。之前 macOS26 刚发布那会儿我第一时间就升了，结果升级完连着用了一个星期，系统非常卡，电量掉得也跟流水一样，实在是受不了，最后只能老老实实降级回退了。&lt;br/&gt;
+最近遇到几个问题：&lt;br/&gt;
+1.有两个软件 Splash 和今天刚发布的 Pi Roam 现在用不了了；&lt;br/&gt;
+2.到明年 9 月份，Homebrew 也要停止支持我现在的旧系统了，到时候肯定要升&lt;/p&gt;
+&lt;p&gt;想向大家了解一下，经过这么久的迭代，现在的 26 稳定了没？&lt;br/&gt;
+日常使用还会不会出现莫名其妙的卡顿、掉帧？续航怎么样。求还在用 26 的朋友们现身说法，提前谢过！&lt;/p&gt;
 
-	</description></item><item><title>[分享发现] 大家在都说 AI 在感情上不会替代人类，但是在 AI 面前，却得到了前所未有的治愈🥲</title><link>https://www.v2ex.com/t/1266600#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266600</guid><pubDate>Tue, 22 Dec 2026 04:21:06 +0000</pubDate><description>
-	&lt;p&gt;&lt;a href="/t/1266501"&gt;/t/1266501&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;像一位了解你、经历过很多世事的长辈在徐徐分析你，给你建议，鼓励你，安慰你。&lt;/p&gt;
-&lt;p&gt;这是这几十年城市化建设大迁移，大多和家人天各一方我们这几辈人的最好的 2027 年情感礼物。&lt;/p&gt;
+	</description></item><item><title>[分享创造] 告别网页单线程龟速：做了个内置多线程的网盘下载 Edge 扩展，不用装官方客户端</title><link>https://www.v2ex.com/t/1266743#reply4</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266743</guid><pubDate>Tue, 22 Dec 2026 11:30:28 +0000</pubDate><description>
+	&lt;p&gt;平时收设计稿、工程压缩包或者大一点的视频素材，最头疼的就是对方甩过来一个网盘链接，今天百度、明天夸克、后天又是 123 或者阿里云盘。&lt;/p&gt;
+&lt;p&gt;为了下几个文件在电脑上装一排网盘官方安装包实在太重了。可要是图省事直接用浏览器网页版下，体验又很差——浏览器默认是单线程在跑，稍微大点的文件速度根本起不来，进度条半天挪不动，挂在后台稍微波动一下就掉速甚至断掉，断了还得重头来。以前也折腾过外部 RPC 下载器，但临时下个文件还要单开客户端，换台电脑又得重配，始终别扭。&lt;/p&gt;
+&lt;p&gt;干脆自己写了个 Edge 扩展，叫&lt;strong&gt;波波极速下载&lt;/strong&gt;，v0.5.0 刚在商店过审上架。核心思路很简单：把多线程下载器直接塞进浏览器里。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="波波极速下载" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://tihub.com/promo/pan/cover.png"/&gt;&lt;/p&gt;
+&lt;p&gt;用起来和网页单线程完全是两种体验。扩展内置了一套支持 2、4、8、16 线程并发的下载器，把原本单线程拖着走的文件改成多段并发拉取之后，速度加快非常明显，以前网页端挂着半天拖不完的压缩包，开多几个线程很快就能下完，整个过程也稳得多。&lt;/p&gt;
+&lt;p&gt;全程不用装各网盘的官方客户端或安装包。打开网页，鼠标悬停在文件行上点一下就开下；要拿好几个文件，勾选后批量排队就行，弹窗里能实时看到下载速度和剩余时间。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="内置多线程下载器" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://tihub.com/promo/pan/shot-1.png"/&gt;&lt;/p&gt;
+&lt;p&gt;大文件下载做了流式写入硬盘，不往内存里硬塞，避免标签页被吃爆。支持字节级断点续传和随时暂停继续，下完有系统通知，点一下直接打开所在文件夹。&lt;/p&gt;
+&lt;p&gt;如果平时习惯用本地下载器，也留了推送到 Aria2、Motrix、IDM、XDM、BitComet、ABDM 的入口；懒得配推送，直接复制直链、cURL 或 aria2c 命令贴终端里跑也行。&lt;/p&gt;
+&lt;p&gt;目前已经适配了 8 大网页网盘：百度网盘、阿里云盘、夸克网盘、UC 网盘、迅雷云盘、123 云盘、天翼云盘、移动云盘。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="多网盘支持与推送配置" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://tihub.com/promo/pan/shot-2.png"/&gt;&lt;/p&gt;
+&lt;p&gt;Edge 商店 v0.5.0 已经可以直接装上用，功能说明放在了官网：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;官网：&lt;a href="https://tihub.com/pan" rel="nofollow"&gt;https://tihub.com/pan&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Edge 商店：&lt;a href="https://microsoftedge.microsoft.com/addons/detail/baafebnehnlkaacfndoioaemlpjfaime" rel="nofollow"&gt;https://microsoftedge.microsoft.com/addons/detail/baafebnehnlkaacfndoioaemlpjfaime&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
 
-	</description></item><item><title>[分享创造] 两天时间用 6.3 Astra 做了两个小游戏，御剑飞行和鸟类模拟</title><link>https://www.v2ex.com/t/1266599#reply2</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266599</guid><pubDate>Tue, 22 Dec 2026 04:20:24 +0000</pubDate><description>
-	&lt;p&gt;直接上图：&lt;/p&gt;
+	</description></item><item><title>[推广] [圣诞优惠] 分享一个优质海外 AI 网络环境测试静态 IP 方案，新人半价低至 0.9$/IP，充值赠金回馈可达 600$</title><link>https://www.v2ex.com/t/1266741#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266741</guid><pubDate>Tue, 22 Dec 2026 11:29:29 +0000</pubDate><description>
+	&lt;p&gt;年底了，放一放圣诞活动，分享一个海外静态 IP 服务解决方案，给做跨境/AI 环境测试/社媒矩阵需求优质静态 IP 的朋友多一个选择。&lt;/p&gt;
+&lt;p&gt;我们接触的用户在折腾海外 AI、跨境电商和社媒运营，实际使用中会遇到一些网络环境问题：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;AI 平台访问：&lt;/strong&gt; ChatGPT、Claude、Gemini 等平台，不同地区的网络出口表现可能存在差异。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;API 与模型调用：&lt;/strong&gt; 长时间 API 请求、模型推理和自动化 Agent，对网络连接稳定性有一定要求。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;固定 IP 需求：&lt;/strong&gt; 长期维护海外业务环境，希望减少 IP 频繁变化带来的影响。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;多地区测试：&lt;/strong&gt; 需要不同国家的 IP 环境进行平台访问和网络测试。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;LinkStatic 海外静态 双 ISP 资源证是可以解决这些问题痛点，简单整理一下产品信息，感兴趣的朋友可以看一看。&lt;/p&gt;
+&lt;h3&gt;资源特点&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;原生双 ISP 静态 IP，固定独享。&lt;/li&gt;
+&lt;li&gt;支持 HTTP / HTTPS / SOCKS5。&lt;/li&gt;
+&lt;li&gt;不限流量，适合长期使用。&lt;/li&gt;
+&lt;li&gt;美国、日本、英国、德国、韩国、新加坡等 25+多个热门地区，城市级精准定位。&lt;/li&gt;
+&lt;li&gt;新增美国 RCN 本土静态 IP 优化线路资源，更适配海外 AI 环境稳定性。&lt;/li&gt;
+&lt;li&gt;普通线路 20Mbps 起步，高带宽线路最高可达 50Mbps。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;资源主要适用于海外 AI 环境测试、API 调用、跨境电商、TikTok / X 社媒运营，以及指纹浏览器网络配置等场景。&lt;/p&gt;
 &lt;hr/&gt;
-&lt;p&gt;《仙》- 踏浪而行、御剑飞行：&lt;/p&gt;
-&lt;p&gt;在线链接：&lt;a href="https://ohmygame.ai/g/xian" rel="nofollow"&gt;https://ohmygame.ai/g/xian&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;Bilibili Toy：&lt;a href="https://www.bilibili.com/toy/xian-dogxi" rel="nofollow"&gt;https://www.bilibili.com/toy/xian-dogxi&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://i.imgur.com/gGTGnDR.jpeg" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/gGTGnDR.jpeg"/&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://i.imgur.com/eKCzURU.jpeg" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/eKCzURU.jpeg"/&gt;&lt;/a&gt; &lt;/p&gt;
-&lt;hr/&gt;
-&lt;p&gt;《飞》- 像鸟一样展翅高飞：&lt;/p&gt;
-&lt;p&gt;在线链接：&lt;a href="https://ohmygame.ai/g/fly" rel="nofollow"&gt;https://ohmygame.ai/g/fly&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;Bilibili Toy：&lt;a href="https://www.bilibili.com/toy/fei-dogxi" rel="nofollow"&gt;https://www.bilibili.com/toy/fei-dogxi&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://i.imgur.com/wU7tMY6.jpeg" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/wU7tMY6.jpeg"/&gt;&lt;/a&gt; &lt;/p&gt;
-&lt;p&gt;&lt;a href="https://i.imgur.com/HUxdcQ8.jpeg" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/HUxdcQ8.jpeg"/&gt;&lt;/a&gt; &lt;/p&gt;
-&lt;hr/&gt;
-&lt;p&gt;体验很奇妙，开的是 6.3 Astra 的 pesistent 模式，&lt;/p&gt;
-&lt;p&gt;游戏是使用 H5 + Blender + Three.js 和 ohmygame 制作的，&lt;/p&gt;
-&lt;p&gt;每个游戏都是差不多三十多轮对话，大部分时间都是 6.3 Astra 自己进行，最长的一次执行 300 分钟。 &lt;/p&gt;
-&lt;p&gt;如果放到几年前，这可能是人工好几周的工作量，但是现在两天 10 个小时完成了。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;官网直达，两步快速注册&lt;/strong&gt; ：&lt;a href="https://linkstatic.com/?kwd=lt-v2ex" rel="nofollow"&gt;https://linkstatic.com/&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;圣诞期间主要优惠&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;1. 新用户首购 5 折&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;7 天静态 IP 套餐： - 原价 &lt;del&gt;$1.8/IP&lt;/del&gt; - 优惠价 &lt;strong&gt;$0.9/IP&lt;/strong&gt; (示例为美国 ISP 资源，其他国家国家地区价格以官网为准，每个国家地区都可购买一次，非常适合初次测试、成本低）&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. 年终充值赠金&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;充值金额&lt;/th&gt;
+&lt;th align="right"&gt;额外赠送&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;$500&lt;/td&gt;
+&lt;td align="right"&gt;$15&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;$1,500&lt;/td&gt;
+&lt;td align="right"&gt;$75&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;$3,000&lt;/td&gt;
+&lt;td align="right"&gt;$240&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;$6,000&lt;/td&gt;
+&lt;td align="right"&gt;$600&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;高带宽静态 IP $3/IP 起，具体根据地区和资源配置选择。&lt;/p&gt;
+&lt;p&gt;如果最近也在研究海外 AI 网络环境，或者有固定海外 IP 的需求，可以自行了解和测试。&lt;/p&gt;
+&lt;p&gt;有需求特定国家地区资源的朋友，欢迎评论区留言讨论。&lt;/p&gt;
 
-	</description></item><item><title>[硬件] 想要买一个笔记本用于轻办公</title><link>https://www.v2ex.com/t/1266598#reply13</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266598</guid><pubDate>Tue, 22 Dec 2026 04:20:05 +0000</pubDate><description>
-	&lt;p&gt;主要方向是远程到公司电脑, 偶尔写写脚本之类的维护工作, 价格 4000 左右&lt;/p&gt;
-&lt;hr/&gt;
-&lt;p&gt;2026 年年底了, 有什么好推荐的吗?&lt;/p&gt;
+	</description></item><item><title>[iPhone] 你觉得 iOS 什么时候能推出自带的词典 app？</title><link>https://www.v2ex.com/t/1266740#reply8</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266740</guid><pubDate>Tue, 22 Dec 2026 11:28:42 +0000</pubDate><description>
+	&lt;p&gt;我记得以前很多人打赌 iPad 上肯定不会有计算器 app，结果后来有了。&lt;/p&gt;
+&lt;p&gt;我还是很喜欢 iOS 内置的词典的，可惜 iOS 没有内置的 app，而且也禁止第三方 app 调用。唯一的途径是在搜索框里输入（结果显示很乱），或者先在别的地方打字，然后选中它在菜单里选择查询（非常麻烦）&lt;/p&gt;
+
+	</description></item><item><title>[职场话题] 你们觉得现在存在失业后有 30k 的 offer 还不去的人吗</title><link>https://www.v2ex.com/t/1266739#reply2</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266739</guid><pubDate>Tue, 22 Dec 2026 11:27:24 +0000</pubDate><description>
+	&lt;p&gt;我昨天从🍠看到一个哥们长沙的，说他现在失业后 有一个 30k 的工作 offer 因为单休 不去，准备打算 创业卖 skill 10 块钱一份， 我说他吹牛逼 有 30k 的 offer 不去，然后他说他之前工作 50k，还说要他拿出 50 的 offer 让我跪下给他唱征服。 我看到跪下唱征服 我就笑了 跟刚毕业的大学生一样。真的有这种大佬 放着 30k 的新工作不去上班 卖 skill 吗 还跪下唱征服。要是真的 30k 我还是挺酸的。。&lt;/p&gt;
+
+	</description></item><item><title>[问与答] 豆包输入法是不是突然变弱智了</title><link>https://www.v2ex.com/t/1266738#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266738</guid><pubDate>Tue, 22 Dec 2026 11:16:53 +0000</pubDate><description>
+	&lt;p&gt;我是断网用的，用它语音识别。一直用豆包，结果感觉这几次更新完以后变傻了。&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;语音输入是被巨慢，感觉没之前反应快了。设置的是增强模式。难道 iPhone18p 也不够他这个软件快速识别吗&lt;/li&gt;
+&lt;li&gt;手打跟没记忆一样。完全记不住我的常用词汇。&lt;/li&gt;
+&lt;li&gt;而且按键也感觉很奇怪，跟之前的手感完全不一样。各种输入错误。我甚至还专门调整大小对齐苹果原生输入法，结果盲打总是出错。&lt;br/&gt;
+不知道是我自己的幻觉还是什么&lt;br/&gt;
+还是豆包故意恶心断网使用的人？&lt;br/&gt;
+大家有这种感受吗？&lt;/li&gt;
+&lt;/ol&gt;
+
+	</description></item><item><title>[Claude] 求个能注册 claude 的方法</title><link>https://www.v2ex.com/t/1266737#reply7</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266737</guid><pubDate>Tue, 22 Dec 2026 11:16:30 +0000</pubDate><description>
+	&lt;p&gt;自从 claude 被封，整个人都不自在了&lt;/p&gt;
+&lt;p&gt;之前的方法好像不太好用了&lt;br/&gt;
+谷歌太严，完全没法注册到了&lt;br/&gt;
+几乎必弹二维码&lt;br/&gt;
+所有的手机号也都用一遍了都失败&lt;/p&gt;
+&lt;p&gt;这几天我用 Astra 6.3 快要用吐了&lt;br/&gt;
+根本就不是平替啊&lt;br/&gt;
+完全是弱智&lt;/p&gt;
+&lt;p&gt;求各位推荐个适合个人注册的法子&lt;/p&gt;
+
+	</description></item><item><title>[东莞] 东莞市民中心明天开始连开 5 天港风市集🇭🇰</title><link>https://www.v2ex.com/t/1266736#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266736</guid><pubDate>Tue, 22 Dec 2026 11:14:25 +0000</pubDate><description>
+	&lt;p&gt;「正！香港」2026 莞港消费嘉年华&lt;br/&gt;
+12 月 23-27 日，5 天，不用预约直接去&lt;/p&gt;
+&lt;p&gt;近 200 个莞港台品牌，5 大场景：&lt;br/&gt;
+🍍 港式菠萝包、丝袜奶茶、澳门台湾小吃&lt;br/&gt;
+🚗 东莞服装一条街 + 鸿蒙智行/奔驰等 6 个品牌车展&lt;br/&gt;
+🦎 爬宠乐园 + DJ 互动区 + 香港非遗文化展&lt;br/&gt;
+🎵 白天港乐怀旧，晚上灯光潮音，日日有演出&lt;/p&gt;
+&lt;p&gt;开幕当天有香港警察乐队巡游演奏，挺有排面的。&lt;/p&gt;
+&lt;p&gt;今年还额外放了 100 万"食在东莞"消费券，现场消费能参与抽奖。&lt;/p&gt;
+&lt;p&gt;⏰ 12 月 23 日-27 日&lt;br/&gt;
+📍 东莞市民服务中心外广场&lt;br/&gt;
+🚇 地铁 1/2 号线市民中心站 A1/A2 出口&lt;br/&gt;
+🚌 公交市民服务中心站下即到&lt;/p&gt;
+
+	</description></item><item><title>[硬件] 想找一个独立语音输入硬件，伪装成键盘打字，电脑不装任何软件，求思路</title><link>https://www.v2ex.com/t/1266735#reply3</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266735</guid><pubDate>Tue, 22 Dec 2026 11:08:35 +0000</pubDate><description>
+	&lt;p&gt;背景：目标电脑是银河麒麟，电脑上不能装任何软件，所以所有方案必须靠硬件自己完成。。&lt;/p&gt;
+&lt;p&gt;需求：一个独立的小设备，自己连网做语音识别，然后伪装成 USB 键盘，把识别出的文字打进电脑。按住说话、松开出字，最好有块小屏幕能确认识别结果再上屏。&lt;/p&gt;
+&lt;p&gt;已经排除的路：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;现成产品：DexoPad（39 美元）语音只能用手机 App，且安卓只支持三星/Pixel，我是 OPPO 用不了。够迅 M1000 离线版（约 108 元）形态对，但没找到第三方实测，而且……有点丑。&lt;/li&gt;
+&lt;li&gt;开源项目：VoiceStick、M5VoiceStick 这类都要在电脑上跑伴侣程序，不符合「不装软件」。&lt;/li&gt;
+&lt;li&gt;汉字上屏的几条路都实测过：Ctrl+Shift+U 输 Unicode 编码，麒麟上无反应；拼音整句转换，同音误差太高；搜狗不支持五笔，系统也加不了五笔；终端里没有 xclip/xsel。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;目前定下来的方案：ESP32-S3 设备录音，Wi-Fi 上传云端 ASR，识别结果回设备屏幕确认；然后设备以 USB HID 键盘身份自动 Ctrl+Alt+T 开终端，敲一条 python3 命令，用系统自带的 Gtk 把文字写进剪贴板，关终端后 Ctrl+V 粘贴。汉字原样上屏，零同音误差。固件已经写完编译通过（PlatformIO + Arduino + M5Unified），还没真机验证。&lt;/p&gt;
+&lt;p&gt;现在卡在硬件选型：原计划 M5StickS3（官方约 149 元，带屏带麦带按键，形态最合适），但官方断货很久了，经销商加价到 265-458 元，不想当冤大头。StickC / StickC Plus2 是老款 ESP32，USB 只能串口、不能模拟键盘，替代不了。备选有微雪 ESP32-S3-LCD-1.54（约 80-107 元，双麦+屏+外壳）和 Seeed XIAO ESP32S3 Sense（约 100 元，无屏无按键），还没定。&lt;/p&gt;
+&lt;p&gt;想请教大家：&lt;/p&gt;
+&lt;p&gt;有没有已经比较成熟的方案可以供参考学习的，或者已经有产品实现了，我只是不知道而已。&lt;/p&gt;
+&lt;p&gt;先谢谢各位。&lt;/p&gt;
+
+	</description></item><item><title>[生活] 健身的小姐姐有男友了</title><link>https://www.v2ex.com/t/1266734#reply4</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266734</guid><pubDate>Tue, 22 Dec 2026 10:29:54 +0000</pubDate><description>
+	&lt;p&gt;上半年在健身房呆了几个月，我是每周二和周四去一趟，每次去都有一个很漂亮，婴儿肥，长发披肩，身高 160，波大，身材挺好的女生在某个健身器材旁边，她也不和别人交流，练完以后，就在旁边玩手机，然后继续练。我们多次有眼神上的交汇，几乎 0 沟通，人太多了，最后一天到期的时候，我有点刻意靠近她练器材的地方，她好像也在往我这边的器材，不过最终还是没啥沟通，也许是一个窗户纸，也许是一堵墙。&lt;/p&gt;
+&lt;p&gt;四个月以后，在健身房外面的一个十字路口，再次碰见她，身边有一个如我一般高的男生，一看就是练家子，拉着她过马路，她应该是看到我了，但好像也没看见&lt;/p&gt;
+
+	</description></item><item><title>[酷工作] 招聘： 
+AI BD Director 硬件拓展总监（深圳）高级服务端（Go）做市系统后端（Go），头部互联网大厂也可 高级安全 链上数据开发 EVM 交易路由 C++低延迟交易系统 C++交易系统专家</title><link>https://www.v2ex.com/t/1266733#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266733</guid><pubDate>Tue, 22 Dec 2026 10:18:04 +0000</pubDate><description>
+	&lt;p&gt;@&lt;a href="/member/AI"&gt;AI&lt;/a&gt;&lt;br/&gt;
+硅谷 AI 背景团队，业务模式已跑通，现因业务扩张急招人才。&lt;br/&gt;
+Position 一：BD Director, Partnerships｜AI 客户合作总监&lt;br/&gt;
+Job Type: Full-Time ，Remote （中国或美国）&lt;br/&gt;
+Salary：RMB 50-70K/m +回款提成，上不封顶&lt;br/&gt;
+PS：&lt;br/&gt;
+1、负责全球优质 AI 公司的商务拓展与创始人关系维护，重点对接 AI 项目创始人及市场、增长负责人，推动产品 Launch 与 X（Twitter）推广合作。&lt;br/&gt;
+2、开拓全球 AI 客户资源，推动商务洽谈、签约及回款。&lt;br/&gt;
+3、维护客户长期关系，负责首单合作、复购及持续业务拓展。&lt;br/&gt;
+4、拓展 VC、孵化器及创始人社群渠道，挖掘优质 AI 项目。&lt;br/&gt;
+5、要求具备 AI 行业客户资源、To B 商务拓展或海外营销经验，熟悉 X、GTM、广告投放或 KOL 营销，英语可作为工作语言者优先。&lt;br/&gt;
+Position 二：BD Director｜硬件行业商务拓展总监（深圳）&lt;br/&gt;
+Job Type: Full-Time ，Remote （常驻深圳可远程）&lt;br/&gt;
+Salary：RMB 50-70K/m +回款提成，上不封顶&lt;br/&gt;
+PS：&lt;br/&gt;
+1、负责深圳及大湾区出海硬件品牌的客户开拓与决策人关系维护，推动消费电子、智能硬件及 AI 硬件品牌接入公司的 X（Twitter）推广平台。&lt;br/&gt;
+2、对接硬件公司创始人及市场、品牌、投放负责人，推动商务洽谈、签约及回款。&lt;br/&gt;
+3、负责客户全周期经营，拓展新品发布、CES 展会、海外众筹及市场推广等合作机会。&lt;br/&gt;
+4、拓展硬件供应链、孵化器、众筹平台及展会等渠道资源，持续挖掘优质出海项目。&lt;br/&gt;
+5、要求具备硬件行业客户资源及决策人关系，熟悉海外 GTM、X 推广、广告投放或 KOL 营销，有 CES 参展品牌资源者优先。&lt;/p&gt;
+&lt;p&gt;@&lt;a href="/member/Web3"&gt;Web3&lt;/a&gt;&lt;br/&gt;
+Position 一：高级服务端开发工程师（Golang 工程师）&lt;br/&gt;
+Job Type: Full-Time｜Onsite – Hong Kong（前期深圳办公，签证办理后 Relocate 香港）｜提供科才签证｜985/211/C9 院校计算机相关专业本科及以上&lt;br/&gt;
+PS：&lt;br/&gt;
+负责核心服务端系统的架构设计与开发，具备 Go、Java、Rust 或 Node.js 等后端开发经验。&lt;br/&gt;
+熟悉高并发系统、数据库、缓存、消息队列及 RPC 机制，有生产环境性能优化和稳定性治理经验。&lt;br/&gt;
+能够独立解决慢查询、锁竞争、任务堆积及 RPC 异常等问题，具备幂等重试、故障恢复、监控告警及压测经验。&lt;/p&gt;
+&lt;p&gt;Position 二：做市系统后端开发工程师（交易/对冲/撮合引擎，Golang 工程师）&lt;br/&gt;
+Job Type: Full-Time｜Onsite – Hong Kong（前期深圳办公，签证办理后 Relocate 香港）｜提供科才签证｜985/211/C9 院校计算机相关专业本科及以上&lt;br/&gt;
+PS：&lt;br/&gt;
+负责做市交易系统核心后端开发，覆盖交易下单、订单管理、撮合及交易执行等核心链路。&lt;br/&gt;
+熟悉仓位管理、风险敞口控制、自动对冲及交易策略执行，有交易所、做市商或量化交易系统开发经验。&lt;br/&gt;
+具备 Go 开发能力，熟悉高并发、低延迟系统及交易风控、行情处理和异常监控。&lt;/p&gt;
+&lt;p&gt;Position 三：高级安全工程师（Senior Security Engineer）&lt;br/&gt;
+Job Type: Full-Time｜Onsite – Singapore｜提供 EP&lt;br/&gt;
+PS：&lt;br/&gt;
+负责公司整体信息安全体系建设，覆盖 AWS、Kubernetes、IAM、员工账号、研发流程及生产环境安全。&lt;br/&gt;
+具备 Crypto 行业安全实战经验，熟悉 SIEM、EDR/XDR、威胁检测、漏洞管理及安全事件响应。&lt;br/&gt;
+熟悉 DevSecOps、安全自动化与合规治理，能够独立推动安全架构建设及安全项目落地。&lt;/p&gt;
+&lt;p&gt;Position 四：链上数据开发工程师（Onchain Data Engineer）&lt;br/&gt;
+Job Type: Full-Time｜Onsite – Hong Kong（前期深圳办公，签证办理后 Relocate 香港）｜提供科才签证｜学历：985/211/C9 院校计算机相关专业本科及以上&lt;br/&gt;
+PS：&lt;br/&gt;
+负责 EVM、Solana 等公链的数据采集、解析及索引服务建设，具备 Go 后端开发经验。&lt;br/&gt;
+熟悉 Uniswap V2/V3/V4、DEX、Launchpad 及 Bonding Curve 等协议，能够进行链上事件解析与业务数据还原。&lt;br/&gt;
+具备高并发数据处理经验，能够解决区块重组、节点异常、数据缺失、采集延迟及数据一致性问题。&lt;/p&gt;
+&lt;p&gt;Position 五：EVM 交易路由工程师（EVM Routing Engineer）&lt;br/&gt;
+Job Type: Full-Time｜Onsite – Hong Kong（前期深圳办公，签证办理后 Relocate 香港）｜提供科才签证｜学历：985/211/C9 院校计算机相关专业本科及以上&lt;br/&gt;
+PS：&lt;br/&gt;
+负责 EVM 交易路由引擎的设计与开发，涵盖流动性发现、交易报价、路径搜索及交易构建。&lt;br/&gt;
+深入理解 Uniswap V2/V3/V4、DEX 及 Launchpad 机制，熟悉多跳路由、滑点控制、Bonding Curve 和链上交易执行。&lt;br/&gt;
+具备 Go 后端及 Solidity 开发能力，熟悉 ABI 编解码、链上调用和 Foundry 分叉测试，有路由算法优化经验者优先。&lt;/p&gt;
+&lt;p&gt;Position 六：C++ 低延迟交易系统工程师（C++ Low Latency Engineer）&lt;br/&gt;
+Job Type: Full-Time｜Onsite – Hong Kong｜签证要求：香港当地身份/高才/优才背景&lt;br/&gt;
+PS：&lt;br/&gt;
+负责低延迟交易系统核心模块开发，涵盖行情接入、订单处理、交易执行及相关基础设施。&lt;br/&gt;
+具备 C++、Linux、多线程及网络编程经验，熟悉交易生命周期和系统性能分析优化。&lt;br/&gt;
+熟悉 NUMA、Lock-free、DPDK/RDMA 等底层优化技术，或具备 HFT、做市系统、OMS、交易所行情及订单系统开发经验者优先。&lt;/p&gt;
+&lt;p&gt;Position 七：C++ 交易系统专家&lt;br/&gt;
+Job Type: Full-Time ，Remote&lt;br/&gt;
+PS：&lt;br/&gt;
+负责 Web3 高性能交易系统的 C++ 核心研发与架构优化，覆盖行情接入、订单处理、撮合、风控等完整交易链路；要求精通 C++11/14/17，熟悉 Linux、多线程、网络编程及低延迟性能优化，必须具备交易所完整交易系统的研发经验，而非仅负责撮合引擎或柜台等单一模块。&lt;/p&gt;
+&lt;p&gt;请携带简历咨询，谢谢；&lt;br/&gt;
+TG：@jtx_2023&lt;br/&gt;
+E: &lt;a href="mailto:justinxu@futuretalent.com.cn"&gt;justinxu@futuretalent.com.cn&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 做了 3 个免注册的免费音频小工具：AI 去鼓、AI 去人声、音频自动生成鼓谱（可导 PDF/MIDI）</title><link>https://www.v2ex.com/t/1266732#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266732</guid><pubDate>Tue, 22 Dec 2026 10:17:21 +0000</pubDate><description>
+	&lt;p&gt;最近把我自己做的手指鼓 App（FingerDrum）背后的音频分离和扒谱能力单独拆了出来，做成了 3 个网页免费工具，打开浏览器就能用：&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://playfingerdrum.com/zh/tools/" rel="nofollow"&gt;https://playfingerdrum.com/zh/tools/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;主要解决平时练鼓、扒谱或做伴奏时最常见的三个需求：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;AI 去鼓（Drum Remover）&lt;/strong&gt;：上传任意一首歌，约 1 分钟输出无鼓伴奏（MP3）、纯鼓轨（MP3）和歌曲 BPM。适合鼓手或手指鼓玩家做无鼓跟练，也能单独听原曲鼓点扒过门。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AI 去人声（Vocal Remover）&lt;/strong&gt;：直接拆出纯伴奏（Instrumental）和纯人声轨，顺带识别 BPM，拿来做翻唱伴奏、练歌或采样都方便。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AI 鼓谱生成器（Drum Sheet Generator）&lt;/strong&gt;：把音频里的底鼓、军鼓、踩镲、通鼓、镲片识别出来，页面上直接预览和同步播放，支持导出 &lt;strong&gt;PDF 鼓谱&lt;/strong&gt; 和 &lt;strong&gt;MIDI 文件&lt;/strong&gt;（可以直接拖进 DAW 编辑）。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;使用说明：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;完全免费，无水印，&lt;strong&gt;不用注册&lt;/strong&gt;每天就能处理 3 首歌（登录账号每天 10 首）。&lt;/li&gt;
+&lt;li&gt;支持 MP3、WAV、M4A、FLAC，单首最长 10 分钟、50MB 以内。&lt;/li&gt;
+&lt;li&gt;上传一首歌会一次给出上面全部三个工具的结果，不用重复传。&lt;/li&gt;
+&lt;li&gt;下载链接 24 小时后过期，文件会自动从服务器删除。&lt;/li&gt;
+&lt;li&gt;如果手头没有真鼓、想直接在手机/iPad 上跟着刚去完鼓的歌敲，结果页也支持扫码在 FingerDrum 里直接打开跟打。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;欢迎大家拿自己常听的歌测一下分离和扒谱效果，有曲风识别不准或者体验上的槽点，直接回帖告诉我，我接着调。&lt;/p&gt;
+
+	</description></item><item><title>[问与答] GPT 随意降智 Luna，推荐其它模型呢</title><link>https://www.v2ex.com/t/1266731#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266731</guid><pubDate>Tue, 22 Dec 2026 10:17:12 +0000</pubDate><description>
+	&lt;p&gt;GPT 算力不足，就算你花 astra6.3 的钱，也敢直接无脑路由 luna，已经是人尽皆知了。&lt;br/&gt;
+Claude 就算了；我无法忍受开发过程中还要时时刻刻关心模型是否被降智了。&lt;br/&gt;
+事实证明，垃圾模型对开发真正的项目没有任何帮助，全是在帮倒忙，实在是让人恼火。&lt;br/&gt;
+谷歌的模型降智情况如何，没怎么用过，咨询一下&lt;/p&gt;
+
+	</description></item><item><title>[程序员] 这两天应该可以使劲用了吧，圣诞节应该会重置？</title><link>https://www.v2ex.com/t/1266730#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266730</guid><pubDate>Tue, 22 Dec 2026 10:17:05 +0000</pubDate><description>
+	&lt;p&gt;赌一手圣诞节应该会有重置，打算这两天先用完额度&lt;/p&gt;
+
+	</description></item><item><title>[Google Gemini] 黑五$99 年付 google pro 被退款，是因为先买了 Plus 再刷出 pro 的缘故吗</title><link>https://www.v2ex.com/t/1266729#reply4</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266729</guid><pubDate>Tue, 22 Dec 2026 10:17:00 +0000</pubDate><description>
+	&lt;p&gt;今天下午 5 点左右发现被退款，购买流程：黑五先购买 Plus，然后刷出 99pro。跟这个有关系吗&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 成天的 vibe 然后搞了几个 app 出来</title><link>https://www.v2ex.com/t/1266727#reply0</link><guid>tag:www.v2ex.com,2026-12-22:/t/1266727</guid><pubDate>Tue, 22 Dec 2026 10:12:15 +0000</pubDate><description>
+	&lt;p&gt;进入使用 AI 的第四个阶段已经 4 个月了,反正就是迷茫,看着 AI 一天天的进化,虽已麻木,但是还得动一动 😑&lt;/p&gt;
+&lt;p&gt;折腾吧,codex token 有剩余,也算是为了降低支出(已经不订阅很多 IDE 了,能 vibe 出来够用就行)&lt;/p&gt;
+&lt;p&gt;这几个 app 用了几个月,是质量最高的几个,绿色无暗道, 最近也整理下传 github 了: &lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/ehehrun/termfaro" rel="nofollow"&gt;Termfaro&lt;/a&gt; : 对标 Terminus(但是做了额外的部分,之前每年几十刀的续 , 不差钱的还是推荐用 Terminus),手机端的也都有,但是没时间构建和测试&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/ehehrun/clipato" rel="nofollow"&gt;Clipato&lt;/a&gt; : 截图/gif + 保管箱 + 图片处理工具&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/ehehrun/launcheer" rel="nofollow"&gt;Launcheer&lt;/a&gt; : MacOs26+的全屏 app 启动器&lt;/p&gt;
+&lt;p&gt;codex 搞了个网站,也都放在里面了&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://kodify.vip/" rel="nofollow"&gt;https://kodify.vip/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;V2er 看看有什么需要的自取🫰&lt;/p&gt;
 
 	</description></item></channel></rss>
