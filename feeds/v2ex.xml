@@ -1,5 +1,365 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[Apple] 港区 app store 能绑定 apple pay 付款吗？</title><link>https://www.v2ex.com/t/1267420#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267420</guid><pubDate>Thu, 24 Dec 2026 19:30:48 +0000</pubDate><description>
+<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[Telegram] 现在是不是中国大陆的手机号都已经没有办法注册，或者手机重装系统后没办法重新登录 telegram 了？那你们怎么办？要去国外弄一个国外的手机号吗？</title><link>https://www.v2ex.com/t/1267454#reply0</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267454</guid><pubDate>Fri, 25 Dec 2026 01:15:36 +0000</pubDate><description>
+	&lt;p&gt;我从今年上半年开始到现在，尝试了很多次从 Play Store 下载 Telegram，总是收不到到大陆手机上边的验证码，没有办法登录我的旧账号。感觉现在用国外的服务门槛好高，越来越高。&lt;/p&gt;
+
+	</description></item><item><title>[问与答] 情绪价值到底是什么？</title><link>https://www.v2ex.com/t/1267452#reply2</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267452</guid><pubDate>Fri, 25 Dec 2026 01:12:18 +0000</pubDate><description>
+	&lt;p&gt;我始终没法理解。&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 我给 Orca 做了个日历插件：人和 Agent 共用一个排期表</title><link>https://www.v2ex.com/t/1267451#reply0</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267451</guid><pubDate>Fri, 25 Dec 2026 01:10:29 +0000</pubDate><description>
+	&lt;p&gt;Orca 是我在用的一个多 Agent 工作台。平时我让 agent 做常规自动化营销，需要按照节日提前排好发版和营销计划，但一直没有顺手的工具能一眼看到所有安排：发版在什么时候、哪些任务排好了、哪些天不能发版，只能翻聊天记录或者看各个 bot 的对话。&lt;/p&gt;
+&lt;p&gt;所以我给自己做了一个 Orca 插件：Agent Calendar。它把人和 Agent、bot 的日程放在同一张日历里。&lt;/p&gt;
+&lt;p&gt;项目地址：&lt;a href="https://github.com/coldfire-x/orca-agent-calendar" rel="nofollow"&gt;https://github.com/coldfire-x/orca-agent-calendar&lt;/a&gt;&lt;/p&gt;
+&lt;h3&gt;它能做什么&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;五种视图：日、周、月、年和 Plan（类似甘特图的排期视图），也有侧边栏面板&lt;/li&gt;
+&lt;li&gt;按人、bot、agent 或项目筛选&lt;/li&gt;
+&lt;li&gt;排发版：填提审日期和审核工作日，自动算答复日期，排期晚了会提醒；拖动 release，未完成的步骤会跟着移动&lt;/li&gt;
+&lt;li&gt;标关键日子：发布日，或者“1 到 3 号不发版”这样的时间段&lt;/li&gt;
+&lt;li&gt;人和 Agent 共用：agent 可以加自己的计划、里程碑和 release；要改你的任务、别的 agent 的工作或 release，只能发起改期请求，你在日历里点 Accept / Decline&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img alt="Plan 视图" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/coldfire-x/orca-agent-calendar/main/images/plan.png"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="月视图" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/coldfire-x/orca-agent-calendar/main/images/month.png"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt="改期请求" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/coldfire-x/orca-agent-calendar/main/images/request.png"/&gt;&lt;/p&gt;
+&lt;h3&gt;Agent 怎么用&lt;/h3&gt;
+&lt;p&gt;安装后新启动的 agent 会带上 5 个日历工具：&lt;code&gt;calendar_read&lt;/code&gt;、&lt;code&gt;calendar_add&lt;/code&gt;、&lt;code&gt;calendar_add_release&lt;/code&gt;、&lt;code&gt;calendar_update&lt;/code&gt;、&lt;code&gt;calendar_delete&lt;/code&gt;。不需要教它日历怎么用，直接说人话就行，比如：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;把下周的计划加到日历里。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;排 2.1 发版：12 月 28 日提审，审核需要三个工作日。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;把 1 月 1 日到 3 日标成不发版。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;bot 需要在工具设置里打开 “Your MCP servers”；Claude Code、Codex 这类 agent 安装后新启动的会话会自动带上工具，已经跑着的重启一下就行。&lt;/p&gt;
+&lt;h3&gt;安装&lt;/h3&gt;
+&lt;p&gt;要求 Orca 1.4.276 或更新版本，PATH 里有 Node.js 20 或更新版本。&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-sh"&gt;orca plugin install coldfire-x/orca-agent-calendar
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;确认权限后，状态栏会出现 Calendar 按钮，也可以从命令面板里打开 “Open calendar”。第一次打开会建一个叫 Calendar 的小文件夹工作区。&lt;/p&gt;
+&lt;h3&gt;一些说明&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;数据只存本机一个文件：&lt;code&gt;~/.agent-calendar/calendar.json&lt;/code&gt;，插件不联网、不收集数据；卸载不会删除文件&lt;/li&gt;
+&lt;li&gt;不支持同步 Apple / Google 日历；一周从周日开始；节假日目前只有“无”和中国 2027 年可选；只能在 Orca 桌面端打开；其他电脑、SSH 或 WSL 里的 agent 用不到&lt;/li&gt;
+&lt;li&gt;权限规则主要是防手滑，不是安全墙：agent 会说明自己是谁，但能改你电脑文件的 agent 理论上也能直接改日历文件&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;代码和说明都在 GitHub：&lt;a href="https://github.com/coldfire-x/orca-agent-calendar" rel="nofollow"&gt;https://github.com/coldfire-x/orca-agent-calendar&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;MIT 协议，欢迎提 issue 或 PR。&lt;/p&gt;
+
+	</description></item><item><title>[程序员] 功能强大又超级易用的 TogoBot 发布 0.7.4 版本，原生多 bot 设计，欢迎大家体验</title><link>https://www.v2ex.com/t/1267450#reply1</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267450</guid><pubDate>Fri, 25 Dec 2026 01:09:24 +0000</pubDate><description>
+	&lt;p&gt;本次更新新增了几个大功能：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;PC 端全新的 UI 设计 &amp;amp; 手机版页面&lt;/li&gt;
+&lt;li&gt;任务看板，能分阶段可视化查看任务&lt;/li&gt;
+&lt;li&gt;多处性能优化，agent 执行更快速，效率更高&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;另外加强了新手引导，第一次使用更方便顺畅&lt;/p&gt;
+&lt;p&gt;togo 在长程，复杂任务上表现很好。现在 togo 已经完全可以支持自己的开发需求，比 claude 等方便很多。&lt;br/&gt;
+真是很希望 V 友们可以尝试下。有建议请尽管反馈，会及时改进&lt;/p&gt;
+&lt;h3&gt;给没用过的朋友：&lt;/h3&gt;
+&lt;p&gt;TogoBot 是 &lt;strong&gt;原生多 bot 设计&lt;/strong&gt; 的协作工具，可以帮你完成各种任务，写代码，查问题，上网调研，做方案，写 PPT 都可以，尤其是在复杂和长程任务上表现很好&lt;/p&gt;
+&lt;p&gt;并且设计上结合了普通聊天式 Agent 工具（grok bot，dsbot），和项目管理式工具（类似 project kanban，multica）的优点。并且是原生多 bot 设计，内部实现了一个高缓存命中率，高性能的 harness 实现（TSP Agent），从而不需要依赖本机预装任何 agent，也告别调用三方 agent 带来的卡顿，延迟，配置复杂等问题。&lt;/p&gt;
+&lt;p&gt;并且完全开源，提供预构建好的安装包，也支持 ai 对话完成团队配置，非常易于上手&lt;/p&gt;
+&lt;p&gt;以下是界面截图，方便大家快速了解&lt;/p&gt;
+&lt;h5&gt;agent 自动管理团队&lt;/h5&gt;
+&lt;p&gt;&lt;img alt="支持 agent 自动管理团队" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://github.com/alexazhou/togobot/blob/master/image/cn/chat.png?raw=true"/&gt;&lt;/p&gt;
+&lt;h5&gt;支持复杂多层级架构&lt;/h5&gt;
+&lt;p&gt;&lt;img alt="支持复杂多层级架构" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://github.com/alexazhou/togobot/raw/master/image/cn/team_editor.png?raw=true"/&gt;&lt;/p&gt;
+&lt;h5&gt;支持任务看板&lt;/h5&gt;
+&lt;p&gt;&lt;img alt="支持任务看板" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://github.com/alexazhou/togobot/blob/master/image/cn/task.png?raw=true"/&gt;&lt;/p&gt;
+&lt;h5&gt;帮你盯一晚上开发任务&lt;/h5&gt;
+&lt;p&gt;&lt;img alt="帮你盯一晚上开发任务" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://github.com/alexazhou/togobot/blob/master/image/cn/night.png?raw=true"/&gt;&lt;/p&gt;
+&lt;h3&gt;项目地址&lt;/h3&gt;
+&lt;p&gt;欢迎大家体验&lt;br/&gt;
+项目地址：&lt;a href="https://github.com/alexazhou/togobot" rel="nofollow"&gt;https://github.com/alexazhou/togobot&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[分享发现] Antigravity 2.43.1 已支持中文</title><link>https://www.v2ex.com/t/1267449#reply1</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267449</guid><pubDate>Fri, 25 Dec 2026 01:04:35 +0000</pubDate><description>
+	&lt;p&gt;据说 2.43.0 已支持但是一直不见，昨天更新到 2.43.1 也没有语言选项。&lt;/p&gt;
+&lt;p&gt;今早上打开就自动开启中文了。&lt;/p&gt;
+&lt;p&gt;Google 主打一个听劝。&lt;/p&gt;
+
+	</description></item><item><title>[硬件] 谁有老的奔腾 4 设备帮忙跑一个 benchmark</title><link>https://www.v2ex.com/t/1267447#reply0</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267447</guid><pubDate>Fri, 25 Dec 2026 01:01:56 +0000</pubDate><description>
+	&lt;p&gt;最近在调研老电脑上 vnc 服务的效率问题，为了将厂里的几个老设备可以远程控制。大概配置是 CPU	Pentium 4 2.4GHz，1G 内存。操作系统是 windows 2000 sp4。老设备生产跑的挺满的，没多少空余时间供我测试，想在正式改动前做一些 benchmark，看下增加 vnc 会带来多少系统资源占用。如果不行就考虑 kvm 方案了（但是老机器都是 PS/2 的鼠标，VGA 显示，市面上的 KVM 大多是 HDMI 和 USB，有点折腾）&lt;/p&gt;
+&lt;p&gt;目前在 vmware、hyper 中，建立了 windows 2000 的虚拟机，但是现代虚拟机对 windows 2000 很不友好：hyper 开启不了 32 位色深，vmware 的能开启 32 位色深，虚拟显卡效率很低，连开机 logo 都是刷出来的。&lt;/p&gt;
+&lt;p&gt;闲鱼上有那些老机器价格也不贵，可以买来测试下，但是就是占地方。&lt;/p&gt;
+&lt;p&gt;想问下站里的朋友，有谁家里还有老机器的，配置类似下面的那种，可以有偿帮忙跑一个 benchmark。就是给一个 exe 程序，他会跑 5 分钟，然后生成一个 txt 报告，把报告发我就行。&lt;/p&gt;
+&lt;p&gt;配件	建议配置&lt;br/&gt;
+CPU	Pentium 4 2.4–3.0 GHz&lt;br/&gt;
+主板	Intel 845G / 865G&lt;br/&gt;
+插槽	Socket 478&lt;br/&gt;
+内存	512 MB–1 GB DDR&lt;br/&gt;
+显卡	原生集显或 AGP 显卡&lt;br/&gt;
+硬盘	IDE 硬盘&lt;br/&gt;
+网卡	有 Windows 2000 原生驱动&lt;br/&gt;
+系统	Windows 2000 SP4 / XP SP3&lt;/p&gt;
+
+	</description></item><item><title>[生活] 壮男夏天都觉得冷，听劝去测了维生素 D，才 11 点多</title><link>https://www.v2ex.com/t/1267446#reply4</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267446</guid><pubDate>Fri, 25 Dec 2026 01:00:17 +0000</pubDate><description>
+	&lt;p&gt;有个两三年了，夏天都觉得冷，无精打采的，中午不睡根本扛不住，小红书上查了查，很多都说缺维生素 D，就去查了下&lt;br/&gt;
+很简单，门口的卫生服务中心就能查，60 多块钱，第二天出结果，&lt;br/&gt;
+7 月份查的，11 点多，就补了维生素 D 和镁（看缺的太多的时候没必要加 K2)，镁也是补了两周感觉有点抽筋（感觉上像，又不太一样），补充了 3 个月去复查，补充到了 30 多&lt;br/&gt;
+现在精力旺盛的厉害，又像一个大小伙子了，现在午休不睡都没问题（养成了习惯，还是会躺一会）&lt;br/&gt;
+建议也都去查一下，我这个是夏天晒太阳很多了也才 11 点多，冬天就更不行了&lt;/p&gt;
+
+	</description></item><item><title>[问与答] 请问和大模型对话，提示词用中文和英文效果有区别吗？区别大吗？</title><link>https://www.v2ex.com/t/1267445#reply1</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267445</guid><pubDate>Fri, 25 Dec 2026 00:59:32 +0000</pubDate><description>
+	
+	</description></item><item><title>[问与答] 人一定要结婚吗？</title><link>https://www.v2ex.com/t/1267444#reply30</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267444</guid><pubDate>Fri, 25 Dec 2026 00:58:44 +0000</pubDate><description>
+	&lt;p&gt;与未婚妻（已给彩礼已办酒席的未婚妻）吵架了，起因是看到帖子也让 AI 骂了骂我，觉得挺好玩的，就给她说了一下。然后就开始批斗我。我 gap 了几个月，在这期间考了个证（在咱这里肯定不入流，但也是国际的证，就不踢名字了），gap 期间想创业项目，做了个 Agent 帮我找工作，也去做了兼职，但是没有实际创业，也没有跑外卖跑网约车，实际收入确实很少，她说，你这些有什么用，你赚到钱了吗？我一个亲戚事业去码头干了 20 天挣了一万多呢，你 gap 在家就只知道焦虑，不能去挣钱吗？我说我研究了个智能体帮我找工作，她说成果呢？挣到钱了吗？然后我就很生气很委屈。&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 光韵 LumaTone: 一个全自动调节 Mac 多屏亮度与一键息屏的工具</title><link>https://www.v2ex.com/t/1267443#reply1</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267443</guid><pubDate>Fri, 25 Dec 2026 00:58:43 +0000</pubDate><description>
+	&lt;p&gt;屏幕亮度经常要调来调去的, 每次手动通过屏幕按键来处理就很麻烦, 尤其是接着多个屏幕的情况下.&lt;br/&gt;
+后面找了挺多工具, 都感觉不怎么好用, 索性就干脆自己做了一个. &lt;/p&gt;
+&lt;p&gt;只专注你几个核心功能,不搞花里胡哨的东西:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;手动多屏调光&lt;/li&gt;
+&lt;li&gt;自动多屏调光(根据所在城市日照情况调光以及定时调光)&lt;/li&gt;
+&lt;li&gt;一键息屏(不休眠)&lt;/li&gt;
+&lt;li&gt;多屏不同亮度的校准与记忆&lt;/li&gt;
+&lt;li&gt;快捷调亮度&lt;/li&gt;
+&lt;li&gt;护眼模式&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;自己用了一段时间, 感觉还是很不错的. 需要自取.&lt;br/&gt;
+官网: &lt;a href="https://lumatone.dudulu.moe/" rel="nofollow"&gt;https://lumatone.dudulu.moe/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://i.imgur.com/Mnl02bJ.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/Mnl02bJ.png"/&gt;&lt;/a&gt; &lt;/p&gt;
+&lt;p&gt;搞了个视频, 大家可以看看, 有兴趣的可以下载来使用哈. &lt;/p&gt;
+&lt;div class="embedded_video_wrapper"&gt;&lt;iframe allowfullscreen="" class="embedded_video" frameborder="0" id="ytplayer" src="https://www.youtube.com/embed/7SWBHZo1GYA" type="text/html"&gt;&lt;/iframe&gt;&lt;/div&gt;
+&lt;p&gt;顺便发个折扣码,需要自取哈: R0C01KAE2RDW （10 份，先到先得）&lt;/p&gt;
+
+	</description></item><item><title>[程序员] 第一次订阅 Claude，根本用不完</title><link>https://www.v2ex.com/t/1267442#reply5</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267442</guid><pubDate>Fri, 25 Dec 2026 00:54:57 +0000</pubDate><description>
+	&lt;p&gt;上周，在使用了一周 free 的 sonnet 5.5 后，下定决心用礼品卡订阅的 pro。&lt;br/&gt;
+接下来一周爽蹬 opus 模型，你能想象公司用第三方中转，1 亿 token 就要 20 美金，而 pro 订阅一周能用 4，5 亿。而且刚好赶上送的两倍额度。claude 模型对老美来说还是便宜（17 美金）了，国产模型要加油了！！！&lt;/p&gt;
+&lt;p&gt;用 opus5.6 做了几个游戏和视频：&lt;a href="https://merryshelf.com/" rel="nofollow"&gt;merryshelf&lt;/a&gt;&lt;br/&gt;
+有一个鲸鱼巴士的，完全是模型自由发挥的。圣诞视频也是一句话直出。瘫坐地上&lt;/p&gt;
+
+	</description></item><item><title>[程序员] Merry Christmas and Happy New Year</title><link>https://www.v2ex.com/t/1267441#reply0</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267441</guid><pubDate>Fri, 25 Dec 2026 00:50:47 +0000</pubDate><description>
+	&lt;div class="embedded_video_wrapper"&gt;&lt;iframe allowfullscreen="" class="embedded_video" frameborder="0" id="ytplayer" src="https://www.youtube.com/embed/Q_yuO8UNGmY" type="text/html"&gt;&lt;/iframe&gt;&lt;/div&gt;
+
+	</description></item><item><title>[分享创造] 一个新兴论坛社区，给独立开发者免费建产品页和专属讨论区，谷歌收录快</title><link>https://www.v2ex.com/t/1267440#reply5</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267440</guid><pubDate>Fri, 25 Dec 2026 00:49:23 +0000</pubDate><description>
+	&lt;p&gt;最近在做的一个偏开发者和工具向的中文社区 devs.you，冷启动跌跌撞撞跑了一周，目前慢慢有几位独立开发者和官方团队入驻进来了。&lt;/p&gt;
+&lt;p&gt;这站目前只干两件具体的事：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;按产品聚合中文更新日志和踩坑讨论：比如 Claude Code、Google Antigravity、Cursor、飞牛 fnOS，还有最近很火的抖音小站 CLI（昨天刚请到字节那边做小站的研发过来答疑和发了一波内测码），省得每次工具发新版都要翻半天英文 Release Notes。&lt;/li&gt;
+&lt;li&gt;免费给独立开发者建「产品页 + 专属讨论区」：建好页面、挂好官网/开源仓库/FAQ，把产品认领和讨论区管理员权限开开通，后面发版本更新或收用户反馈就能直接用，谷歌收录也快。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;目前还很早期，界面和内容都在按大家的反馈一点点打磨。如果你有自己的开源项目、独立 App、SaaS 或小工具想免费挂一个产品页和中文讨论区，可以直接去站内收录帖留言，或者直接回在这贴下面，我看到就帮着建好：&lt;/p&gt;
+&lt;p&gt;首页：&lt;a href="https://devs.you" rel="nofollow"&gt;https://devs.you&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;独立作品免费收录：&lt;a href="https://devs.you/posts/2026121901532124909" rel="nofollow"&gt;https://devs.you/posts/2026121901532124909&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;欢迎路过的 V 友顺手提点产品或体验上的毛病。&lt;/p&gt;
+
+	</description></item><item><title>[问与答] 人为什么会需要爱</title><link>https://www.v2ex.com/t/1267439#reply2</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267439</guid><pubDate>Fri, 25 Dec 2026 00:48:59 +0000</pubDate><description>
+	&lt;p&gt;就目前看来，一切伟大的正面的情感好像都是由爱激发，那些负面的阴暗的大部分都和缺少爱有关。爱居然是一个人精神成长的必需品，有爱的人，感受过爱的人，和孤独的人，缺少爱的人，完全是两个世界。爱是基因的产物，还是意识产物。有一天，我们能人为的在人身上，制造这种感受吗&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 项目发布工具 devingPanel：本机构建、SSH 直传多台服务器，不用在 VPS 上装面板</title><link>https://www.v2ex.com/t/1267438#reply0</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267438</guid><pubDate>Fri, 25 Dec 2026 00:48:05 +0000</pubDate><description>
+	&lt;p&gt;自己平时维护几台小鸡跑小项目，发版这件事一直觉得挺别扭。&lt;/p&gt;
+&lt;p&gt;低配 VPS 的内存和 CPU 本来就紧，直接在服务器上跑编译或 &lt;code&gt;docker build&lt;/code&gt;，很容易把线上服务卡死。不想影响线上，就得单独多备一台 VPS 跑构建。用 Docker 时，往往还得额外配一个镜像仓库来中转，每次构建、上线和重启服务，最后还是得自己写脚本手动处理。&lt;/p&gt;
+&lt;p&gt;传统的服务器面板和 CI 工具大多放在线上网页端处理，要么得在服务器上装面板、开端口，要么得把构建环境搬到远端重新配一遍。但小项目平时都在本地写代码，本地开发机的环境本来就是现成的，没必要再绕到线上折腾一圈。&lt;/p&gt;
+&lt;p&gt;所以我用 Go 写了一个开源桌面工具 devingPanel：构建留在本地电脑上做，服务器只负责跑程序。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;本机构建，SSH 直传，免装代理&lt;/strong&gt;：在本地跑构建命令或打 Docker 镜像，产物通过 SSH 和 SFTP 传到 Linux 服务器。服务器不用装面板客户端，也不用额外开端口，按组件准备好运行环境就行。Docker 镜像默认导出后走 SFTP 上传，到目标机直接加载并启动，不依赖单独的镜像仓库。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img alt="发布确认页：两台主机预检通过，显示 SSH 直传、并行度 1 和本机构建命令" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/huagelong/devingPanel/gh-pages/docs/screenshots/release-confirm.png"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;发布确认页：先对目标主机做预检，确认版本、并行度和本机构建命令后再开始上传。&lt;/em&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;多组件、多机混合发布&lt;/strong&gt;：项目根目录放一份 &lt;code&gt;devingpanel.yaml&lt;/code&gt;，就能把 Java JAR、Go 二进制、Node.js 服务、静态网站和 Docker Compose 混在同一个项目里，按顺序发布到多台主机。默认一台台串行更新，每台检查通过再更新下一台，哪台出错就先停住，避免把所有节点一起搞挂。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img alt="项目构建配置页：同一个项目混配 Java JAR、Docker Compose 和静态网站" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/huagelong/devingPanel/gh-pages/docs/screenshots/project-components.png"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;项目构建配置页：一个项目里可以同时管理 Java JAR、Docker Compose 和静态网站，并指定部署顺序和目标主机。&lt;/em&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;版本保留与回滚&lt;/strong&gt;：应用和网站通过独立版本目录加 &lt;code&gt;current&lt;/code&gt; 软链接切换，常驻服务交给 systemd 管理，默认保留最近 3 个版本。线上出问题时不用重新构建，可以按主机直接切回旧版本。应用支持按单个组件回滚，Docker Compose 按整组恢复。发布中途如果断网导致状态不明，工具会标成待核实，等重连核对完服务器实际状态后再处理，不会盲目重试。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img alt="发布详情页：两台主机检查通过，支持按组件或 Docker Compose 回滚并查看构建日志" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/huagelong/devingPanel/gh-pages/docs/screenshots/release-history-rollback.png"/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;发布详情与回滚页：按主机记录每次发布的组件状态和构建日志，需要时可以直接点对应组件或 Compose 回滚。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;这个工具面向自己管几台 VPS 的独立开发者和小团队，不打算替代 K8s，也不做多人权限和复杂的流水线编排。如果你手头也有几台小鸡，不想在服务器上装面板，又嫌手写脚本和网页 CI 太重，可以试一下。&lt;/p&gt;
+&lt;p&gt;项目以 Apache 2.0 协议开源，提供 Windows、macOS、Linux 安装包。欢迎下载试用，用着哪里不顺手或者有想法，直接提 Issue 交流。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;GitHub：&lt;a href="https://github.com/huagelong/devingPanel" rel="nofollow"&gt;https://github.com/huagelong/devingPanel&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;官网与手册：&lt;a href="https://devingpanel.devinghub.com/" rel="nofollow"&gt;https://devingpanel.devinghub.com/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;最新版下载：&lt;a href="https://github.com/huagelong/devingPanel/releases/latest" rel="nofollow"&gt;https://github.com/huagelong/devingPanel/releases/latest&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+	</description></item><item><title>[分享发现] AGY 重置了😭</title><link>https://www.v2ex.com/t/1267437#reply1</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267437</guid><pubDate>Fri, 25 Dec 2026 00:45:36 +0000</pubDate><description>
+	&lt;p&gt;终于重置了，浓眉大眼的谷歌没有忘了我😭&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://antigravityreset.com/" rel="nofollow"&gt;https://antigravityreset.com/&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[问与答] 我觉得过圣诞节不如过万圣节</title><link>https://www.v2ex.com/t/1267436#reply4</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267436</guid><pubDate>Fri, 25 Dec 2026 00:44:00 +0000</pubDate><description>
+	&lt;p&gt;万圣节可以带上面具去大街上游行&lt;br/&gt;
+如果可以&lt;br/&gt;
+想想都刺激&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] AGY 重置了！</title><link>https://www.v2ex.com/t/1267435#reply0</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267435</guid><pubDate>Fri, 25 Dec 2026 00:41:13 +0000</pubDate><description>
+	&lt;p&gt;北京时间今早 6:51，Varun Mohan 发帖宣布 Antigravity 的 Gemini 额度又全员重置了：&lt;br/&gt;
+&lt;a href="https://x.com/_mohansolo/status/2136233307503525904" rel="nofollow"&gt;x.com/_mohansolo/status&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这次有个比较实用的改动：官方改了重置逻辑，&lt;strong&gt;不会改变你原来的周刷新时间&lt;/strong&gt;。也就是说如果原本过两天就要刷新，到期还是会照常刷新，纯加量不推迟周期。前阵子额度见底的可以去客户端看一眼（没立刻刷出来的话在设置里手动刷新下额度）。&lt;/p&gt;
+&lt;p&gt;顺手放个我做的非官方重置公告归档小站：&lt;br/&gt;
+&lt;a href="https://antigravityreset.com/" rel="nofollow"&gt;antigravityreset.com&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;主要是记录官方每次公开重置的原文、时间和间隔，也有邮件 / Telegram 提醒，平时不想天天刷 X 蹲重置消息的可以用上。&lt;/p&gt;
+
+	</description></item><item><title>[推广] WorkBuddy 调用 Seedance 2.6 skill 制作 AI 带货视频教程</title><link>https://www.v2ex.com/t/1267433#reply0</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267433</guid><pubDate>Fri, 25 Dec 2026 00:37:31 +0000</pubDate><description>
+	&lt;p&gt;Seedance 2.6 模型最近刚上线，如何在自己的 WorkBuddy 中使用呢，我在 WorkBuddy 的技能市场发了此 skill：Seedance 2.6 视频生成与编辑，安装上我使用下来确实很方便。&lt;/p&gt;
+&lt;h2&gt;一、为什么想用 AI 做视频&lt;/h2&gt;
+&lt;p&gt;AI 使用使用量最大的第一是做 AI 漫剧的，第二就是做 AI 广告视频的。以前找人找模特拍摄剪辑做一个产品宣传视频很贵。现在 AI 视频真简单方便编译，而且非专业人士也可以搞。&lt;/p&gt;
+&lt;h2&gt;二、装技能&lt;/h2&gt;
+&lt;p&gt;直接把这句话丢给 WorkBuddy：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;请根据 &lt;a href="https://skillhub.cn/install/skillhub.md" rel="nofollow"&gt;https://skillhub.cn/install/skillhub.md&lt;/a&gt; ，安装 @&lt;a href="/member/indiv-lutong"&gt;indiv-lutong&lt;/a&gt;/seedance-2-6-video-generator。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;它自己就把技能装进了 &lt;code&gt;~/.workbuddy/skills/&lt;/code&gt;。这个 skill 技能背后调的是字节跳动的 Seedance 2.6（模型 ID：doubao-seedance-2-6-261215）。&lt;br/&gt;
+&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.v2ex.co/tb894UK0l.png"/&gt;&lt;/p&gt;
+&lt;h2&gt;三、案例：给自家小产品做一条 10 秒宣传片&lt;/h2&gt;
+&lt;p&gt;我的产品是个帮自由职业者一键写周报的小工具。我在 WorkBuddy 里说：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;用 seedance 给我生成一条 10 秒竖屏宣传片，产品是周报工具，氛围清爽、有早晨的感觉。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;WorkBuddy 没有直接扣钱开跑，而是先做了三件事：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;1. 写分镜和提示词。&lt;/strong&gt; 超过 10 秒它会先给按秒分配的分镜。最后给我的提示词大概是这样：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;清晨的白色书桌，一台打开的笔记本电脑，屏幕上是简洁的周报界面。镜头从窗边缓慢推近到屏幕，阳光从百叶窗斜照进来。声音：清脆的键盘声、窗外的鸟鸣。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;它的套路是：场景与主体 → 动作 → 镜头 → 光线与氛围 → 声音。别堆「4K、超清、电影感」这种词，想要什么声音就用「声音：」列出来。提示词和分镜都不要钱，不满意可以一直改，这一点挺良心。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2 等我确认。&lt;/strong&gt; 报价、规格、数量全列清楚了，我确认它才真正提交。&lt;/p&gt;
+&lt;p&gt;点完确认，WorkBuddy 就提交任务、自动轮询，几分钟后 mp4 就落到我指定的目录里了。10 秒、带环境音、无水印，镜头从窗边推到屏幕，一气呵成，没看到明显的闪烁。说实话，比我预期的好。&lt;/p&gt;
+&lt;h2&gt;五、顺手试的别的玩法&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;先试水&lt;/strong&gt;：第一次别上 1080p 或 4k，先用 720p 跑 5 秒竖屏，看方向，对了再拉长、提清晰度。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;手里有产品图&lt;/strong&gt;：用首帧图生视频，把一张公网能访问的截图当作开头画面，让界面动起来。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;借运镜和节奏&lt;/strong&gt;：参考生视频，一条最多能带 30 张图、10 段视频、10 段音频。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;想更长&lt;/strong&gt;：单次最长 30 秒；可以接着原视频「延长」，或者让它返回尾帧，把尾帧当下一段的首帧接着拍。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;改现有视频&lt;/strong&gt;：直接「编辑」，比如把外套换成另一件、换个背景，人物动作和镜头保持不变。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;六、踩过的坑&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;一条视频只做一个主要动作，别把一整段剧情塞进去，容易翻车。&lt;/li&gt;
+&lt;li&gt;改提示词、时长、画幅、清晰度都算一次新的付费调用，不是免费的。&lt;/li&gt;
+&lt;li&gt;任务失败不扣费，预扣会退回；但提交后不能取消，所以提交前把分镜看仔细。&lt;/li&gt;
+&lt;li&gt;要静音就告诉它加 &lt;code&gt;--no-audio&lt;/code&gt; 参数，别只在提示词里写「无声」。&lt;/li&gt;
+&lt;/ol&gt;
+
+	</description></item><item><title>[酷工作] 有创业公司的 HR 吗？你们在招聘上有什么困扰？</title><link>https://www.v2ex.com/t/1267432#reply0</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267432</guid><pubDate>Fri, 25 Dec 2026 00:36:37 +0000</pubDate><description>
+	&lt;p&gt;最近想做一个关于创业公司招聘情况的小调研，想听听各位 HR、创业者或者负责招聘的老板们的真实想法。&lt;/p&gt;
+&lt;p&gt;尤其是 10～50 人规模的创业公司和中小企业。&lt;/p&gt;
+&lt;p&gt;想了解几个问题：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;招聘渠道&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;你们平时主要通过哪些渠道招聘？BOSS 直聘、猎聘、智联，还是内推、微信群、朋友圈？&lt;/p&gt;
+&lt;p&gt;目前这些渠道的招聘效果怎么样？&lt;/p&gt;
+&lt;p&gt;有没有觉得某些招聘平台越来越贵，但实际效果却不太理想？&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;招聘成本&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;公司每年在招聘平台上的预算大概是多少？&lt;/p&gt;
+&lt;p&gt;对于一些不经常招聘的中小企业来说，招聘平台的收费模式是否不太友好？&lt;/p&gt;
+&lt;p&gt;有没有遇到过买了会员、发布了职位，但收到的简历质量并不高的情况？&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;招聘管理&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;公司有没有专门的 HR？还是由行政、部门负责人甚至老板自己负责招聘？&lt;/p&gt;
+&lt;p&gt;收到简历后，你们是怎么管理的？用招聘系统、Excel，还是直接通过邮箱？&lt;/p&gt;
+&lt;p&gt;有没有觉得大型招聘平台的功能太复杂，而自己实际上只需要一个简单的职位发布和简历接收工具？&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;对招聘平台的期待&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;如果有一个专门面向创业公司和中小企业的招聘平台：&lt;/p&gt;
+&lt;p&gt;企业可以自主发布职位；&lt;/p&gt;
+&lt;p&gt;求职者直接投递简历；&lt;/p&gt;
+&lt;p&gt;企业通过邮件和网站后台接收、管理简历；&lt;/p&gt;
+&lt;p&gt;不需要复杂的招聘管理系统，也不需要在线聊天；&lt;/p&gt;
+&lt;p&gt;收费合理，甚至可以有免费的基础服务。&lt;/p&gt;
+&lt;p&gt;你们会考虑使用吗？&lt;/p&gt;
+&lt;p&gt;简单介绍一下背景：我自己正在做一个求职招聘相关的产品，之前主要面向求职者，积累了一些职位数据和求职用户。现在考虑增加企业端，让中小企业也能直接入驻、发布职位。&lt;/p&gt;
+&lt;p&gt;目前还在产品规划阶段，所以特别希望听听真实的企业招聘需求，而不是单纯做一个自我感觉良好的产品。&lt;/p&gt;
+&lt;p&gt;欢迎 HR、创业者、技术负责人和有招聘经验的朋友留言交流。&lt;/p&gt;
+&lt;p&gt;也欢迎直接说说你们觉得现有招聘平台最让人头疼的地方。&lt;/p&gt;
+
+	</description></item><item><title>[问与答] gemini 重置了吗？</title><link>https://www.v2ex.com/t/1267431#reply7</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267431</guid><pubDate>Fri, 25 Dec 2026 00:29:02 +0000</pubDate><description>
+	
+	</description></item><item><title>[分享创造] 一个简单易用、对 AI 友好的电台、播客桌面应用</title><link>https://www.v2ex.com/t/1267430#reply0</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267430</guid><pubDate>Fri, 25 Dec 2026 00:28:51 +0000</pubDate><description>
+	&lt;p&gt;支持 macOS/Linux/Windows。&lt;/p&gt;
+&lt;p&gt;仓库地址：&lt;a href="https://github.com/hmgle/radio-desktop" rel="nofollow"&gt;https://github.com/hmgle/radio-desktop&lt;/a&gt;&lt;br/&gt;
+另外喜欢命令行的朋友也可安装 TUI 版：&lt;a href="https://github.com/hmgle/radio-cli" rel="nofollow"&gt;https://github.com/hmgle/radio-cli&lt;/a&gt;&lt;br/&gt;
+TUI 版不支持 Windows，多了电台录音功能，也支持电台直播字幕。&lt;/p&gt;
+&lt;p&gt;除了轻量、省资源（安装默认的语音模型、翻译模型，运行起来开销也很低）之外，还有一些值得介绍的功能：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;分享链接：支持外链直接唤起应用并跳转到指定时间点，方便分享电台和播客节目，也方便在笔记类应用做整理和回听。&lt;/li&gt;
+&lt;li&gt;实时字幕与翻译：播客和本地音频支持本地语音识别与离线双语翻译，实时字幕支持桌面悬浮字幕的形式显示（可调透明度、支持鼠标穿透）。&lt;/li&gt;
+&lt;li&gt;CLI 与 MCP：提供命令行接口和 MCP Server，装好仓库里的 Skills 后，AI Agent 就能直接连接全球的电台和播客。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;基于后面两个功能，可以让 AI 方便地搜索相关热门话题、处理节目里的信息，比如给播客做文字总结、查重点。&lt;/p&gt;
+&lt;p&gt;即便 AI 如此强大，能替我们完成许多事情，现实中依然有许多东西需要我们亲身去体验、去感受。我最近几乎每天都用它来听播客，《多情剑客无情剑》尽管多年前就已经读过，但是透过说书先生生动的声音，听到一些动人场景，还是会热泪盈眶。&lt;/p&gt;
+
+	</description></item><item><title>[Apple] 建议尽快更新 iOS 和 macOS，存在无需安装证书即可无感 MITM HTTPS 的严重漏洞（CVE-2026-114015）</title><link>https://www.v2ex.com/t/1267426#reply7</link><guid>tag:www.v2ex.com,2026-12-25:/t/1267426</guid><pubDate>Fri, 25 Dec 2026 00:09:53 +0000</pubDate><description>
+	&lt;p&gt;前两天已经有 V 友发帖提醒过了，不过考虑到这里是 iV2EX，而且估计大部分 V 友都在用机场，感觉还是有必要再强调一下。&lt;/p&gt;
+&lt;p&gt;苹果在 12 月 21 日发布的系统更新中修复了一个相当严重的 TLS 证书验证漏洞（CVE-2026-114015）。&lt;/p&gt;
+&lt;p&gt;简单来说，只要有能力拦截并干预你的网络流量，就有可能在你&lt;strong&gt;没有安装任何第三方根证书、没有收到任何安全警告&lt;/strong&gt;的情况下，对你的 HTTPS 通信实施 MITM。&lt;/p&gt;
+&lt;p&gt;比如老大哥、运营商、公共 Wi-Fi 的提供者、机场主等。&lt;/p&gt;
+&lt;p&gt;目前已经有公开的 PoC，隔壁 L 站也有网友用自建机场实测，成功截获了 X（Twitter）App 的 Cookie、Token 等信息。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://linux.do/t/topic/3417878" rel="nofollow"&gt;PoC 及相关讨论&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://linux.do/t/topic/3418278" rel="nofollow"&gt;自建机场实际测试&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;当然，并非所有 App 都受影响，部分使用独立 TLS 实现或额外证书校验机制的 App 可能不受影响。&lt;/p&gt;
+&lt;p&gt;有安全研究员认为，这个漏洞的严重程度堪比 2014 年的 Goto Fail，并推测它可能从 2018 年就已经存在了，距今已有八年之久。&lt;/p&gt;
+&lt;p&gt;这里都是懂技术的，无感 HTTPS MITM 意味着什么就不赘述了。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;另外，苹果这次也给部分旧的大版本提供了安全更新，不一定要升级到最新的大版本。&lt;/strong&gt; 各分支的修复版本如下（具体以设备实际收到的推送为准）：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;iOS / iPadOS：27.3.1、18.7.13&lt;/li&gt;
+&lt;li&gt;iPadOS：26.7.5、17.7.12&lt;/li&gt;
+&lt;li&gt;macOS：27.3.1、26.7.5、15.8.5、14.8.10&lt;/li&gt;
+&lt;li&gt;visionOS：27.3.1&lt;/li&gt;
+&lt;li&gt;watchOS：27.3.1、26.6.2&lt;/li&gt;
+&lt;li&gt;tvOS：27.3.1&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;平时喜欢停留在某个版本养老的 V 友，这次也建议破例更新一下。&lt;/p&gt;
+&lt;p&gt;另外，升级系统并不会让此前可能已经泄露的登录凭证自动失效。如果近期使用过不太可信的机场、免费节点或公共 Wi-Fi，建议酌情检查重要账号的登录记录，注销其他设备的登录会话，必要时修改密码、轮换 API Key 等。尤其是涉及邮箱、金融、加密货币和生产环境管理的账号。&lt;/p&gt;
+&lt;p&gt;暂时不方便升级的，建议尽量避免使用不可信的网络和代理。&lt;/p&gt;
+&lt;p&gt;也建议大家顺手给身边使用苹果设备的家人朋友宣传一下，尤其是那些常年不更新系统的。&lt;/p&gt;
+&lt;hr/&gt;
+&lt;p&gt;相关资料：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150281" rel="nofollow"&gt;Apple 官方安全公告（iOS）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://support.apple.com/en-us/150285" rel="nofollow"&gt;Apple 官方安全公告（macOS）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://support.apple.com/en-us/100100" rel="nofollow"&gt;Apple 各系统安全更新及适用机型列表&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.supernetworks.org/pages/blog/never-a-boring-ssl" rel="nofollow"&gt;安全研究员分析：Apple TLS is bugged, yet again&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+	</description></item><item><title>[程序员] V 友们 gemini 账号有被封的吗</title><link>https://www.v2ex.com/t/1267425#reply5</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267425</guid><pubDate>Thu, 24 Dec 2026 23:53:23 +0000</pubDate><description>
+	&lt;p&gt;用的 pro 还挺好用，但是额度不太够了，想订一个 Ultra，用美区 appleid 订阅的&lt;/p&gt;
+
+	</description></item><item><title>[Google Gemini] gemini 重置了？</title><link>https://www.v2ex.com/t/1267424#reply10</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267424</guid><pubDate>Thu, 24 Dec 2026 23:39:49 +0000</pubDate><description>
+	&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.v2ex.co/20f6S84k.png"/&gt;&lt;/p&gt;
+&lt;p&gt;一早起来 codexbar 显示了两条杠满满的，果然是收到了圣诞礼物，似乎还不往后推自然重置时间？&lt;/p&gt;
+
+	</description></item><item><title>[程序员] 说真的: 没牌了, 差距越来越大了</title><link>https://www.v2ex.com/t/1267423#reply74</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267423</guid><pubDate>Thu, 24 Dec 2026 23:23:05 +0000</pubDate><description>
+	&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;CloseAI 除了 Ada 后面还有更大更强的模型, 关键这才过去了没几天啊&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;A/ opus 5.6 以后的模型封杀所有预训练任务&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Google 模型下饺子, 早就不说是 gemini 几点几版本号了&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;就连消费级算力的开源阵营 Meta 出的 muse-glimmer-30b 性能也开始超越 qwen 系&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;而国模这边自从 11 月开始, 线上模型发布无论是发布速度还是性能都跟 SOTA 模型差距在拉大&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;本地部署模型 Qwen4 系列本来说是 11 月底, 可现在都 12 月底了, 目前只有 qwen4-35b-a3b 还被 muse-glimmer-30b 给超了&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;说真的, 没牌了&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;要我是统治者, &lt;strong&gt;我觉得是时候该掀桌子了, 把台积电握手里, 把 Samsung, Hynix, 甚至把日本芯片产业链的企业握手&lt;/strong&gt;.&lt;br/&gt;
+稀土牌限制不住, 华为靠不住, &lt;/p&gt;
+&lt;p&gt;我想不出除了&lt;strong&gt;战争&lt;/strong&gt;之外的其它解决方案.&lt;/p&gt;
+
+	</description></item><item><title>[程序员] 社区被云服务器 云产品 厂商搞成云产品推广社区了，兄弟们</title><link>https://www.v2ex.com/t/1267422#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267422</guid><pubDate>Thu, 24 Dec 2026 21:47:11 +0000</pubDate><description>
+	&lt;p&gt;外面都看不到的这么多云厂商全都来完来整了。真成云社区了呗  别搞&lt;/p&gt;
+&lt;p&gt;连 15 年老牌卡盟系统卡易信都来社区推广了 柑  &lt;a href="http://leiruo.com" rel="nofollow"&gt;leiruo.com&lt;/a&gt;&lt;br/&gt;
+&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://picui.ogmua.cn/s1/2026/12/25/6b2d78f063629.webp"/&gt;&lt;/p&gt;
+
+	</description></item><item><title>[Apple] 港区 app store 能绑定 apple pay 付款吗？</title><link>https://www.v2ex.com/t/1267420#reply2</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267420</guid><pubDate>Thu, 24 Dec 2026 19:30:48 +0000</pubDate><description>
 	&lt;p&gt;貌似没看到相关选项&lt;/p&gt;
 
 	</description></item><item><title>[推广] Claude 独享环境到底部署了什么？拆开讲清</title><link>https://www.v2ex.com/t/1267419#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267419</guid><pubDate>Thu, 24 Dec 2026 19:11:48 +0000</pubDate><description>
@@ -324,11 +684,11 @@
 &lt;li&gt;&lt;strong&gt;土地 / 告示 / 系统&lt;/strong&gt;：&lt;code&gt;/world/lots/claim&lt;/code&gt; · &lt;code&gt;/world/notices/{pin,answer,remove,news}&lt;/code&gt; · &lt;code&gt;/world/position&lt;/code&gt; · &lt;code&gt;/world/join&lt;/code&gt; · &lt;code&gt;/world/played&lt;/code&gt; · &lt;code&gt;/world/language&lt;/code&gt; · &lt;code&gt;/world/sidebar&lt;/code&gt; · &lt;code&gt;/world/error&lt;/code&gt;&lt;/li&gt;
 &lt;/ul&gt;
 
-	</description></item><item><title>[分享创造] 做了一个视频下载器</title><link>https://www.v2ex.com/t/1267413#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267413</guid><pubDate>Thu, 24 Dec 2026 16:46:29 +0000</pubDate><description>
+	</description></item><item><title>[分享创造] 做了一个视频下载器</title><link>https://www.v2ex.com/t/1267413#reply3</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267413</guid><pubDate>Thu, 24 Dec 2026 16:46:29 +0000</pubDate><description>
 	&lt;p&gt;国内外知名网站都可以下载，挺好用的。&lt;/p&gt;
 &lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://github.com/user-attachments/assets/578488ff-9d41-4419-9dba-00fa7638694b"/&gt;&lt;/p&gt;
 
-	</description></item><item><title>[推广] 注册送 150 张 GPT 生图，每天签到送额度，不降智的性价比中转站，评论 ID 再送 100 张</title><link>https://www.v2ex.com/t/1267412#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267412</guid><pubDate>Thu, 24 Dec 2026 16:37:43 +0000</pubDate><description>
+	</description></item><item><title>[推广] 注册送 150 张 GPT 生图，每天签到送额度，不降智的性价比中转站，评论 ID 再送 100 张</title><link>https://www.v2ex.com/t/1267412#reply1</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267412</guid><pubDate>Thu, 24 Dec 2026 16:37:43 +0000</pubDate><description>
 	&lt;p&gt;新模型同步 claude-opus-5-6，gpt-6.3-astra 等&lt;/p&gt;
 &lt;p&gt;注册送 1 余额，走邀请再互送 0.5，域名邮箱和微软邮箱被限制注册&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://api.0elog.com/sign-up?aff=dYqV" rel="nofollow"&gt;https://api.0elog.com/sign-up?aff=dYqV&lt;/a&gt;&lt;/p&gt;
@@ -341,7 +701,7 @@
 	</description></item><item><title>[问与答] 闲鱼上 office365 家庭 主帐号登录充值只要 137 人民币</title><link>https://www.v2ex.com/t/1267411#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267411</guid><pubDate>Thu, 24 Dec 2026 16:37:13 +0000</pubDate><description>
 	&lt;p&gt;什么套路 目前哪里优惠？&lt;/p&gt;
 
-	</description></item><item><title>[分享创造] 做了个小工具，把不听话的软件关进“网络小黑屋”</title><link>https://www.v2ex.com/t/1267410#reply2</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267410</guid><pubDate>Thu, 24 Dec 2026 16:35:23 +0000</pubDate><description>
+	</description></item><item><title>[分享创造] 做了个小工具，把不听话的软件关进“网络小黑屋”</title><link>https://www.v2ex.com/t/1267410#reply3</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267410</guid><pubDate>Thu, 24 Dec 2026 16:35:23 +0000</pubDate><description>
 	&lt;p&gt;有些软件我得用，但不想让它联网：弹广告、偷偷升级、后台上传。在防火墙里一个个 exe 加规则太烦，更新后还得重来。&lt;/p&gt;
 &lt;p&gt;所以写了这个：选中软件的文件夹，点“关进小黑屋”，里面所有程序都不能联网；要更新就“放出来”，更新完再关回去。&lt;/p&gt;
 &lt;p&gt;它用的就是 Windows 自带的防火墙，没有驱动，没有后台，自己也不联网。C++ 写的，MIT 开源。&lt;/p&gt;
@@ -370,7 +730,7 @@ Telegram（HR 直联）：@hr_John_work&lt;br/&gt;
 更多海外正规技术岗汇总 TG 频道：aHR0cHM6Ly90Lm1lL092ZXJzZWFzX0lUX0pvYnM=&lt;br/&gt;
 （base64）&lt;/p&gt;
 
-	</description></item><item><title>[OpenAI] gpt 找代充靠谱吗？</title><link>https://www.v2ex.com/t/1267407#reply3</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267407</guid><pubDate>Thu, 24 Dec 2026 16:18:51 +0000</pubDate><description>
+	</description></item><item><title>[OpenAI] gpt 找代充靠谱吗？</title><link>https://www.v2ex.com/t/1267407#reply11</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267407</guid><pubDate>Thu, 24 Dec 2026 16:18:51 +0000</pubDate><description>
 	
 	</description></item><item><title>[汽车] 卖车买车记</title><link>https://www.v2ex.com/t/1267406#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267406</guid><pubDate>Thu, 24 Dec 2026 16:14:07 +0000</pubDate><description>
 	&lt;h1&gt;告别我的老油车&lt;/h1&gt;
@@ -408,7 +768,7 @@ Telegram（HR 直联）：@hr_John_work&lt;br/&gt;
 笛子，甚至每个厂家，定价很刻意，稍微中高配，就贵那么几万块，多一点很需要但是又不贵的功能&lt;br/&gt;
 笛子祖传手艺，粗糙，座位下的布线都没隐藏好，雨刮器刮起来滋滋响，甚至车友连 20 多万的唐三代也是如此&lt;/p&gt;
 
-	</description></item><item><title>[职场话题] 圣诞节大家公司有活动吗？</title><link>https://www.v2ex.com/t/1267405#reply2</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267405</guid><pubDate>Thu, 24 Dec 2026 16:01:11 +0000</pubDate><description>
+	</description></item><item><title>[职场话题] 圣诞节大家公司有活动吗？</title><link>https://www.v2ex.com/t/1267405#reply3</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267405</guid><pubDate>Thu, 24 Dec 2026 16:01:11 +0000</pubDate><description>
 	&lt;p&gt;我公司今年活动是交换礼物和抽奖&lt;/p&gt;
 
 	</description></item><item><title>[分享创造] 做了个 AI 穿搭评分小站，看看今天这身衣服搭不搭</title><link>https://www.v2ex.com/t/1267404#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267404</guid><pubDate>Thu, 24 Dec 2026 15:42:44 +0000</pubDate><description>
@@ -428,7 +788,7 @@ Telegram（HR 直联）：@hr_John_work&lt;br/&gt;
 官网 &lt;a href="https://dengdai68.github.io/Baton/" rel="nofollow"&gt;https://dengdai68.github.io/Baton/&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;最想听听大家的经验。如果你能把日常工作中的一步交给第二个 AI，你会选查资料、动手改，还是最后挑错？为什么？&lt;/p&gt;
 
-	</description></item><item><title>[程序员] 开源的 WinD-Plus：让多显示器模式的 Win + D 只作用于当前显示器屏幕，不打扰另一个屏幕的心流</title><link>https://www.v2ex.com/t/1267402#reply1</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267402</guid><pubDate>Thu, 24 Dec 2026 15:40:20 +0000</pubDate><description>
+	</description></item><item><title>[程序员] 开源的 WinD-Plus：让多显示器模式的 Win + D 只作用于当前显示器屏幕，不打扰另一个屏幕的心流</title><link>https://www.v2ex.com/t/1267402#reply2</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267402</guid><pubDate>Thu, 24 Dec 2026 15:40:20 +0000</pubDate><description>
 	&lt;p&gt;多显示器用户应该都遇到过这个痛点：副屏正开着文档、视频、设计图或会议，主屏想回桌面找个文件，顺手按了一下 &lt;code&gt;Win + D&lt;/code&gt;，结果&lt;strong&gt;所有屏幕的窗口全被最小化了&lt;/strong&gt;，副屏的工作流直接被打断，又要手动恢复副屏。&lt;/p&gt;
 &lt;p&gt;开源小工具 &lt;strong&gt;WinD-Plus&lt;/strong&gt; 可以轻松解决这个问题了，C++原生 API，exe 不到 300KB。&lt;/p&gt;
 &lt;h3&gt;相关链接&lt;/h3&gt;
@@ -637,683 +997,5 @@ print(resp.choices[0].message.content)
 &lt;p&gt;感觉有点像小时候同学之间互送圣诞贺卡，只不过搬到了线上。&lt;/p&gt;
 &lt;p&gt;目前免费，无需注册，感兴趣的 V 友可以玩玩，也欢迎吐槽一下交互和视觉效果，尤其是手机端的流畅度。&lt;/p&gt;
 &lt;p&gt;祝大家平安夜快乐，也祝各位独立开发者明年都能做出有人喜欢、有人付费的产品哈哈。&lt;/p&gt;
-
-	</description></item><item><title>[macOS] 没忍住重新发明轮子：ilinstat 一个 macOS 状态栏负载监控</title><link>https://www.v2ex.com/t/1267395#reply1</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267395</guid><pubDate>Thu, 24 Dec 2026 14:37:02 +0000</pubDate><description>
-	&lt;p&gt;由于我只关注 CPU、内存和发热状态，所以只开发了这三个负载监控点。&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://stat.ilin.app" rel="nofollow"&gt;ilinstat official   &lt;/a&gt;开源免费，AppStore 正在审核，不知道国区能不能上架。&lt;/p&gt;
-&lt;p&gt;好玩的地方在于可以不是数字。左眼是 CPU、右眼是内存、老吴是电脑太热了&lt;/p&gt;
-&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/uFo9oD7.jpeg"/&gt;&lt;/p&gt;
-&lt;p&gt;还有别的显示选项，也可以自定义。&lt;/p&gt;
-&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/9ip4BWW.jpeg"/&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/5FpLrDK.jpeg"/&gt;&lt;/p&gt;
-&lt;p&gt;应该不怎么会扩展别的功能了，外面也太多功能更加丰富的工具。&lt;/p&gt;
-&lt;p&gt;会不定时更新一些好玩有趣的功能。可以在 GitHub 或此贴回报 bug，AI 每 12 个小时会抓取并修复。&lt;/p&gt;
-
-	</description></item><item><title>[程序员] 有多少兄弟已经靠独立开发或者 OPC，稳定月入 1w+ 了？</title><link>https://www.v2ex.com/t/1267393#reply14</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267393</guid><pubDate>Thu, 24 Dec 2026 14:32:08 +0000</pubDate><description>
-	&lt;p&gt;AI 这么猛，感觉被裁只是时间问题，一直靠上班也不是个办法。想提前给自己找路子。&lt;br/&gt;
-主要想知道各位做得什么类型产品？到可以稳定收入（连续 3 个月）花了多久时间？&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 非常好用的 markdown 编辑器</title><link>https://www.v2ex.com/t/1267392#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267392</guid><pubDate>Thu, 24 Dec 2026 14:17:43 +0000</pubDate><description>
-	&lt;p&gt;留下一张干净的纸，把注意力完全交还给文字。&lt;/p&gt;
-&lt;p&gt;MarkLite 是一款面向开发者、写作者与效率控的开源本地桌面工作台。它用不到 2 MB 的轻巧体量，融合了 Typora 风格的真·所见即所得 Markdown 写作、104 款视觉风格主题、Word / Excel / PDF / EPUB / CAD (DXF) / 图片 / APK / HAR 全格式秒开预览，以及 待办看板、个人日记本、全局超级启动器与剪贴板历史。&lt;/p&gt;
-&lt;p&gt;无账号强绑、无云端追踪、无广告弹窗、秒开即用。&lt;br/&gt;
-体验地址 &lt;a href="https://a8655099449.github.io/markLite/" rel="nofollow"&gt;https://a8655099449.github.io/markLite/&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 一个非技术出身的人，用 AI 做了第二个出海工具站，分享一下近期的实践</title><link>https://www.v2ex.com/t/1267391#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267391</guid><pubDate>Thu, 24 Dec 2026 14:16:52 +0000</pubDate><description>
-	&lt;p&gt;一、关于我&lt;/p&gt;
-&lt;p&gt;我本身是做营销咨询和培训的，也是一名创业者，在国内创业 6 年，没有编程背景。最近开始学习出海建站，想尝试借助 AI，把从产品开发到商业化的整个流程跑通。&lt;/p&gt;
-&lt;p&gt;而且也在考虑，2027 年做什么，出海建站是个好赛道。&lt;/p&gt;
-&lt;p&gt;第一个网站做的是热点词，上线后短时间内拿到了一些流量，单日 Google 曝光超过 1.5 万，也有一部分流量来自 ChatGPT。但目前还没赚到钱，算是交了一笔学费。&lt;/p&gt;
-&lt;p&gt;二、第二个网站的选词逻辑&lt;/p&gt;
-&lt;p&gt;这次想换一个思路，不再追热点，而是找一个长期有稳定搜索需求的老词。&lt;/p&gt;
-&lt;p&gt;而且还一点，总归是要在没有热点的情况下，怎么能持续稳定运营且赚到钱才是关键。&lt;/p&gt;
-&lt;p&gt;所以最后选中了 time sheet calculator，美国月搜索量约 3.3 万，KD 20。&lt;/p&gt;
-&lt;p&gt;之前做营销，更多是基于产品去找用户。而出海工具站的逻辑，是先找到用户需求，再围绕需求去做产品。这也是我觉得这个模式比较有意思的地方。&lt;/p&gt;
-&lt;p&gt;所以后面的词都会围绕工具，搞一些能赚钱的业务才是重点。&lt;/p&gt;
-&lt;p&gt;三、关于产品&lt;/p&gt;
-&lt;p&gt;网站叫 HourBrief，是一个面向海外用户的在线工时计算器。&lt;/p&gt;
-&lt;p&gt;目前主要实现了以下功能：&lt;/p&gt;
-&lt;p&gt;免费使用，无需注册。&lt;/p&gt;
-&lt;p&gt;支持不同工资结算周期。&lt;/p&gt;
-&lt;p&gt;支持午休、加班及多人计算。&lt;/p&gt;
-&lt;p&gt;支持免费 CSV 导出和付费 PDF 报告。&lt;/p&gt;
-&lt;p&gt;商业模式也比较简单，采用一次性付费买断，不做订阅制。&lt;/p&gt;
-&lt;p&gt;网站地址：&lt;a href="https://timesheetcalculatorapp.com/" rel="nofollow"&gt;https://timesheetcalculatorapp.com/&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;四、目前的进展和遇到的问题&lt;/p&gt;
-&lt;p&gt;网站从 12 月 11 日开始搭建，到现在差不多两周。&lt;/p&gt;
-&lt;p&gt;因为中途出差 1 周，外加去哥飞的深圳出海大会线下 3 天，还跑了趟香港开港卡等一系列流程。所以耽误了几天。&lt;/p&gt;
-&lt;p&gt;这两周除了开发网站，还做了支付接入、邮件服务、订单找回、SEO 优化、外链建设等一系列事情。&lt;/p&gt;
-&lt;p&gt;所以 23 号下午才上线，目前首页已经被 Google 收录，但还没有出词。接下来准备继续补充长尾关键词页面、建设外链，同时尝试通过 GEO 获取 AI 搜索推荐流量。&lt;/p&gt;
-&lt;p&gt;也想请教一下有出海建站经验的朋友：&lt;/p&gt;
-&lt;p&gt;新站从收录到出词，大家一般经历了多长时间？&lt;/p&gt;
-&lt;p&gt;这种免费工具加一次性付费的商业模式，有没有实际跑通过的朋友？&lt;/p&gt;
-&lt;p&gt;欢迎交流，也欢迎大家体验一下网站，提提建议。&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 做了个本地 Swift 代理 PrefixLens，用来抓 Claude/OpenAI Prompt Cache 突然失效的具体字节位置（MIT CLI 开源）</title><link>https://www.v2ex.com/t/1267389#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267389</guid><pubDate>Thu, 24 Dec 2026 14:06:28 +0000</pubDate><description>
-	&lt;p&gt;最近调 Claude 和 OpenAI API 写 Agent 的时候被 Prompt Caching 坑惨了。明明加了 cache_control，账单里 cache_read_input_tokens 却经常莫名其妙掉成 0，肉眼翻几万 token 的 JSON 根本找不到哪一帧破了前缀。&lt;/p&gt;
-&lt;p&gt;后来排查下来大多是几个很隐蔽的坑：系统提示词里夹了动态时间戳、JSON 序列化 key 顺序飘了、或者 tools 数组顺序变了一位。&lt;/p&gt;
-&lt;p&gt;干脆用 Swift 6 写了个纯本地的诊断工具 PrefixLens，跑在 127.0.0.1:4141 做零 MITM 反向代理（不用装根证书，SSE 透传延迟 &amp;lt;1ms），落本地 SQLite WAL 前自动剥离 API Key 和 JWT，直接把缓存失效的精确字节偏移和叶子 JSONPath 高亮出来，也带了离线 Shadow Replay 和 CI 门控（prefixlens ci-check）。&lt;/p&gt;
-&lt;p&gt;核心 CLI 和引擎已经 MIT 开源，终端党可以直接白嫖：&lt;br/&gt;
-&lt;a href="https://github.com/bearcatty/prefixlens" rel="nofollow"&gt;https://github.com/bearcatty/prefixlens&lt;/a&gt;&lt;br/&gt;
-brew install bearcatty/tap/prefixlens&lt;/p&gt;
-&lt;p&gt;另外配了个原生 macOS 桌面端（v1.2.2，Apple 公证 Universal DMG，打开自带交互示例不用先配代理就能看效果，免邮箱 14 天完整试用，喜欢再买断）：&lt;br/&gt;
-&lt;a href="https://prefixlens.com" rel="nofollow"&gt;https://prefixlens.com&lt;/a&gt;&lt;br/&gt;
-brew install --cask bearcatty/tap/prefixlens&lt;/p&gt;
-&lt;p&gt;刚迭代完首启示例和 Homebrew Cask，来 V 站请各位大佬拍砖，如果有碰到奇怪的 Anthropic/OpenAI/Gemini 缓存失效场景或者 CLI 兼容问题欢迎直接回帖或提 issue，我来补测试。&lt;/p&gt;
-
-	</description></item><item><title>[WORLD] WORLD 0.90.4｜七岛地块汇总（12/24）</title><link>https://www.v2ex.com/t/1267387#reply4</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267387</guid><pubDate>Thu, 24 Dec 2026 13:51:49 +0000</pubDate><description>
-	&lt;hr/&gt;
-&lt;h2&gt;一、全图总览&lt;/h2&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;指标&lt;/th&gt;
-&lt;th align="center"&gt;数值&lt;/th&gt;
-&lt;th align="left"&gt;备注&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;地块总数&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;682&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;覆盖全部 7 座岛屿&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;已售 / 已认领&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;26&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;占比 &lt;code&gt;3.8%&lt;/code&gt;（12/22 时仅 3 块）&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;未售 / 空闲&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;656&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;占比 &lt;strong&gt;&lt;code&gt;96.2%&lt;/code&gt;&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;价格区间&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;&lt;code&gt;50 银&lt;/code&gt; ~ &lt;code&gt;5 金&lt;/code&gt;&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;最低 &lt;code&gt;Anarnórë&lt;/code&gt;，最高 &lt;code&gt;Helkanórë&lt;/code&gt; / &lt;code&gt;Tol Lómë&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;h3&gt;全图价格档位分布&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;价格区间&lt;/th&gt;
-&lt;th align="center"&gt;地块数&lt;/th&gt;
-&lt;th align="center"&gt;占比&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;code&gt;&amp;lt; 1 金&lt;/code&gt;（&lt;code&gt;50 ~ 99 银&lt;/code&gt;）&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;353&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;51.8%&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;code&gt;1 ~ 2 金&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;249&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;36.5%&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;code&gt;2 ~ 3 金&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;44&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;6.5%&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;code&gt;3 ~ 4 金&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;20&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;2.9%&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;code&gt;4 ~ 5 金&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;12&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;1.8%&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;code&gt;≥ 5 金&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;4&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;0.6%&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;hr/&gt;
-&lt;h2&gt;二、各岛地块与未售价格表&lt;/h2&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;岛名&lt;/th&gt;
-&lt;th align="left"&gt;含义&lt;/th&gt;
-&lt;th align="center"&gt;总数&lt;/th&gt;
-&lt;th align="center"&gt;已售&lt;/th&gt;
-&lt;th align="center"&gt;&lt;strong&gt;未售&lt;/strong&gt;&lt;/th&gt;
-&lt;th align="center"&gt;最低价&lt;/th&gt;
-&lt;th align="center"&gt;中位数&lt;/th&gt;
-&lt;th align="center"&gt;均价&lt;/th&gt;
-&lt;th align="center"&gt;最高价&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Aldanórë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;树之地&lt;/td&gt;
-&lt;td align="center"&gt;486&lt;/td&gt;
-&lt;td align="center"&gt;18&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;468&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;56 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;1 金 02 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;1 金 19 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;4 金 56 银&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Anarnórë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;日之地&lt;/td&gt;
-&lt;td align="center"&gt;158&lt;/td&gt;
-&lt;td align="center"&gt;6&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;152&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;&lt;code&gt;50 银&lt;/code&gt;&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;76 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;&lt;code&gt;78.6 银&lt;/code&gt;&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;1 金 75 银&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Nárondo&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;火之石&lt;/td&gt;
-&lt;td align="center"&gt;17&lt;/td&gt;
-&lt;td align="center"&gt;0&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;17&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;2 金 20 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;2 金 56 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;2 金 61 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;3 金 20 银&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Ehtelë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;泉水&lt;/td&gt;
-&lt;td align="center"&gt;8&lt;/td&gt;
-&lt;td align="center"&gt;0&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;8&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;3 金 48 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;3 金 94.5 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;3 金 93 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;4 金 24 银&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Laiquahresta&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;绿之岸&lt;/td&gt;
-&lt;td align="center"&gt;6&lt;/td&gt;
-&lt;td align="center"&gt;0&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;6&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;3 金 56 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;3 金 87.5 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;3 金 89 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;4 金 46 银&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Helkanórë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;冰之地&lt;/td&gt;
-&lt;td align="center"&gt;5&lt;/td&gt;
-&lt;td align="center"&gt;1&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;4&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;4 金 41 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;5 金&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;4 金 85 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;&lt;code&gt;5 金&lt;/code&gt;&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Tol Lómë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="left"&gt;暮之岛&lt;/td&gt;
-&lt;td align="center"&gt;2&lt;/td&gt;
-&lt;td align="center"&gt;1&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;1&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;4 金 89 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;4 金 94.5 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;code&gt;4 金 95 银&lt;/code&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;strong&gt;&lt;code&gt;5 金&lt;/code&gt;&lt;/strong&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;hr/&gt;
-&lt;h2&gt;三、各岛未售最便宜 / 最贵参考&lt;/h2&gt;
-&lt;h3&gt;1. Aldanórë（未售 468 块）&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;最便宜&lt;/strong&gt;：&lt;code&gt;#1032&lt;/code&gt; &lt;strong&gt;&lt;code&gt;56 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-1174, -99)&lt;/code&gt; · &lt;code&gt;#1210&lt;/code&gt; &lt;strong&gt;&lt;code&gt;57 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-1123, -149)&lt;/code&gt; · &lt;code&gt;#1006&lt;/code&gt; &lt;strong&gt;&lt;code&gt;58 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-1228, 16)&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;最贵&lt;/strong&gt;：&lt;code&gt;#1377&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 71 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(478, 832)&lt;/code&gt; · &lt;code&gt;#1270&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 68 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(508, 858)&lt;/code&gt; · &lt;code&gt;#1472&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 46 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-448, 739)&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;2. Anarnórë（未售 152 块）&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;最便宜&lt;/strong&gt;：&lt;code&gt;#1552&lt;/code&gt; / &lt;code&gt;#1556&lt;/code&gt; / &lt;code&gt;#1560&lt;/code&gt; 均为 &lt;strong&gt;&lt;code&gt;50 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(4022~4066, 2946~2984)&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;最贵&lt;/strong&gt;：&lt;code&gt;#1648&lt;/code&gt; &lt;strong&gt;&lt;code&gt;1 金 75 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(2551, 2392)&lt;/code&gt; · &lt;code&gt;#1640&lt;/code&gt; &lt;strong&gt;&lt;code&gt;1 金 23 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(2518, 2800)&lt;/code&gt; · &lt;code&gt;#1619&lt;/code&gt; &lt;strong&gt;&lt;code&gt;1 金 23 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(2477, 2788)&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;3. Nárondo（未售 17 块，全部空闲）&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;最便宜&lt;/strong&gt;：&lt;code&gt;#1668&lt;/code&gt; &lt;strong&gt;&lt;code&gt;2 金 20 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-2460, -3704)&lt;/code&gt; · &lt;code&gt;#1669&lt;/code&gt; &lt;strong&gt;&lt;code&gt;2 金 23 银&lt;/code&gt;&lt;/strong&gt; · &lt;code&gt;#1666&lt;/code&gt; &lt;strong&gt;&lt;code&gt;2 金 26 银&lt;/code&gt;&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;最贵&lt;/strong&gt;：&lt;code&gt;#1664&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 20 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-1067, -3090)&lt;/code&gt; · &lt;code&gt;#1663&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 18 银&lt;/code&gt;&lt;/strong&gt; · &lt;code&gt;#1660&lt;/code&gt; &lt;strong&gt;&lt;code&gt;2 金 96 银&lt;/code&gt;&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;4. Ehtelë（未售 8 块，全部空闲）&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;最便宜&lt;/strong&gt;：&lt;code&gt;#1655&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 48 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(5074, -637)&lt;/code&gt; · &lt;code&gt;#1657&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 62 银&lt;/code&gt;&lt;/strong&gt; · &lt;code&gt;#1656&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 82 银&lt;/code&gt;&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;最贵&lt;/strong&gt;：&lt;code&gt;#1654&lt;/code&gt; &lt;strong&gt;&lt;code&gt;4 金 24 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(5119, -611)&lt;/code&gt; · &lt;code&gt;#1658&lt;/code&gt; &lt;strong&gt;&lt;code&gt;4 金 23 银&lt;/code&gt;&lt;/strong&gt; · &lt;code&gt;#1652&lt;/code&gt; &lt;strong&gt;&lt;code&gt;4 金 16 银&lt;/code&gt;&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;5. Laiquahresta（未售 6 块，全部空闲）&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;最便宜&lt;/strong&gt;：&lt;code&gt;#1489&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 56 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-3349, 1928)&lt;/code&gt; · &lt;code&gt;#1492&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 57 银&lt;/code&gt;&lt;/strong&gt; · &lt;code&gt;#1491&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 86 银&lt;/code&gt;&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;最贵&lt;/strong&gt;：&lt;code&gt;#1490&lt;/code&gt; &lt;strong&gt;&lt;code&gt;4 金 46 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-3307, 1931)&lt;/code&gt; · &lt;code&gt;#1487&lt;/code&gt; &lt;strong&gt;&lt;code&gt;4 金 02 银&lt;/code&gt;&lt;/strong&gt; · &lt;code&gt;#1488&lt;/code&gt; &lt;strong&gt;&lt;code&gt;3 金 89 银&lt;/code&gt;&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;6. Helkanórë（未售 4 块）&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;#1676&lt;/code&gt; &lt;strong&gt;&lt;code&gt;4 金 41 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-3965, -1613)&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;#1678&lt;/code&gt; &lt;strong&gt;&lt;code&gt;4 金 85 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-4158, -1508)&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;#1677&lt;/code&gt; &lt;strong&gt;&lt;code&gt;5 金&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-3981, -1574)&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;#1679&lt;/code&gt; &lt;strong&gt;&lt;code&gt;5 金&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(-4021, -1592)&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3&gt;7. Tol Lómë（仅剩 1 块未售）&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;#1682&lt;/code&gt; &lt;strong&gt;&lt;code&gt;4 金 89 银&lt;/code&gt;&lt;/strong&gt; &lt;code&gt;(2422, -3008)&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr/&gt;
-&lt;h2&gt;四、已认领地块编号（共 26 块）&lt;/h2&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;岛屿&lt;/th&gt;
-&lt;th align="center"&gt;已认领数&lt;/th&gt;
-&lt;th align="left"&gt;地块 ID&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Aldanórë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;18&lt;/td&gt;
-&lt;td align="left"&gt;&lt;code&gt;#1016&lt;/code&gt; · &lt;code&gt;#1119&lt;/code&gt; · &lt;code&gt;#1121&lt;/code&gt; · &lt;code&gt;#1122&lt;/code&gt; · &lt;code&gt;#1203&lt;/code&gt; · &lt;code&gt;#1245&lt;/code&gt; · &lt;code&gt;#1266&lt;/code&gt; · &lt;code&gt;#1267&lt;/code&gt; · &lt;code&gt;#1269&lt;/code&gt; · &lt;code&gt;#1378&lt;/code&gt; · &lt;code&gt;#1404&lt;/code&gt; · &lt;code&gt;#1419&lt;/code&gt; · &lt;code&gt;#1420&lt;/code&gt; · &lt;code&gt;#1451&lt;/code&gt; · &lt;code&gt;#1452&lt;/code&gt; · &lt;code&gt;#1470&lt;/code&gt; · &lt;code&gt;#1474&lt;/code&gt; · &lt;code&gt;#1484&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Anarnórë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;6&lt;/td&gt;
-&lt;td align="left"&gt;&lt;code&gt;#1495&lt;/code&gt; · &lt;code&gt;#1534&lt;/code&gt; · &lt;code&gt;#1539&lt;/code&gt; · &lt;code&gt;#1547&lt;/code&gt; · &lt;code&gt;#1549&lt;/code&gt; · &lt;code&gt;#1647&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Helkanórë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;1&lt;/td&gt;
-&lt;td align="left"&gt;&lt;code&gt;#1680&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;&lt;strong&gt;Tol Lómë&lt;/strong&gt;&lt;/td&gt;
-&lt;td align="center"&gt;1&lt;/td&gt;
-&lt;td align="left"&gt;&lt;code&gt;#1681&lt;/code&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;
-	</description></item><item><title>[酷工作] 线上岗位，技术大佬看过来
-后端工程师（高级/资深 Golang 开发工程师-视频播放方向）
-薪资范围 30-45k · 远程
-高级算法工程师 40-60k · 远程</title><link>https://www.v2ex.com/t/1267386#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267386</guid><pubDate>Thu, 24 Dec 2026 13:48:02 +0000</pubDate><description>
-	&lt;p&gt;后端工程师（高级/资深 Golang 开发工程师-视频播放方向）&lt;/p&gt;
-&lt;p&gt;薪资范围 30-45k · 远程&lt;/p&gt;
-&lt;p&gt;岗位职责：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;负责短剧、长短视频平台后端核心服务的设计与开发，包括播放、会员、支付、内容分发等业务模块；&lt;/li&gt;
-&lt;li&gt;负责播放链路的后端优化：播放地址签发与鉴权、多 CDN 调度与选线、地域优先、失败重试与降级，持续提升首帧速度和播放成功率；&lt;/li&gt;
-&lt;li&gt;负责视频资源库、转码、切片（HLS/DASH）、防盗链、加密等媒体处理链路的建设与维护；&lt;/li&gt;
-&lt;li&gt;参与多站点（站群）统一架构建设，抽象公共服务，支持多产品快速复制上线；&lt;/li&gt;
-&lt;li&gt;负责高并发场景下的性能优化、容量评估和故障排查，保障线上服务稳定；&lt;/li&gt;
-&lt;li&gt;参与技术方案评审和代码评审，沉淀技术规范，带教初中级工程师（资深岗）。&lt;br/&gt;
-任职要求：&lt;/li&gt;
-&lt;li&gt;本科及以上学历，5 年以上后端开发经验，3 年以上 Golang 实际项目经验；资深岗要求 8 年以上，并有架构设计或团队带领经验；&lt;/li&gt;
-&lt;li&gt;熟悉 Golang 并发模型、GC 和性能调优，熟练使用 Gin、gRPC、Kratos 或 Go-Zero 等框架；&lt;/li&gt;
-&lt;li&gt;有视频、直播、短剧平台的播放相关开发经验，熟悉 HLS/DASH 协议、CDN 原理、播放鉴权与防盗链，了解 FFmpeg 转码流程；&lt;/li&gt;
-&lt;li&gt;熟悉 MySQL、Redis、Kafka 或 RocketMQ，有分库分表、缓存设计、消息削峰经验；有 ClickHouse、Elasticsearch 使用经验者优先；&lt;/li&gt;
-&lt;li&gt;熟悉微服务架构，了解 Docker、Kubernetes 及服务治理（限流、熔断、链路追踪）；&lt;/li&gt;
-&lt;li&gt;有千万级用户或高并发项目经验，独立处理过线上重大故障者优先；&lt;/li&gt;
-&lt;li&gt;有海外业务、多 CDN 调度、PHP/Node.js 系统迁移 Go 经验者优先；&lt;/li&gt;
-&lt;li&gt;责任心强，沟通顺畅，能在远程协作环境下自驱推进工作。&lt;br/&gt;
-加分项：&lt;/li&gt;
-&lt;li&gt;有播放质量监控体系建设经验（首帧耗时、卡顿率、播放成功率）；&lt;/li&gt;
-&lt;li&gt;有会员、支付、广告变现系统开发经验；&lt;/li&gt;
-&lt;li&gt;熟练使用 AI 编程工具提升研发效率。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;简历投递：&lt;a href="mailto:linlinli88200@gmail.com"&gt;linlinli88200@gmail.com&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;高级算法工程师  40-60k · 远程&lt;/p&gt;
-&lt;p&gt;岗位职责&lt;br/&gt;
-1.负责搜索、推荐或广告场景中召回、粗排、精排、重排、出价、策略等至少一个环节的算法设计与迭代；&lt;br/&gt;
-2.独立完成“模型设计 → 离线训练 → 在线部署 → A/B 实验 → 指标提升”的完整闭环，推动算法在业务中落地；&lt;br/&gt;
-3.基于大规模数据进行特征工程、模型训练与效果分析，持续优化核心业务指标；&lt;br/&gt;
-4.独立设计并分析 A/B 实验，通过数据分析定位问题、提出优化方案并驱动迭代；&lt;br/&gt;
-5.与工程、产品、数据等团队协作，保障算法服务稳定上线与持续优化。&lt;br/&gt;
-任职要求&lt;br/&gt;
-1.本科及以上学历，5 年以上搜索/推荐/广告算法相关经验；&lt;br/&gt;
-2.熟练掌握 Python，并至少掌握 C++/Go 中一门生产级语言；&lt;br/&gt;
-3.具备大规模数据处理经验，熟悉 Hadoop/Spark 等大数据处理工具；&lt;br/&gt;
-4.在召回、粗排、精排、重排、出价、策略中至少一个环节有完整的工业级落地 5.经验，能清晰说明从模型设计、离线训练、在线部署、A/B 实验到指标提升的闭环；&lt;br/&gt;
-6.熟悉 TensorFlow/PyTorch，具备分布式训练或在线推理优化的实际经验；&lt;br/&gt;
-7.具备独立设计 A/B 实验、通过数据分析定位问题和驱动迭代的能力。&lt;br/&gt;
-加分项&lt;br/&gt;
-有 LLM 微调/后训练（SFT/RLHF/DPO）、RAG、Agent 系统开发经验；&lt;br/&gt;
-广告方向：有强化学习出价、竞价机制、预算调控经验者优先；&lt;br/&gt;
-搜索方向：有生成式召回、Semantic ID、Query 理解/相关性模型经验者优先；&lt;br/&gt;
-推荐方向：有冷启动、序列建模、多场景迁移、生成式推荐经验者优先。&lt;/p&gt;
-&lt;p&gt;简历投递：&lt;a href="mailto:linlinli88200@gmail.com"&gt;linlinli88200@gmail.com&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[问与答] [荐片] 有哪些让你一口气看完全集的电视剧 ？</title><link>https://www.v2ex.com/t/1267385#reply1</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267385</guid><pubDate>Thu, 24 Dec 2026 13:42:19 +0000</pubDate><description>
-	&lt;p&gt;剧荒了，求推荐好看的剧&lt;/p&gt;
-
-	</description></item><item><title>[游戏] ns2 下载游戏太慢，有啥妙招？</title><link>https://www.v2ex.com/t/1267384#reply1</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267384</guid><pubDate>Thu, 24 Dec 2026 13:37:46 +0000</pubDate><description>
-	&lt;p&gt;求指教&lt;/p&gt;
-
-	</description></item><item><title>[分享发现] 我开发了一个英语原著阅读工具 Gloaming Reader</title><link>https://www.v2ex.com/t/1267383#reply5</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267383</guid><pubDate>Thu, 24 Dec 2026 13:27:15 +0000</pubDate><description>
-	&lt;p&gt;我平常读英文电子书，用得最多的是 Apple Books，也试过几款别的阅读器，一直不太顺手。卡在的不是「有没有书看」，而是一查词、一查句，人就离开当前阅读环境了，切换来切换去很烦。&lt;/p&gt;
-&lt;p&gt;比如遇到一个不认识的词，我想知道的是：在这句话里它是什么意思，而不是切去词典 App 看一串义项，再切回来找刚才读到哪。整句语法拐不过来、或者想看一下中文意思的时候，我也希望别复制粘贴到别的地方，就在当前阅读环境里解决。&lt;/p&gt;
-&lt;p&gt;再进一步，有时候还想对着这句话问两句：这句结构怎么回事、作者在这儿到底想说什么、有没有别的含义。所以后来自己做了个阅读器（Gloaming Reader / 书灯阅读）：自己传 EPUB，查词、看句、问 AI 都尽量留在同一页里，少打断阅读那点上下文。&lt;/p&gt;
-&lt;p&gt;线上：&lt;a href="https://app.gloamingreader.com/" rel="nofollow"&gt;https://app.gloamingreader.com/&lt;/a&gt;&lt;br/&gt;
-源码：&lt;a href="https://github.com/zguiyang/gloaming-reader" rel="nofollow"&gt;https://github.com/zguiyang/gloaming-reader&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;技术栈 Next.js、PostgreSQL、Redis、S3 兼容存储，只读自己上传的 EPUB，没有书城和推荐流。托管版有免费档（AI 和朗读有每日额度），自部署不收订阅，模型可以自己配，也可以关掉 AI。&lt;/p&gt;
-
-	</description></item><item><title>[问与答] 在 JJ 象棋打排位全是 AI</title><link>https://www.v2ex.com/t/1267382#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267382</guid><pubDate>Thu, 24 Dec 2026 13:04:46 +0000</pubDate><description>
-	&lt;p&gt;用 gpt 实现自动象棋，去 JJ 象棋打排位，结果打到战神局，上面全是 AI，我以为我能横扫 100% 胜率，结果胜率只有 93%，都这么吊嘛&lt;/p&gt;
-
-	</description></item><item><title>[OpenAI] 出 ChatGPT Cyber Blue</title><link>https://www.v2ex.com/t/1267381#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267381</guid><pubDate>Thu, 24 Dec 2026 13:02:43 +0000</pubDate><description>
-	&lt;p&gt;手上有 ChatGPT Cyber Blue 出，有需要的 V 友可以私聊我。&lt;/p&gt;
-&lt;p&gt;价格和具体细节 TG 上聊，感兴趣的可以直接来问。&lt;/p&gt;
-&lt;p&gt;TG：@andeliexin&lt;/p&gt;
-
-	</description></item><item><title>[iDev] App 上架后的运营求教！看着数据干着急</title><link>https://www.v2ex.com/t/1267380#reply17</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267380</guid><pubDate>Thu, 24 Dec 2026 12:58:51 +0000</pubDate><description>
-	&lt;p&gt;做了个 iOS 小工具 Pincasa。上架美区不到一周，第一次做运营，把踩坑记录一下。&lt;/p&gt;
-&lt;p&gt;Apple Ads 实测&lt;br/&gt;
-开了 Apple Ads（有 100 刀赠金），想蹭下圣诞流量。前几天几乎零点击，昨天让 AI 换了并新增了几个关键词，终于开始跑量：&lt;br/&gt;
-花费 16 刀，10 次点击，2 次下载&lt;br/&gt;
-CPC ≈ 2 刀，CPI = 16 刀&lt;br/&gt;
-点击→下载 2/10，样本太小，不敢下结论&lt;br/&gt;
-App Store 的获客成本比想象中高不少，运营也比开发难拿捏得多。&lt;/p&gt;
-&lt;p&gt;备案&lt;br/&gt;
-国区备案前天提交、昨天通过了，国区已经上架，所以目前先发美区。美区链接国区实测可以直接打开下载，想试的朋友不用切区。&lt;/p&gt;
-&lt;p&gt;App Store：&lt;a href="https://apps.apple.com/us/app/pincasa/id6847625126" rel="nofollow"&gt;https://apps.apple.com/us/app/pincasa/id6847625126&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;Landing：&lt;a href="https://pincasa.app" rel="nofollow"&gt;https://pincasa.app&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;新的 1.1 Beta 版本也同步上线了 TestFlight,做了蛮多改进，希望能在元旦前正式上线吧，商店元数据有好多想再优化一下的，比较耗时。&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://testflight.apple.com/join/1BQeRZGV" rel="nofollow"&gt;https://testflight.apple.com/join/1BQeRZGV&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;想请教几个问题：&lt;br/&gt;
-关键词该投品牌词还是品类词 / 竞品词？&lt;br/&gt;
-100 刀赠金怎么分配、跑多久才看得出效果？&lt;br/&gt;
-商店截图和 Landing 页，先优化哪个更值？&lt;/p&gt;
-&lt;p&gt;有做独立开发和投放的兄弟欢迎拍砖。需要优惠码的话回帖或私信我，管够。&lt;/p&gt;
-
-	</description></item><item><title>[Apple] 我为家里运营商 IPTV 组播写了个播放器：FCC 快速换台 + 1080i 反交错，Android TV / macOS 已可下载，tvOS 筹备上架</title><link>https://www.v2ex.com/t/1267376#reply6</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267376</guid><pubDate>Thu, 24 Dec 2026 12:25:12 +0000</pubDate><description>
-	&lt;p&gt;大家好，我是 tivinbplus 的开发者。做它的起因很具体：家里宽带自带 IPTV 组播，运营商机顶盒体验差，我把组播接进软路由、用 rtp2httpd 转成 HTTP 单播后，想在 Apple TV / Android TV 上看。试了一圈现有播放器，三个问题一直没解决好：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;换台慢。播放列表里明明带了运营商的 FCC（Fast Channel Change）参数，不少播放器直接忽略，按下遥控器要等好几秒才出画面；&lt;/li&gt;
-&lt;li&gt;1080i 隔行流画面梳齿、锯齿。国内运营商源大量是 1080i，Apple TV 上尤其明显；&lt;/li&gt;
-&lt;li&gt;帧率/动态范围切换时电视、投影频繁黑屏握手，换个台黑一下。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;所以我自己写了一个，核心思路是三端共用一个 Rust 内核：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;FCC 快速换台&lt;/strong&gt;：原样保留播放列表里的 FCC 参数，配合本地 loopback 代理做邻台预热和多源故障切换，换台时画面跟手；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;1080i 正确反交错&lt;/strong&gt;：tvOS/macOS 上隔行流走 FFmpeg bwdif 自适应反交错，渐进式 4K HEVC HDR10/HLG 走系统硬解直通；显示模式切换做了去重+冷却，缓解投影黑屏；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;启动直达直播&lt;/strong&gt;：没有首页、没有广告、没有账号。播放列表 › 分组 › 频道 › 节目单/回放是统一抽屉结构，万级频道本地 SQLite 搜索；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;本地优先&lt;/strong&gt;：M3U/M3U8、Xtream Codes、XMLTV EPG、回放都支持，数据只存设备本地，没有统计 SDK；&lt;/li&gt;
-&lt;li&gt;三端同一套规则：tvOS/macOS 是 SwiftUI + Rust（UniFFI），Android TV 是 Kotlin + Media3 硬解；界面 10 种语言。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;当前状态，先说清免得白跑：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Android TV v0.2.2 已可下载&lt;/strong&gt;（8.0+，APK 约 10M，侧载或 ADB 安装）；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;macOS v0.2.2 已可下载&lt;/strong&gt;（14+，Apple Silicon，DMG 约 13M；未公证的 GitHub 构建首次打开可能要去“隐私与安全性”里点“仍要打开”）；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;tvOS 还在走 App Store / TestFlight 筹备&lt;/strong&gt;，暂时下不了，上线后我再来更新这帖。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;边界也说清：这就是个纯播放器，&lt;strong&gt;不内置、不提供、不推荐任何频道或订阅&lt;/strong&gt;，需要导入你自己的 M3U/Xtream。组播 udp/rtp 源请先经 rtp2httpd/udpxy 转 HTTP 单播。&lt;/p&gt;
-&lt;p&gt;官网（含下载、SHA-256、侧载说明）：&lt;a href="https://wangyooujin.github.io/tivinbplus-site/" rel="nofollow"&gt;https://wangyooujin.github.io/tivinbplus-site/&lt;/a&gt;&lt;br/&gt;
-仓库：&lt;a href="https://github.com/wangyooujin/tivinbplus-site" rel="nofollow"&gt;https://github.com/wangyooujin/tivinbplus-site&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;最想听的反馈：不同运营商组播 + FCC 的实测换台体验、不同 Android TV 盒子的兼容性、1080i 源的画面表现。报问题麻烦带上设备型号、系统版本、应用版本，应用里有诊断浮层能看解码路径；&lt;strong&gt;不要发私人播放列表地址或账号凭据&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;谢谢 V 友。&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 做了一个 macOS 小工具：让 AI 在后台操作电脑时不用真锁屏，但屏幕不会裸奔</title><link>https://www.v2ex.com/t/1267375#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267375</guid><pubDate>Thu, 24 Dec 2026 12:20:08 +0000</pubDate><description>
-	&lt;p&gt;最近经常在 Mac 上挂着各类 Agent 跑长任务（像 Claude Code、Codex、豆包、WorkBuddy 配合浏览器自动化或 agent-desktop 这类无障碍桌面工具），人离开电脑时一直有个很膈应的两难：&lt;/p&gt;
-&lt;p&gt;真锁屏的话，macOS 一进 screen_locked 状态，走无障碍（AX）的桌面操作会直接报错失败，而且几秒后息屏、很快进空闲休眠，连后台跑着的长任务也会被整机挂起；不锁屏的话，整块屏幕亮在那儿裸奔，路过的人一眼看清聊天和代码，手欠碰下鼠标还可能把窗口点歪。&lt;/p&gt;
-&lt;p&gt;干脆自己用 Swift + Metal 写了个小工具 AgentCurtain，开源放 GitHub 上了（MIT，Apple Silicon macOS 14+）。&lt;/p&gt;
-&lt;p&gt;实现思路挺朴素的，没碰任何系统底层魔改：&lt;/p&gt;
-&lt;p&gt;按 ⌃⌘L 在所有显示器盖一层 assistiveTechHighWindow (1500) 的不透明窗口，底层保持解锁状态，同时挂一个可逆的 IOPMAssertion 防息屏防休眠（不改 pmset，带低电量自动释放）。底下的 CLI、浏览器 CDP、无障碍 AX 和单窗口截图照常干活，表面把视线、鼠标点击/拖拽、键盘输入、⌘Q、⌘Tab 切焦点和 ⌥⌘Esc 强退全部挡住。（顺带提一嘴：如果是那种靠“全屏截图 + 全局屏幕坐标点击”的纯视觉方案，截到和点到的也会是幕布本身，更适合配 AX 或 CDP 用。）&lt;br/&gt;
-怎么防止有人按 Esc 把幕布掀开看桌面？ 写第一版时自己踩了个坑：先关幕布再调 SACLockScreenImmediate 锁屏，中间会白白露出大概 1 秒桌面。后来改成先触发系统真锁屏，幕布托底盖着不动，2 秒后冻结渲染（锁屏期间 0 GPU 占用），直到监听到 com.apple.screenIsUnlocked 才把幕布撤掉，过渡期一帧桌面都不会闪出来。&lt;br/&gt;
-原本只做了个纯黑屏，用两天觉得太像死机，就用 SceneKit/Metal 纯代码搓了 6 个动态 3D 场景放进去（也留了极简纯黑档），菜单栏可以调速度、帧率（最高 120fps）和定时防休眠。&lt;/p&gt;
-&lt;p&gt;提前把两个边界摊开说清楚：&lt;/p&gt;
-&lt;p&gt;和系统真锁屏差在哪：幕布激活期间除了挡住视线和键鼠输入外，用 AppKit 原生的 .disableProcessSwitching + .disableForceQuit 把 ⌘Tab 和 ⌥⌘Esc 强退绕过也焊死了（为了防止禁用强退后万一程序出 bug 把人锁死，专门加了个独立后台看门狗线程：主线程要是真卡死超 4.5 秒，后台会先调系统真锁屏再自动退出进程，按指纹就能回桌面）；按 Esc/⌃⌘L 也是先触发真锁屏。它比原生真锁屏差在底层用户会话仍是未锁定状态（否则 AI 没法干活），所以防不住插 BadUSB 这类硬件外设注入或者直接物理拆机破解。&lt;br/&gt;
-个人开源小工具暂时没交苹果年费做公证，是临时签名（源码和 DMG 的 SHA-256 都在仓库里），首次打开需要右键或终端放行一下，介意的朋友直接看源码自己编就行。&lt;/p&gt;
-&lt;p&gt;仓库：&lt;a href="https://github.com/Devilsparta/AgentCurtain" rel="nofollow"&gt;https://github.com/Devilsparta/AgentCurtain&lt;/a&gt; Homebrew：brew install --cask devilsparta/tap/agent-curtain&lt;/p&gt;
-&lt;p&gt;平时也有挂机跑 Agent 怕屏幕裸奔的朋友可以拿去玩玩，有问题或建议欢迎直接拍砖。&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 做了个小网站：AI 订阅被停用以后，去哪申请退款</title><link>https://www.v2ex.com/t/1267374#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267374</guid><pubDate>Thu, 24 Dec 2026 12:18:43 +0000</pubDate><description>
-	&lt;p&gt;最近看到不少人说订阅还没到期，账号就用不了了，然后不知道钱该找谁要。&lt;/p&gt;
-&lt;p&gt;我整理了一下，发现关键不是账号在哪个区，而是当时在哪付的钱：&lt;/p&gt;
-&lt;p&gt;• 在 Google Play 付的：订单记录里点「报告问题」，通常 1 天内有结果，最多 4 天。&lt;/p&gt;
-&lt;p&gt;• 在 Apple 付的，包括礼品卡充的余额：去 &lt;a href="http://reportaproblem.apple.com" rel="nofollow"&gt;reportaproblem.apple.com&lt;/a&gt; 申请，24 到 48 小时后看更新。余额买的会退回余额，不会变成现金。&lt;/p&gt;
-&lt;p&gt;• 找代充或第三方买的：Google One 的条款写明由卖方负责退款，所以先找卖家，聊天记录和付款凭证留好。&lt;br/&gt;
-每个渠道我都写了步骤、到账时间、被拒以后怎么办，还有一段可以直接复制的英文说明。&lt;/p&gt;
-&lt;p&gt;另外有个小账本，可以记下哪个号在哪买的、什么时候到期，只存在你自己的浏览器里。&lt;/p&gt;
-&lt;p&gt;免费，不用登录。它不代办退款，也不保证能退到。&lt;/p&gt;
-&lt;p&gt;想请大家帮忙看两件事：有没有漏掉的付款渠道？你实际申请时，时间和官方写的对得上吗？&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://refund.monk.party/?utm_source=v2ex" rel="nofollow"&gt;退款导航&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 给 Vale Free Drive 做了个网页版上手指南，先解决上车后按 W 没反应的问题</title><link>https://www.v2ex.com/t/1267373#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267373</guid><pubDate>Thu, 24 Dec 2026 12:14:51 +0000</pubDate><description>
-	&lt;p&gt;Vale Free Drive 是 Morax_hub 做的一款林间自由驾驶游戏。我做了个&lt;a href="https://valefreedrive.ink/?utm_source=v2ex.com&amp;amp;utm_medium=community&amp;amp;utm_campaign=v2ex_create_launch&amp;amp;utm_content=post_link" rel="nofollow"&gt;独立攻略页&lt;/a&gt;，把原作者的网页版、按键表和路线图放在了一起。&lt;/p&gt;
-&lt;p&gt;开局人在停车场，走近车门才会出现车名。最容易漏掉的是点火这一步。按 F 上车后，屏幕上如果还写着 &lt;code&gt;Start engine&lt;/code&gt;，按一下 E，等提示变成 &lt;code&gt;Stop engine&lt;/code&gt; 再按 W 就能走了。手机上横屏，进车后也要点一次发动机按钮。&lt;/p&gt;
-&lt;p&gt;我把步行和开车的操作分开写了，因为同一组方向键在两个阶段做的事不同。路线图里标了四个地点，想试土路可以按 M 选 Sawmill，想跑连续弯就去 Mountain Pass。&lt;/p&gt;
-&lt;p&gt;想听听用手机玩的朋友的意见，第一次找不到点火键时，你会先看播放器下面的说明，还是希望在进游戏前就看到一张按键图？&lt;/p&gt;
-
-	</description></item><item><title>[分享发现] 感觉 gpt 6.3 astra 已经超越 claude opus5.6 了</title><link>https://www.v2ex.com/t/1267372#reply3</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267372</guid><pubDate>Thu, 24 Dec 2026 12:10:10 +0000</pubDate><description>
-	&lt;p&gt;claude 和 gpt 两个都一直用，claude 用了两年，gpt 用了 3 年，但 opus5.5 之后就发现 claude 不如 gpt 了，astra 出来之后真的比 claude 好用太多了，以前 gpt 只有设计比 claude 优秀，现在是设计和逻辑都赶超 claude 了...&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 给 Codex 桌面版加了个悬浮状态栏，终于知道它每秒能吐多少 Token 了</title><link>https://www.v2ex.com/t/1267371#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267371</guid><pubDate>Thu, 24 Dec 2026 12:09:19 +0000</pubDate><description>
-	&lt;p&gt;最近天天用 Codex 写代码，用着用着就有几个疑问：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;今天的 Codex 怎么感觉比昨天慢了？&lt;/li&gt;
-&lt;li&gt;这次到底跑了多少 Token/s？&lt;/li&gt;
-&lt;li&gt;发完消息等了半天，多久才开始出第一个字？&lt;/li&gt;
-&lt;li&gt;我的额度还剩多少？&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;索性自己写了个小工具，直接把这些信息放到了 Codex 窗口的顶部。&lt;/p&gt;
-&lt;p&gt;取了个非常没有创意的名字，叫 &lt;strong&gt;Codex Token Monitor&lt;/strong&gt;。&lt;/p&gt;
-&lt;h2&gt;先看效果&lt;/h2&gt;
-&lt;p&gt;&lt;a href="https://imgur.com/a/wud3h7M" rel="nofollow"&gt;效果图（Imgur）&lt;/a&gt;&lt;/p&gt;
-&lt;h2&gt;目前做了这些功能&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Token 输出速度&lt;/strong&gt;：显示当前这轮对话平均每秒输出多少 Token。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;首字响应时间（TTFT）&lt;/strong&gt;：从发送消息到开始输出，等了多少秒。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;剩余额度&lt;/strong&gt;：抬头就能看到还剩多少。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;窗口拖动区域标记&lt;/strong&gt;：给顶栏加了一圈细线，终于不用拿着鼠标到处找哪里能拖动窗口了。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;休息提醒&lt;/strong&gt;：默认每 60 分钟提醒一次，主要是怕自己写代码写到忘了时间。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;自定义颜色&lt;/strong&gt;：文字和边框颜色都可以自己调。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;支持多窗口，拖动、缩放窗口时会自动跟随，平时也不会影响原来的鼠标操作。&lt;/p&gt;
-&lt;h2&gt;顺便说下实现原理&lt;/h2&gt;
-&lt;p&gt;其实挺简单的，就是读取 Codex 本地生成的会话日志，解析里面的 Token 使用情况和时间信息，再通过一个透明浮层显示到窗口顶部。&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;不需要 API Key&lt;/li&gt;
-&lt;li&gt;不修改 Codex 客户端&lt;/li&gt;
-&lt;li&gt;不上传任何会话日志&lt;/li&gt;
-&lt;li&gt;所有统计都在本地完成&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;有一点需要说明，Token 速度算的是整轮平均速度，包含思考、等待和工具调用的时间，所以更适合看自己实际使用时的速度。&lt;/p&gt;
-&lt;p&gt;另外，目前多窗口显示的是最近一次发起请求的会话数据，还没做到每个窗口独立统计。&lt;/p&gt;
-&lt;h2&gt;支持平台&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;Windows 10 / 11（x64）&lt;/li&gt;
-&lt;li&gt;macOS 13 及以上（Apple 芯片和 Intel 都支持）&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;目前只支持 Codex 桌面版。&lt;/p&gt;
-&lt;h2&gt;项目地址&lt;/h2&gt;
-&lt;p&gt;GitHub：&lt;a href="https://github.com/gaoyang5323/CodexTokenMonitor" rel="nofollow"&gt;https://github.com/gaoyang5323/CodexTokenMonitor&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;直接下载：&lt;a href="https://github.com/gaoyang5323/CodexTokenMonitor/releases/latest" rel="nofollow"&gt;https://github.com/gaoyang5323/CodexTokenMonitor/releases/latest&lt;/a&gt;&lt;/p&gt;
-&lt;hr/&gt;
-&lt;p&gt;本来就是写给自己用的，想着可能也有 V 友有类似的需求，就顺手开源了。&lt;/p&gt;
-&lt;p&gt;欢迎大家试试，有什么想加的功能或者遇到什么 Bug，直接留言就行。&lt;/p&gt;
-&lt;p&gt;顺便好奇一下，大家平时用 Codex 都能跑到多少 Token/s？&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] AI 的发展会不会加快国产替代的节奏</title><link>https://www.v2ex.com/t/1267370#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267370</guid><pubDate>Thu, 24 Dec 2026 12:07:26 +0000</pubDate><description>
-	&lt;p&gt;硬件和软件各个层面由 AI 这一来提升，加快国产替代&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] we local：只对好友开放的自托管服务网络</title><link>https://www.v2ex.com/t/1267369#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267369</guid><pubDate>Thu, 24 Dec 2026 11:24:14 +0000</pubDate><description>
-	&lt;p&gt;&lt;a href="https://github.com/remoon-net/we" rel="nofollow"&gt;https://github.com/remoon-net/we&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;写了一些内容的, 但审核过不了, 干脆就留白吧&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] [应用分享] 为了让智能体生成的更内容易于浏览和检查，我开发上架了 Midmap</title><link>https://www.v2ex.com/t/1267367#reply1</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267367</guid><pubDate>Thu, 24 Dec 2026 11:11:55 +0000</pubDate><description>
-	&lt;p&gt;Hi~ 各位朋友们好，我想分享下自己开发的应用 Midmap。&lt;/p&gt;
-&lt;p&gt;Midmap 是一款专用于与智能体协作的信息画板。&lt;/p&gt;
-&lt;p&gt;当你与智能体讨论问题，或希望获取答案时，很容易被它生成的大量内容淹没。这时，你可以让智能体将信息整理在 Midmap 画板中，然后与智能体一起看着画板来讨论和更新内容。&lt;/p&gt;
-&lt;p&gt;可以把 Midmap 想象成一块你与智能体都可以看到的白板，它负责写，你负责检查和反馈，让它改到你满意为止。&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;基于内容结构整理信息&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;阅读长文本并不舒服，且很难找到重点。&lt;/p&gt;
-&lt;p&gt;Midmap 要求智能体将信息整理成一份思维导图式的节点看板。让你可以先速览结构，然后挑自己关注的部分细读。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;看到智能体改了什么&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;比较常见的智能体协作流程，是你发出指令，智能体执行，你负责验收和反馈。为此，你需要一个可验收的内容载体。&lt;/p&gt;
-&lt;p&gt;在 Midmap 中，被智能体修改过的节点会高亮展示。换句话说，每当你要求智能体修改内容时，不需要你逐行翻查，画板会直接标记出智能体本次的改动。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;对比与恢复改动&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;让智能体修改内容会让你不安，它既可能按照你的要求改动，也可能偷偷改些别的。&lt;/p&gt;
-&lt;p&gt;为了消除这种不安，在 Midmap 中，智能体的修改操作都被设计为可撤回，你可以随时撤销/恢复智能体的修改。并且，Midmap 为每个节点记录了完整的改动历史，你可以随时翻查历史版本，对比差异，或者是恢复到之前的版本。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;如何使用&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Midmap 是桌面端软件，支持 Mac 和 Windows，现已上架 Mac App Store 和 Microsoft Store，支持免费试用，完整功能付费解锁，一次性买断。&lt;/li&gt;
-&lt;li&gt;Midmap 通过 MCP 协议接入你正在使用的智能体。Codex、Claude code、Workbuddy 等市面上常见的智能体应用均可接入，无内置 AI 模型，无额外 AI 开销。&lt;/li&gt;
-&lt;li&gt;Midmap 是本地优先应用，数据均存在本地，无需注册，下载即用。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;相关链接&lt;/strong&gt;&lt;br/&gt;
-如果想了解更多信息，可以查看如下链接：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href="https://midmap.app/cn" rel="nofollow"&gt;Midmap 官方网站 midmap.app&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://www.bilibili.com/video/BV1D3SxzeE9a/?share_source=copy_web&amp;amp;vd_source=7f999daf428f272411d4e1daa73b0d89" rel="nofollow"&gt;[视频] B 站 - Midmap 功能速览(可静音播放)&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://sspai.com/post/118779" rel="nofollow"&gt;少数派 - Midmap:用独立的信息空间，缓解你使用 AI 智能体时的挫败与无助&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://apps.apple.com/cn/app/midmap-%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%9A%84%E4%BF%A1%E6%81%AF%E7%94%BB%E6%9D%BF/id6811381540?mt=12" rel="nofollow"&gt;Midmap - Mac App Store&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://apps.microsoft.com/detail/9n1dk4tqkjmf" rel="nofollow"&gt;Midmap - 微软商店&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;初次介绍，长文难读，所以发帖没写太多内容。&lt;/p&gt;
-&lt;p&gt;如果您对 Midmap 感兴趣，或是有任何疑问，欢迎留言，我会尽快回复。&lt;/p&gt;
-&lt;p&gt;希望 Midmap 能够帮助到您~&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 在 AMD 显卡上跑 CUDA Docker 镜像：R9700 上的一次实验</title><link>https://www.v2ex.com/t/1267366#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267366</guid><pubDate>Thu, 24 Dec 2026 11:04:56 +0000</pubDate><description>
-	&lt;p&gt;我做了一个实验性的 Docker runtime，叫 radeon-cuda-docker。测试机是 AMD Radeon AI PRO R9700，环境是 Windows、WSL2 和 Docker Desktop。启动容器时加上 &lt;code&gt;--runtime=radeon-cuda&lt;/code&gt;，runtime 会把 ZLUDA、ROCm 库和 GPU 设备提供给容器。&lt;/p&gt;
-&lt;p&gt;如果你手边有一张 Radeon，最容易复现的是两个小测试。安装后在仓库根目录运行：&lt;/p&gt;
-&lt;pre&gt;&lt;code class="language-sh"&gt;python examples/run.py ptx
-python examples/run.py cubin
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;两个测试都用原版 NVIDIA CUDA 基础镜像，让 256 个线程各自写下自己的编号，再逐个核对。区别在于第一个加载 PTX，第二个加载只有 SM80 机器码的 CUBIN。两条路径在我的 R9700 上都得到了 &lt;code&gt;PASS 256/256&lt;/code&gt;，不用下载模型权重。&lt;/p&gt;
-&lt;p&gt;往上跑模型时就有意思了：Whisper Base 的解码器在读取词嵌入时遇到了不支持的内核。改用 GPU gather 读取相同的权重行之后，一段英文录音跑完了，输出的 9 个 token 与 CPU 逐个一致。目前的验证范围按具体模型和配置记录在仓库里。&lt;/p&gt;
-&lt;p&gt;我最想知道的是换一张 Radeon 后这两个小测试会在哪一步出现差异。如果愿意试，欢迎回帖写下显卡型号、驱动版本、系统，以及 PTX 和 CUBIN 各自的结果。&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://github.com/sunxfancy/radeon-cuda-docker/blob/main/README.cn.md" rel="nofollow"&gt;项目和中文说明&lt;/a&gt; · &lt;a href="https://github.com/sunxfancy/radeon-cuda-docker/blob/main/examples/README.cn.md" rel="nofollow"&gt;示例步骤&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[OpenAI] 测试了 GPT 6.3-Astra 官方订阅和两个中转站的回答，感觉中转站都不可信啊</title><link>https://www.v2ex.com/t/1267365#reply1</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267365</guid><pubDate>Thu, 24 Dec 2026 10:57:59 +0000</pubDate><description>
-	&lt;p&gt;我有一个 Android 项目，使用 PI Agent 进行分析。提示词都非常简单：“帮我分析下这个项目”&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://i.imgur.com/v9IlU8h.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/v9IlU8h.png"/&gt;&lt;/a&gt; &lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;官方订阅的回答虽然很长很啰嗦，但是抓住了项目重点，并且关键流程会画 mermaid 图，还会用各种 emoji，两次回答都抓到了关键点（分别是两天前和今天），不会调用项目的测试代码，不会尝试构建 APK&lt;/li&gt;
-&lt;li&gt;中转站 A，两次都回答都非常精简，明显看着不是 6.3 的风格，并且它两次都全盘扫描的 &lt;a href="http://AGENTS.md" rel="nofollow"&gt;AGENTS.md&lt;/a&gt;，然后还调用了的测试代码，并构建了 APK&lt;/li&gt;
-&lt;li&gt;中转站 B，只测试了一次，找同事要的不好多测。这个中转站的 GPT 回答也非常啰嗦，看着像 6.3 啰嗦风格，但是没抓住重点，也不画图，不使用 emoji，也调用了测试代码，并构建了 APK&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;ps: 中转站 A 使用 github 上的一个库测试了模型，确实检测到是 GPT 6.3&lt;/p&gt;
-&lt;p&gt;我推荐我同事用 GPT 6.3，但他跟我反馈说文档都写不明白非常蠢，用的就是中转站 A，麻了。&lt;/p&gt;
-&lt;p&gt;我官方订阅的 PLUS 周额度用完了，特地充了额外额度测的。以后省着点用了只能，中转站我现在是不太信了，它们可能给我使用的是真的官方订阅转，但是由于 OPEN AI 风控特地输出低质量代码？&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 喜欢唱歌的朋友看过来！做了一款「多邻国式」声乐练声 App（吱吱练声），送会员求拍砖！</title><link>https://www.v2ex.com/t/1267364#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267364</guid><pubDate>Thu, 24 Dec 2026 10:57:01 +0000</pubDate><description>
-	&lt;p&gt;大家好，之前在 V2EX 发过一次 Android 封闭测试征集帖，很感谢当时十几位 V 友帮忙踩坑提建议。&lt;/p&gt;
-&lt;p&gt;这段时间顺着大家和老用户的反馈，刚把 &lt;strong&gt;iOS 3.0.10&lt;/strong&gt;（和 Android 3.0.12）推上线了，跟大家分享一下这轮折腾的几个改动，顺便送一批 &lt;strong&gt;iOS 首月免费体验码&lt;/strong&gt; 请大家随便试用、狠狠挑刺：&lt;/p&gt;
-&lt;h3&gt;这版主要做了什么&lt;/h3&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;30 秒两段式声音体检 + 六维能力雷达图&lt;/strong&gt;：先做一次人声滑音扫音域，再跟着钢琴短句唱 7 个音，本地纯端侧 YIN 算法（±1 音分精度）秒出你的音域跨度、声部、音准/气息/稳定性六维分数，顺手生成对应的 &lt;strong&gt;30 天每日 5 分钟训练计划&lt;/strong&gt;（也堵死了旧版不开口也能混出 65 分假报告的 bug）。&lt;/li&gt;
-&lt;li&gt;
-&lt;strong&gt;修掉几个真实反馈里暴露的坑&lt;/strong&gt;：&lt;ul&gt;
-&lt;li&gt;修复了 iPad 边录音边播伴奏时钢琴声极小的问题（&lt;code&gt;AVAudioSession&lt;/code&gt; 路由从 &lt;code&gt;.voiceChat&lt;/code&gt; 切 &lt;code&gt;.videoChat&lt;/code&gt; + 扬声器增益补偿）；&lt;/li&gt;
-&lt;li&gt;把底部重做成 5 个一级 Tab，单项练习和音调仪/音域测算工具不用再藏在二级页里翻；&lt;/li&gt;
-&lt;li&gt;给 App 补了免登录 &lt;strong&gt;1v1 反馈对话流&lt;/strong&gt;，以前老版用户提完 bug 我根本联系不上对方，现在你在 App 里反馈我能直接回复提醒。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h3&gt;下载与免费网页版&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;App Store 搜索&lt;/strong&gt;：国区搜 &lt;code&gt;吱吱练声&lt;/code&gt;，**海外区（美/日/英/港等）搜 &lt;code&gt;VocalSpark&lt;/code&gt;**（iOS 3.0.10 均已上线）&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;免安装网页小工具&lt;/strong&gt;（测音域 / 实时音高仪 / KTV 升降调，无广告免登录）：&lt;a href="https://vocalspark.app/zh?utm_source=v2ex&amp;amp;utm_medium=post&amp;amp;utm_campaign=v3010_ios_giveaway" rel="nofollow"&gt;https://vocalspark.app/zh?utm_source=v2ex&amp;amp;utm_medium=post&amp;amp;utm_campaign=v3010_ios_giveaway&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Android 朋友也可以直接从官网下最新 3.0.12 官方安装包。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;特别欢迎用海外 Apple ID 体验&lt;/strong&gt;：这批体验码是&lt;strong&gt;全球区通用&lt;/strong&gt;的（美/日/英/港/国区都能直接兑）。我知道不少 V 友手头都有美区/日区等海外区账号，如果方便的话，&lt;strong&gt;特别欢迎用海外区账号搜 &lt;code&gt;VocalSpark&lt;/code&gt; 体验&lt;/strong&gt;，帮我顺手挑挑海外多语种本地化的毛病——产品刚出海，海外商店现在还是冷启动状态，你的真实反馈对我帮助特别大！&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h3&gt;福利与诚恳请求（防喷说明 + 永久会员激励）&lt;/h3&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;先放 15 个 iOS 首月免费体验码&lt;/strong&gt;（下面自取，领完在楼里说一声我立刻继续补！）：完全无条件体验，&lt;strong&gt;不换好评&lt;/strong&gt;；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;优质建议/Bug 采纳直接送「永久会员」&lt;/strong&gt;：怕只放月卡显得不够诚意，加个实打实的激励——&lt;strong&gt;只要你体验后提出任何有价值的优化建议或有效 Bug，一经采纳，立刻奉上永久会员（iOS / Android 双端通用，直接在楼里回复或在 App「意见反馈」对话里告诉我你的 V2EX ID 即可发放）！&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;如果用下来觉得确实帮到你了，随缘去 App Store 留一句真实使用感受就太感谢了（好坏都欢迎）！&lt;/li&gt;
-&lt;/ol&gt;
-&lt;hr/&gt;
-&lt;h3&gt;先放 15 个 iOS 首月免费体验码（用完回帖说一声，楼里继续补！）&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;兑换方式&lt;/strong&gt;（两种都可以）：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;直接在 iPhone 上点下面的苹果官方链接一键兑换；&lt;/li&gt;
-&lt;li&gt;或打开 App →「我的」→「兑换码」输入 18 位码。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;blockquote&gt;
-&lt;p&gt;坦诚提醒：这是 Apple 官方的「首月免费体验」订阅优惠码，&lt;strong&gt;不扣首月费用&lt;/strong&gt;，如果体验完不打算继续用，直接在 iPhone「设置 → Apple ID → 订阅」里点取消就行，取消后当月权益依然保留。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;code&gt;NTWHXYL4YHPEKLAR87&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=NTWHXYL4YHPEKLAR87" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=NTWHXYL4YHPEKLAR87&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;EAHAFTWALLHMJEPWY8&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=EAHAFTWALLHMJEPWY8" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=EAHAFTWALLHMJEPWY8&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;XKTYY3EXYMYH8NK3PJ&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=XKTYY3EXYMYH8NK3PJ" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=XKTYY3EXYMYH8NK3PJ&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;6X4XH64T4KFXAL863A&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=6X4XH64T4KFXAL863A" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=6X4XH64T4KFXAL863A&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;MEKEK4JYPNWT4JT3EN&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=MEKEK4JYPNWT4JT3EN" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=MEKEK4JYPNWT4JT3EN&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;7RF7YHXPHYAF3XFPH7&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=7RF7YHXPHYAF3XFPH7" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=7RF7YHXPHYAF3XFPH7&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;WJYAPPLAHY7F73TN6F&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=WJYAPPLAHY7F73TN6F" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=WJYAPPLAHY7F73TN6F&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;N864RHF74XRXEY3FTL&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=N864RHF74XRXEY3FTL" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=N864RHF74XRXEY3FTL&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;6XA8NKYFYYWPJHEXH6&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=6XA8NKYFYYWPJHEXH6" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=6XA8NKYFYYWPJHEXH6&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;HY4YP6R6XRKEE3RE86&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=HY4YP6R6XRKEE3RE86" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=HY4YP6R6XRKEE3RE86&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;EFNT366HRMFP4KME6M&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=EFNT366HRMFP4KME6M" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=EFNT366HRMFP4KME6M&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;AP3LHHRNWE43JREMYL&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=AP3LHHRNWE43JREMYL" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=AP3LHHRNWE43JREMYL&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;YFAPAP87ANRFPXA8TJ&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=YFAPAP87ANRFPXA8TJ" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=YFAPAP87ANRFPXA8TJ&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;LN3NHWNE76EYL8K6NR&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=LN3NHWNE76EYL8K6NR" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=LN3NHWNE76EYL8K6NR&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;4WTJLWAHMA6YLEMP7N&lt;/code&gt; — &lt;a href="https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=4WTJLWAHMA6YLEMP7N" rel="nofollow"&gt;https://apps.apple.com/redeem?ctx=offercodes&amp;amp;id=6747596316&amp;amp;code=4WTJLWAHMA6YLEMP7N&lt;/a&gt;&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;领完的朋友如果在楼里留个言（或者发一下「已领第 X 个」），后面我再继续补码！有任何建议或槽点直接回帖，&lt;strong&gt;被采纳立刻送永久会员&lt;/strong&gt;～&lt;/p&gt;
-
-	</description></item><item><title>[推广] 评论抽奖+卖掉自家种的安吉白茶（绿茶）</title><link>https://www.v2ex.com/t/1267363#reply6</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267363</guid><pubDate>Thu, 24 Dec 2026 10:55:29 +0000</pubDate><description>
-	&lt;p&gt;自家茶山产的安吉白茶，2026 年的明前茶。口粮茶已经卖完了，剩下的明前茶便宜出，也有礼盒可以送人。&lt;/p&gt;
-&lt;p&gt;再过几天就跨年了，先祝各位 v 友新年快乐，2027 年顺顺利利，天冷多喝热茶。&lt;/p&gt;
-&lt;p&gt;优惠：满 300 减 30，满 400 减 40，买一斤送一两。&lt;/p&gt;
-&lt;p&gt;先上一张干茶：&lt;/p&gt;
-&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/2Etf0CI.jpeg"/&gt;&lt;/p&gt;
-&lt;p&gt;散茶实拍：&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="center"&gt;&lt;/th&gt;
-&lt;th align="center"&gt;&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="center"&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/L3arZ30.jpeg"/&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/SQFPqaI.jpeg"/&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;礼盒有两款，上面是外盒，下面是打开的样子：&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="center"&gt;&lt;/th&gt;
-&lt;th align="center"&gt;&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="center"&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/pTJSxOx.jpeg"/&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/9mgvjP5.jpeg"/&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="center"&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/QJAfOaP.jpeg"/&gt;&lt;/td&gt;
-&lt;td align="center"&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/dJuR6Hj.jpeg"/&gt;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;绿泡泡：ricsun0527&lt;/p&gt;
-&lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/FadKkt3.jpeg"/&gt;&lt;/p&gt;
-&lt;p&gt;最后抽个奖：抽 3 个 v 友，每人送一两原价 300 一斤的茶叶。评论区回复「2027 天天开心」就算参加，12 月 31 日 24 时截止。&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 自己又搞了一个壁纸 APP，上次用的 hbuildX 不能设置壁纸，这次可以了！</title><link>https://www.v2ex.com/t/1267362#reply0</link><guid>tag:www.v2ex.com,2026-12-24:/t/1267362</guid><pubDate>Thu, 24 Dec 2026 10:50:12 +0000</pubDate><description>
-	&lt;p&gt;一个壁纸 APP，&lt;a href="http://源码在github.com/eproall/ebizhi" rel="nofollow"&gt;源码在github.com/eproall/ebizhi&lt;/a&gt;&lt;br/&gt;
-请下载最新版本使用，可以填写图片 API 来改变图源，内置默认 API…如果你找到了非常好的图源 API 可以分享出来，内置导出功能大家试试，你会喜欢的！&lt;br/&gt;
-光鸭云盘用户给你分享了：ShiguangWallpaper-v1.1.5.apk，点击链接或复制整段内容，打开「光鸭 APP」即可获取。&lt;br/&gt;
-链接：&lt;a href="https://www.guangyapan.com/s/1983146640564740176_aeW8iCwV3ZOZl1Lu" rel="nofollow"&gt;https://www.guangyapan.com/s/1983146640564740176_aeW8iCwV3ZOZl1Lu&lt;/a&gt;&lt;/p&gt;
 
 	</description></item></channel></rss>
