@@ -1,5 +1,110 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[推广] 国内 ChatGPT 充值和代充怎么选更省心？整理了 12 月最新实测和几个高频翻车点</title><link>https://www.v2ex.com/t/1268018#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268018</guid><pubDate>Sun, 27 Dec 2026 15:50:26 +0000</pubDate><description>
+<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[Web Dev] 在 Gemkit 里试了下 HTML 原生乱序流式渲染，挺好用的</title><link>https://www.v2ex.com/t/1268028#reply1</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268028</guid><pubDate>Sun, 27 Dec 2026 18:09:16 +0000</pubDate><description>
+	&lt;p&gt;最近看到 HTML 有个挺有意思的语法。&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-html"&gt;&amp;lt;?start name="comments"&amp;gt;
+  加载中……
+&amp;lt;?end&amp;gt;
+
+&amp;lt;footer&amp;gt;页尾&amp;lt;/footer&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;假设评论还没查出来，服务端可以先把上面这段发出去。页尾也就跟着出来了。&lt;/p&gt;
+&lt;p&gt;过一会儿，评论查出来了，在同一个响应里接着发：&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-html"&gt;&amp;lt;template for="comments"&amp;gt;
+  &amp;lt;p&amp;gt;第一条评论&amp;lt;/p&amp;gt;
+&amp;lt;/template&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;浏览器自己就把前面的「加载中……」换掉了。&lt;/p&gt;
+&lt;p&gt;我在 Chrome Canary 里把 JS 关了试了下，也行。&lt;/p&gt;
+&lt;p&gt;这个叫 &lt;a href="https://developer.chrome.com/docs/modern-web-guidance/guides/performance/out-of-order-html-streaming" rel="nofollow"&gt;Out-of-Order HTML Streaming&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;正好我在做 &lt;a href="https://github.com/mantou132/gem/tree/main/packages/gemkit" rel="nofollow"&gt;Gemkit&lt;/a&gt;，就加了个 &lt;code&gt;@stream()&lt;/code&gt; 试试。&lt;/p&gt;
+&lt;p&gt;配置里开一下 &lt;code&gt;pluginGemkit({ nativeStreaming: true })&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;假设原来有个评论组件，数据没回来之前会显示骨架屏。现在给它加一行就行了：&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-ts"&gt;@customElement('app-comments')
+@stream() // 加这行
+class AppCommentsElement extends GemElement {
+  // ...
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;我觉得最省事的地方是，组件第一次渲染出来的骨架屏，正好就拿来占位了。不用再写一遍。&lt;/p&gt;
+&lt;p&gt;页面里也不用改：&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-html"&gt;&amp;lt;app-article&amp;gt;&amp;lt;/app-article&amp;gt;
+&amp;lt;app-comments&amp;gt;&amp;lt;/app-comments&amp;gt;
+&amp;lt;app-recommend&amp;gt;&amp;lt;/app-recommend&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;评论要等两秒，下面的推荐只要 100 ms，那推荐就先出来。&lt;/p&gt;
+&lt;p&gt;还可以跟 &lt;code&gt;@lazy()&lt;/code&gt; 一起用。比如点赞按钮先显示出来，等你真点了，再下载组件代码，刚才那一下也算数。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/mantou132/gem/tree/019956cc/packages/gem-ssr#out-of-order-streaming-experiment" rel="nofollow"&gt;示例&lt;/a&gt; · &lt;a href="https://github.com/mantou132/gem/commit/019956ccc4aec34f47cc86665d09da3b4e5bdb5d" rel="nofollow"&gt;实现&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[程序员] XXL-AI 演示站点，请勿攻击</title><link>https://www.v2ex.com/t/1268027#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268027</guid><pubDate>Sun, 27 Dec 2026 17:24:10 +0000</pubDate><description>
+	&lt;h3&gt;1.简介&lt;/h3&gt;
+&lt;p&gt;XXL-AI 是一个「&lt;strong&gt;云本结合&lt;/strong&gt;」的 AI Agent 开发平台，提供两种同源同品牌、能力互补的交付形态，可按团队规模与使用场景独立选用，也可组合使用：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;云版&lt;/strong&gt;：B/S Web 应用。以 Agent 编排为中枢，标准化扩展「MCP + SKILL + RAG」，配套多供应商、空间隔离、RBAC 权限与流式对话等工程化底座，可快速构建并一键发布 Agent。开源、开箱即用，支持集群部署与生产落地。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;本地版&lt;/strong&gt;：跨平台桌面客户端：面向个人的本地工作台，围绕本机项目目录提供对话、文件读写、终端命令、Git 审核与文件 / 浏览器工具面板等能力；支持多 Agent 编排、项目记忆，安装即用、离线可用，数据仅落本地 SQLite。 &lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;2.项目资料&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Github 地址：&lt;a href="https://github.com/xuxueli/xxl-ai" rel="nofollow"&gt;https://github.com/xuxueli/xxl-ai&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;项目介绍：&lt;a href="https://mp.weixin.qq.com/s/laImeuctYbaCbL8SlJ9G1g" rel="nofollow"&gt;https://mp.weixin.qq.com/s/laImeuctYbaCbL8SlJ9G1g&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;3.演示地址&lt;/h3&gt;
+&lt;p&gt;演示项目 为阿里云部署的「云版」XXL-AI，支持在线搭建发布多个 Agent、支持自定义 “系统指令/SKILL/MCP/RAG 等”等。&lt;/p&gt;
+&lt;p&gt;通过 XXL-AI 搭建配置了 2 个演示 Agent，仅供演示体验、请勿攻击：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;1、Hi Agent（配置了 Fetch MCP  + 终端工具 + 隔离沙箱）：&lt;a href="http://121.196.149.187:8080/#/chat/40bd05136fc34d11b88e1e401d26f50e" rel="nofollow"&gt;http://121.196.149.187:8080/#/chat/40bd05136fc34d11b88e1e401d26f50e&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;2、小玥 Agent（仅配置了 Fetch MCP + 系统指令 + 长期记忆）：&lt;a href="http://121.196.149.187:8080/#/chat/cdf76e3b18e14cdabdf0c5c1973f02a9" rel="nofollow"&gt;http://121.196.149.187:8080/#/chat/cdf76e3b18e14cdabdf0c5c1973f02a9&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+	</description></item><item><title>[OpenAI] 给 Codex 做了个查符号的 Skill，为什么 ⑳ 的下一个字符是 ⑴？</title><link>https://www.v2ex.com/t/1268026#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268026</guid><pubDate>Sun, 27 Dec 2026 17:12:53 +0000</pubDate><description>
+	&lt;p&gt;给讲义排题号，已经写到 ⑳ 了，想让 Codex 直接补到 ㊿，要求是粘到文档里还能编辑，每个编号只占一个 Unicode 码位。&lt;/p&gt;
+&lt;p&gt;这里有个挺适合测 Skill 的小坑。⑳ 是 U+2473，紧接着的 U+2474 是 ⑴。要拿到 ㉑ 得跳到 U+3251，到 ㉟ 后又要跳一次，㊱ 在 U+32B1。&lt;/p&gt;
+&lt;p&gt;我把常用的符号表和取区间的方法写进了 &lt;a href="https://github.com/xuxizhen/symbopop-skill" rel="nofollow"&gt;SymboPop 的 SKILL.md&lt;/a&gt;。常用的几组在本地就能查，不用配 API Key。装好后可以在 Codex 里试这句：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;$symbopop 给我 19 到 22 和 34 到 37 的带圈数字，每组一行，只要字符。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;两个断点都能测到，预期是：&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;⑲⑳㉑㉒
+㉞㉟㊱㊲
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;还有一种情况是带圈问号 ?⃝，问号和外面的圈是两个码位，有的字体会把它们分开。需要固定外观时，我在 &lt;a href="https://symbopop.com/zh-hans/" rel="nofollow"&gt;SymboPop 网页版&lt;/a&gt; 里也做了 PNG 选项。&lt;/p&gt;
+&lt;p&gt;想请教也在写 Skill 的朋友，你们会把这种小型对照表直接放进 SKILL.md，还是只留一个查询脚本，等用到时再读数据？&lt;/p&gt;
+&lt;p&gt;本文由我和 Codex 一起整理。&lt;/p&gt;
+
+	</description></item><item><title>[问与答] 刚来中文社区，我需要帮助</title><link>https://www.v2ex.com/t/1268024#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268024</guid><pubDate>Sun, 27 Dec 2026 16:54:31 +0000</pubDate><description>
+	&lt;p&gt;我是新来的，我想找那种买卖 kiro、Claude、GCP、Azure 这类平台账号的微信群&lt;br/&gt;
+我想找大公司或者能批量采购的人，或者是能提供面板、按使用量付费的人。如果有人能帮我请帮帮忙&lt;br/&gt;
+微信或者这里私信我都行&lt;br/&gt;
+我微信号是 elisonmax&lt;/p&gt;
+
+	</description></item><item><title>[WORLD] 应该禁止 ai 玩</title><link>https://www.v2ex.com/t/1268023#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268023</guid><pubDate>Sun, 27 Dec 2026 16:44:23 +0000</pubDate><description>
+	&lt;p&gt;应该禁止 ai 玩 感觉有些人在刷接口, 矿洞里手动档根本抢不过,最后一下就被别人抢走了&lt;/p&gt;
+
+	</description></item><item><title>[问与答] 我发现了个新词</title><link>https://www.v2ex.com/t/1268022#reply2</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268022</guid><pubDate>Sun, 27 Dec 2026 16:42:43 +0000</pubDate><description>
+	&lt;p&gt;承载数据都叫 U 盘、光盘、硬盘。那以后存储着数据的东西，会不会就叫“盘”了。&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 做了个在浏览器里批量处理图片的工具，顺便聊聊照片限 100 KB 时该填多少</title><link>https://www.v2ex.com/t/1268021#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268021</guid><pubDate>Sun, 27 Dec 2026 16:29:35 +0000</pubDate><description>
+	&lt;p&gt;最近做了个图片工具箱 PixBento，分享一个我做压缩功能时碰到的小细节。&lt;/p&gt;
+&lt;p&gt;假设表单写着「照片最大 100 KB」，后端实际校验的是 100,000 字节。按 1 KB = 1024 字节来算，压到 100 KB 仍然可能超出 2400 字节。&lt;/p&gt;
+&lt;p&gt;我在 PixBento 里用一张 2400 × 1600 的 JPG 试了一次。宽度填 1200，高度留空，目标填 97 KB，也就是 99,328 字节。下载的图片是 1200 × 800，实际 99,163 字节。原图 1.17 MB，这次体积变小也有缩小分辨率的功劳。如果表单规定了宽高，就得先满足那个要求。&lt;/p&gt;
+&lt;p&gt;实现上，浏览器先缩放，再试几次不同的 JPEG 编码质量，每次都量一下实际输出大小。现在遇到怎么压都超限的情况，会提示减小尺寸或放宽上限。&lt;/p&gt;
+&lt;p&gt;工具在这里 &lt;a href="https://pixbento.com/zh-cn/compress-kb/" rel="nofollow"&gt;https://pixbento.com/zh-cn/compress-kb/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;另外做了 HEIC 转 JPG、批量改尺寸、图片合并 PDF 等功能，处理多张图后可以打包下载。免注册，图片在浏览器本机处理。站点默认开了 GA4 使用统计，页脚「隐私」里可以关。&lt;/p&gt;
+&lt;p&gt;想听听大家的意见。你们会希望输入框直接支持填字节数，还是保留 KB、在旁边显示对应的字节上限就够了？&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] 做了一个偷懒摸鱼的 ADE</title><link>https://www.v2ex.com/t/1268020#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268020</guid><pubDate>Sun, 27 Dec 2026 16:18:11 +0000</pubDate><description>
+	&lt;p&gt;以前用 AI 开发，给它定好了任务之后，它经常遇到权限问题，然后我让他继续帮我做，竟然拒绝我，非要我跑电脑前，有几次我躺床上了又爬起来去处理，远程桌面体验也差。然后就自己做了一个 ADE 吧，自己用了好一段时间了，已经实现 RSI (用它自己开发它自己)&lt;/p&gt;
+&lt;p&gt;后面还补充了新功能，比如远程浏览器，还有侧边栏打开的标签和手机同步。codex 和 claude code 的订阅也可以一起用了。&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Veynode mobile interface" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://raw.githubusercontent.com/Veynode/veynode/main/.github/readme/phones-light.webp"/&gt;&lt;/p&gt;
+&lt;p&gt;现在还没有 App 用 PWA 替代，体验我觉得已经有 7-8 成了。&lt;/p&gt;
+&lt;p&gt;端到端加密+开源+支持自建网关/中转&lt;/p&gt;
+&lt;p&gt;全免费，求体验，求反馈，求 github star&lt;/p&gt;
+&lt;p&gt;官网：&lt;a href="https://veynode.com/" rel="nofollow"&gt;https://veynode.com/&lt;/a&gt;&lt;br/&gt;
+GitHub：&lt;a href="https://github.com/Veynode/veynode" rel="nofollow"&gt;https://github.com/Veynode/veynode&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[生活] 35 周岁的随笔</title><link>https://www.v2ex.com/t/1268019#reply1</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268019</guid><pubDate>Sun, 27 Dec 2026 16:11:18 +0000</pubDate><description>
+	&lt;p&gt;最近没事休假回村了，就是想在家陪陪父母。十多年了，和父母沟通很少，和我爸基本也就没说过几句话。不说话单纯就是基因上儿子随老子，他不怎么爱说话，我也不怎么爱说话，年龄大了，时间长了慢慢就形成了这种局面。回来吧也么没帮家里干哈，依旧是老爹喂羊，老妈煮饭，我天天睡到自然醒，睡醒了有老妈喊吃饭，也挺幸福的，感觉自己一直都没有长大。自己没啥能力，也不知道怎么报答老两口的养育之恩，现在老两口身体还硬朗，能动就多活动活动吧，我现在能做的也就是多回来陪陪他们了。随着年龄的增长接触的东西多了，觉得这个世界脏的一塌糊涂，肮脏的令人窒息。一个幸福的家庭可能是这个世界上唯一干净的地方了。今天我突然想到为什么我会是个人，为什么有这么复杂的思想，简单一点该多好。&lt;/p&gt;
+
+	</description></item><item><title>[推广] 国内 ChatGPT 充值和代充怎么选更省心？整理了 12 月最新实测和几个高频翻车点</title><link>https://www.v2ex.com/t/1268018#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268018</guid><pubDate>Sun, 27 Dec 2026 15:50:26 +0000</pubDate><description>
 	&lt;p&gt;前两天给自己续 ChatGPT，顺带把 Plus 换成了 Pro 跑 Codex，中间踩了两个之前没注意过的坑，发出来给最近也要续费的 V 友提个醒。&lt;/p&gt;
 &lt;h2&gt;续费前容易踩的两个坑&lt;/h2&gt;
 &lt;ol&gt;
@@ -118,7 +223,7 @@
 &lt;p&gt;除了上面演示的功能，还支持无限查询、自动轮询、失败重试、退避策略、LRU 淘汰、原子缓存更新、标签失效、Redis 共享缓存、跨实例失效、查询统计和诊断事件等。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Go 1.22+，核心库零第三方依赖，MIT 协议开源。&lt;/strong&gt;&lt;/p&gt;
 
-	</description></item><item><title>[V2Pal] 帖子详情，回复评论框 bug 及编辑图片组件优先</title><link>https://www.v2ex.com/t/1268015#reply2</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268015</guid><pubDate>Sun, 27 Dec 2026 15:11:22 +0000</pubDate><description>
+	</description></item><item><title>[V2Pal] 帖子详情，回复评论框 bug 及编辑图片组件优先</title><link>https://www.v2ex.com/t/1268015#reply3</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268015</guid><pubDate>Sun, 27 Dec 2026 15:11:22 +0000</pubDate><description>
 	&lt;p&gt;&lt;strong&gt;帖子详情 bug 触发流程：&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;任意一个帖子 A 详情&lt;/li&gt;
@@ -162,7 +267,7 @@ QQ：154337045&lt;/p&gt;
 &lt;p&gt;匹配需要授权定位，双方都可以选 0 到 500 英里，取较小的那个范围。对方看不到坐标。聊上以后，哪怕各自回了不同的城市，也能接着聊。网站仅限成年人使用。&lt;/p&gt;
 &lt;p&gt;我还在琢磨列表上该写什么。看到一句特别想接的话，旁边标着「近期在线」，你会发邀请吗？还是标成「可邀请，回复可能较慢」更清楚？&lt;/p&gt;
 
-	</description></item><item><title>[问与答] 大睡理论，你们相信吗</title><link>https://www.v2ex.com/t/1268009#reply8</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268009</guid><pubDate>Sun, 27 Dec 2026 14:35:58 +0000</pubDate><description>
+	</description></item><item><title>[问与答] 大睡理论，你们相信吗</title><link>https://www.v2ex.com/t/1268009#reply14</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268009</guid><pubDate>Sun, 27 Dec 2026 14:35:58 +0000</pubDate><description>
 	&lt;p&gt;大睡理论，大觉怎么看待呢&lt;/p&gt;
 
 	</description></item><item><title>[分享创造] [开源] 电脑上的 AI 说文件发了，微信里却没收到，怎么取回原件？</title><link>https://www.v2ex.com/t/1268008#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268008</guid><pubDate>Sun, 27 Dec 2026 14:31:18 +0000</pubDate><description>
@@ -208,7 +313,7 @@ QQ：154337045&lt;/p&gt;
 &lt;p&gt;国企面了建行，广东电网，之后有个电信的面试。我比较想去广东电网，但是离家很远就报了些珠三角的岗位。广东电网这两天在陆续发 offer，但是网上说今年竞争比较大，感觉也轮不到我。而且我只报了 3 个志愿，一共能报 6 个志愿。感觉录取不到我的话，只能继续去考公了。&lt;/p&gt;
 &lt;p&gt;感觉本科不是 211，收到的央国企面试也很少。现在好没心态，电网录不上的话，只能继续去考公了。或者 v 友有什么建议吗？&lt;/p&gt;
 
-	</description></item><item><title>[Apple] ios 有没有类似 across 一样的日历软件</title><link>https://www.v2ex.com/t/1268004#reply6</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268004</guid><pubDate>Sun, 27 Dec 2026 14:05:43 +0000</pubDate><description>
+	</description></item><item><title>[Apple] ios 有没有类似 across 一样的日历软件</title><link>https://www.v2ex.com/t/1268004#reply7</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268004</guid><pubDate>Sun, 27 Dec 2026 14:05:43 +0000</pubDate><description>
 	&lt;p&gt;类似于这样的布局，每日清晰明了，免费没有广告，视觉效果美观一点 目前 across 基础版功能上满足全部需求，就是丑了些，有没有其他没发现的宝藏 app？&lt;/p&gt;
 &lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/RzlIepV.jpeg"/&gt;&lt;/p&gt;
 
@@ -236,7 +341,7 @@ DeepSeek	deepseek-v4-pro、deepseek-v41-flash、deepseek-v4-flash-0731&lt;br/&gt
 &lt;p&gt;项目地址：&lt;a href="https://github.com/nerkeler/account-native" rel="nofollow"&gt;https://github.com/nerkeler/account-native&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;如果你对本地优先的密码管理器感兴趣，欢迎从 README 查看截图和构建说明；试用后也欢迎分享体验和建议。&lt;/p&gt;
 
-	</description></item><item><title>[分享创造] 写了一套零依赖的本地 AI 编程工具箱：用第二个 AI 当「监军」盯梢验收，顺手解决多 Agent 配置同步</title><link>https://www.v2ex.com/t/1268001#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268001</guid><pubDate>Sun, 27 Dec 2026 13:48:06 +0000</pubDate><description>
+	</description></item><item><title>[分享创造] 写了一套零依赖的本地 AI 编程工具箱：用第二个 AI 当「监军」盯梢验收，顺手解决多 Agent 配置同步</title><link>https://www.v2ex.com/t/1268001#reply2</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268001</guid><pubDate>Sun, 27 Dec 2026 13:48:06 +0000</pubDate><description>
 	&lt;p&gt;平时同时用 Claude Code、Codex、Cursor、Antigravity 干活，最头疼的两件事：&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;把复杂需求交给干活 AI，它经常漏掉一两条细节或没真测就说「已完成」；自己写 &lt;code&gt;sleep&lt;/code&gt; 循环盯屏既费 token 又容易冲掉输入框草稿。&lt;/li&gt;
@@ -270,7 +375,7 @@ DeepSeek	deepseek-v4-pro、deepseek-v41-flash、deepseek-v4-flash-0731&lt;br/&gt
 &lt;p&gt;今天正在使用中，突然屏幕黑屏了，然后就再也开不了机，恢复成黑屏的现象了。&lt;/p&gt;
 &lt;p&gt;这是怎么回事？&lt;/p&gt;
 
-	</description></item><item><title>[分享创造] 给微信补上了一套个人开发者 API</title><link>https://www.v2ex.com/t/1267998#reply1</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267998</guid><pubDate>Sun, 27 Dec 2026 13:15:35 +0000</pubDate><description>
+	</description></item><item><title>[分享创造] 给微信补上了一套个人开发者 API</title><link>https://www.v2ex.com/t/1267998#reply2</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267998</guid><pubDate>Sun, 27 Dec 2026 13:15:35 +0000</pubDate><description>
 	&lt;p&gt;放在最前面，不修改日常使用的客户端原件，不逆向客户端协议&lt;/p&gt;
 &lt;p&gt;这几天圣诞节有点疯狂，额度用不完，花了几十亿 token 优化了一下。&lt;/p&gt;
 &lt;ol&gt;
@@ -330,7 +435,7 @@ DeepSeek	deepseek-v4-pro、deepseek-v41-flash、deepseek-v4-flash-0731&lt;br/&gt
 	</description></item><item><title>[问与答] 现在支付宝里买 App Store 的礼品卡都是补货中了</title><link>https://www.v2ex.com/t/1267994#reply3</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267994</guid><pubDate>Sun, 27 Dec 2026 12:36:39 +0000</pubDate><description>
 	&lt;p&gt;现在支付宝里买 App Store 的礼品卡都是补货中了，还有哪里可以正规渠道买礼品卡吗&lt;/p&gt;
 
-	</description></item><item><title>[OpenAI] 如何在最近每日重置的情况下用完额度</title><link>https://www.v2ex.com/t/1267992#reply6</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267992</guid><pubDate>Sun, 27 Dec 2026 12:33:47 +0000</pubDate><description>
+	</description></item><item><title>[OpenAI] 如何在最近每日重置的情况下用完额度</title><link>https://www.v2ex.com/t/1267992#reply12</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267992</guid><pubDate>Sun, 27 Dec 2026 12:33:47 +0000</pubDate><description>
 	&lt;p&gt;最近的重置频率过高，陷入了用不完额度担忧中。大家是多少的套餐，能用得完吗？一般是用来做什么呢。或者有没有能让额度流水一样降低的黑科技提示词（直接拉高到最高档除外）&lt;/p&gt;
 
 	</description></item><item><title>[分享创造] [开源] 在 Windows 上运行完整的 iOS！</title><link>https://www.v2ex.com/t/1267991#reply5</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267991</guid><pubDate>Sun, 27 Dec 2026 12:28:35 +0000</pubDate><description>
@@ -362,7 +467,7 @@ DeepSeek	deepseek-v4-pro、deepseek-v41-flash、deepseek-v4-flash-0731&lt;br/&gt
 &lt;p&gt;电纸阳痿了几年了，我越来也发现，一个游戏的故事剧情非常的重要，以前发现游戏很多剧情，是因为成本的妥协，现在没有这方面的妥协了，全部都是推料，看见都要吐了。出来创业打拼了快一年半了，我把我的故事融入到了游戏，短短的 5 分钟，就能看到我的 1 年半经历。&lt;/p&gt;
 &lt;p&gt;第一次尝试做游戏，几乎零成本，除了模型订阅费，其余都是使用非商业素材做的，尊重每一个开源素材的大佬，每一个素材的出处都署名了出处。&lt;/p&gt;
 
-	</description></item><item><title>[分享发现] 今天刚考完上海人工智能训练师三级，顺手整理了一份 2026 年底的考场避坑和补贴现状</title><link>https://www.v2ex.com/t/1267989#reply6</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267989</guid><pubDate>Sun, 27 Dec 2026 12:14:21 +0000</pubDate><description>
+	</description></item><item><title>[分享发现] 今天刚考完上海人工智能训练师三级，顺手整理了一份 2026 年底的考场避坑和补贴现状</title><link>https://www.v2ex.com/t/1267989#reply7</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267989</guid><pubDate>Sun, 27 Dec 2026 12:14:21 +0000</pubDate><description>
 	&lt;p&gt;今天（2026-12-27）刚考完上海人工智能训练师三级（高级工）。备考的时候发现网上很多帖子还是 2024–2025 年的，里面不少补贴信息和考场细节已经过时了，趁记忆还热乎记录一下，给后面准备考的上海 V 友省点时间。&lt;/p&gt;
 &lt;h3&gt;一、补贴现状（截至 2026.12 上海口径，别被老帖误导）&lt;/h3&gt;
 &lt;ol&gt;
@@ -398,7 +503,7 @@ DeepSeek	deepseek-v4-pro、deepseek-v41-flash、deepseek-v4-flash-0731&lt;br/&gt
 &lt;p&gt;&lt;a href="https://i.imgur.com/LZtdf6i.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/LZtdf6i.png"/&gt;&lt;/a&gt; &lt;/p&gt;
 &lt;p&gt;&lt;a href="https://i.imgur.com/36gDLJW.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/36gDLJW.png"/&gt;&lt;/a&gt;&lt;/p&gt;
 
-	</description></item><item><title>[Linux] 重复暴论：AI 真正让 Linux 桌面好用了</title><link>https://www.v2ex.com/t/1267985#reply17</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267985</guid><pubDate>Sun, 27 Dec 2026 11:56:15 +0000</pubDate><description>
+	</description></item><item><title>[Linux] 重复暴论：AI 真正让 Linux 桌面好用了</title><link>https://www.v2ex.com/t/1267985#reply18</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267985</guid><pubDate>Sun, 27 Dec 2026 11:56:15 +0000</pubDate><description>
 	&lt;p&gt;如果纯干活，以前 jb 全家桶，VSCode 加命令行工具，配个浏览器完全满足需求。&lt;/p&gt;
 &lt;p&gt;但是一旦涉及其他日常使用一堆问题：&lt;br/&gt;
 什么叫配好的输入法只能在 Wayland 用，X11 和 Xwayland 弹不出来，&lt;br/&gt;
@@ -772,665 +877,5 @@ E: &lt;a href="mailto:justinxu@futuretalent.com.cn"&gt;justinxu@futuretalent.com
 &lt;li&gt;新注册直接送 &lt;strong&gt;100 免费积分&lt;/strong&gt;（够免费跑 1–2 条短视频或 5 张 2K 透明底 PNG），&lt;strong&gt;零月租、积分永不过期&lt;/strong&gt;。&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;也欢迎做独立开发/出海 SEO/GEO 的朋友在评论区交流你们最近的 ChatGPT / Bing 实测数据，有问必答！&lt;/p&gt;
-
-	</description></item><item><title>[iOS] ZeroKit</title><link>https://www.v2ex.com/t/1267969#reply3</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267969</guid><pubDate>Sun, 27 Dec 2026 09:46:08 +0000</pubDate><description>
-	&lt;p&gt;&lt;a href="https://oskargroth.com/blog/zerokit-metal-ui" rel="nofollow"&gt;https://oskargroth.com/blog/zerokit-metal-ui&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;直接用 Metal 来写 iOS/macOS 的界面&lt;/p&gt;
-
-	</description></item><item><title>[推广] [Naive Preview]一个在香港三网各自优化且双程都优化的 VPS</title><link>https://www.v2ex.com/t/1267967#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267967</guid><pubDate>Sun, 27 Dec 2026 09:42:09 +0000</pubDate><description>
-	&lt;h2&gt;以下内容中的 tq/nq 的测试直接拷贝其他大佬的专业测试&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;太顶尖了,就不重复跑了.&lt;/li&gt;
-&lt;li&gt;以下的 ping 值源数据汇总出来的结果仅供参考,实际体验比所测出来的 ping 好的太多.&lt;/li&gt;
-&lt;li&gt;东京的 flash 和 friendship 是完全一样的线路及机房,以下内容却通过数据得出不一样的取舍,也侧面验证了本次基于三网 ping 的 preview 仅供参考.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;基本信息&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;香港原生 IP&lt;/li&gt;
-&lt;li&gt;硬件起点高&lt;/li&gt;
-&lt;li&gt;顶尖线路&lt;/li&gt;
-&lt;li&gt;线路保障&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;网络优化&lt;/h2&gt;
-&lt;h3&gt;香港 的 IPv4、IPv6 双栈优化&lt;/h3&gt;
-&lt;p&gt;&lt;a href="https://www.nodeseek.com/post-1154770-1" rel="nofollow"&gt;香港同款测试机&lt;/a&gt;的标称配置为 4 vCPU、4 GB 内存、30 GB NVMe、500 Mbps 带宽和 500 GB 流量。它的一个特点是 &lt;strong&gt;IPv4 和 IPv6 都能走优化线路&lt;/strong&gt;，具体路径因运营商而异。&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;官网硬件配置是 4C8G 起&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;在 12 月 25 日 09:39 的 &lt;a href="https://tcpquality.ibsgss.uk/r/cYRqbeES0S" rel="nofollow"&gt;TQ 双栈回程实测&lt;/a&gt;中，香港到江苏联通的双栈回程都经 AS10099 转 AS9929，延迟只差 1 ms。移动双栈同为 CMIN2，IPv6 却比 IPv4 高 37 ms。&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;江苏目标&lt;/th&gt;
-&lt;th align="left"&gt;IPv4 回程&lt;/th&gt;
-&lt;th align="right"&gt;IPv4 延迟&lt;/th&gt;
-&lt;th align="left"&gt;IPv6 回程&lt;/th&gt;
-&lt;th align="right"&gt;IPv6 延迟&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;电信&lt;/td&gt;
-&lt;td align="left"&gt;CN2 GIA（CTGGIA）&lt;/td&gt;
-&lt;td align="right"&gt;38 ms&lt;/td&gt;
-&lt;td align="left"&gt;163&lt;/td&gt;
-&lt;td align="right"&gt;40 ms&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;移动&lt;/td&gt;
-&lt;td align="left"&gt;CMIN2&lt;/td&gt;
-&lt;td align="right"&gt;43 ms&lt;/td&gt;
-&lt;td align="left"&gt;CMIN2&lt;/td&gt;
-&lt;td align="right"&gt;80 ms&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;联通&lt;/td&gt;
-&lt;td align="left"&gt;AS10099 → AS9929&lt;/td&gt;
-&lt;td align="right"&gt;40 ms&lt;/td&gt;
-&lt;td align="left"&gt;AS10099 → AS9929&lt;/td&gt;
-&lt;td align="right"&gt;39 ms&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;电信的差异尤其值得留意。这次 IPv6 回程走 163，且有 12% 的探测未收到响应。&lt;a href="https://v.ps/tos/" rel="nofollow"&gt;V.PS 服务条款第 5.9.1 节&lt;/a&gt;将 Performance KVM 的中国优化路由承诺限定在 IPv4，IPv6 表现以实际路径为准。&lt;/p&gt;
-&lt;h3&gt;香港到新加坡的 xTom 自有网络互联&lt;/h3&gt;
-&lt;p&gt;据&lt;a href="https://sb.sb/t/31150/" rel="nofollow"&gt;香港到 V.PS 新加坡的双栈实测&lt;/a&gt;，从香港访问新加坡 Premium 和 Edge 两个测试点时，&lt;strong&gt;IPv4 沿途能识别的跳点都属于 xTom（AS9312、AS8888）&lt;/strong&gt;，Ping 中位数分别为 40.5 和 40.7 ms。IPv6 经过第三方网络 GSL（AS7578），到 Premium 的中位数为 30.3 ms，比 IPv4 低 10.2 ms。&lt;/p&gt;
-&lt;p&gt;这组测试使用公网地址，部分跳点未响应。它展示了港新两地的自有网络互联，尚不足以确认全程走私有内网。测试目标是官方测试点，并非下文的新加坡 SIX II 实例。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;同款香港测试机原始报告&lt;/strong&gt; · &lt;a href="https://tcpquality.ibsgss.uk/r/cYRqbeES0S" rel="nofollow"&gt;TQ（TcpQuality）双栈路由与测速&lt;/a&gt; · &lt;a href="https://nodequality.org/r/bb88b2bda811a2427d71fff0aa0e4678" rel="nofollow"&gt;NQ（NodeQuality）硬件、IP 与网络质量&lt;/a&gt;&lt;br/&gt;
-&lt;strong&gt;参考帖&lt;/strong&gt; · &lt;a href="https://sb.sb/t/30979/" rel="nofollow"&gt;烧饼论坛：Harbor TQ + NQ 留档（需登录）&lt;/a&gt; · &lt;a href="https://www.nodeseek.com/post-1154770-1" rel="nofollow"&gt;同题公开帖&lt;/a&gt; · &lt;a href="https://sb.sb/t/31150/" rel="nofollow"&gt;烧饼论坛：晚高峰三网与港新互联实测&lt;/a&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;香港不可用的 AI,可以搞个新加坡的落地机,如果上游是 xtom 也是有意外之喜.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;1. 最近 48 小时，扣除维护窗口&lt;/h2&gt;
-&lt;p&gt;按四台节点相同的时间范围统计。12 月 26 日 08:05–08:24 共 19 分钟按维护排除，剩余时段合计 &lt;strong&gt;47 小时 41 分&lt;/strong&gt;。共 27,552 条记录，排除 90 条，保留 &lt;strong&gt;27,462 次探测&lt;/strong&gt;，其中 27,451 次成功、11 次超时。维护时间依据见第 5 节。&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;节点&lt;/th&gt;
-&lt;th align="right"&gt;探测数&lt;/th&gt;
-&lt;th align="right"&gt;三网均值&lt;/th&gt;
-&lt;th align="right"&gt;≤100 ms 均值&lt;/th&gt;
-&lt;th align="right"&gt;&amp;gt;100 ms 次数（占比）&lt;/th&gt;
-&lt;th align="right"&gt;超时次数（占比）&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Friendship&lt;/td&gt;
-&lt;td align="right"&gt;6,864&lt;/td&gt;
-&lt;td align="right"&gt;42.40&lt;/td&gt;
-&lt;td align="right"&gt;42.17&lt;/td&gt;
-&lt;td align="right"&gt;8（0.12%）&lt;/td&gt;
-&lt;td align="right"&gt;3（0.044%）&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;香港&lt;/td&gt;
-&lt;td align="right"&gt;6,864&lt;/td&gt;
-&lt;td align="right"&gt;43.19&lt;/td&gt;
-&lt;td align="right"&gt;40.90&lt;/td&gt;
-&lt;td align="right"&gt;57（0.83%）&lt;/td&gt;
-&lt;td align="right"&gt;3（0.044%）&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Flash&lt;/td&gt;
-&lt;td align="right"&gt;6,870&lt;/td&gt;
-&lt;td align="right"&gt;45.75&lt;/td&gt;
-&lt;td align="right"&gt;43.72&lt;/td&gt;
-&lt;td align="right"&gt;49（0.71%）&lt;/td&gt;
-&lt;td align="right"&gt;2（0.029%）&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;新加坡 SIX II&lt;/td&gt;
-&lt;td align="right"&gt;6,864&lt;/td&gt;
-&lt;td align="right"&gt;83.70&lt;/td&gt;
-&lt;td align="right"&gt;74.65&lt;/td&gt;
-&lt;td align="right"&gt;623（9.08%）&lt;/td&gt;
-&lt;td align="right"&gt;3（0.044%）&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;strong&gt;为什么同时列两个均值？&lt;/strong&gt; “三网均值”包含所有成功探测，先分线路求均值再等权平均。“≤100 ms 均值”只用各线路不超过 100 ms 的成功样本。过滤后香港领先 Friendship 1.27 ms，计入尖峰后 Friendship 反而领先约 0.79 ms。新加坡有 9.08% 的记录超过 100 ms，单看过滤后的均值尤其容易低估波动。&lt;/p&gt;
-&lt;h2&gt;2. 按运营商比较&lt;/h2&gt;
-&lt;p&gt;各表按全部成功探测的平均延迟从低到高排列。P50 为中位数，P95、P99 反映较慢的那部分探测。例如 P95 为 41 ms，表示至少 95% 的成功探测不超过 41 ms。&lt;/p&gt;
-&lt;h3&gt;江苏电信&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;节点&lt;/th&gt;
-&lt;th align="right"&gt;探测数&lt;/th&gt;
-&lt;th align="right"&gt;均值&lt;/th&gt;
-&lt;th align="right"&gt;≤100 ms 均值&lt;/th&gt;
-&lt;th align="right"&gt;P50&lt;/th&gt;
-&lt;th align="right"&gt;P95&lt;/th&gt;
-&lt;th align="right"&gt;P99&lt;/th&gt;
-&lt;th align="right"&gt;最高&lt;/th&gt;
-&lt;th align="right"&gt;&amp;gt;100 ms 次数&lt;/th&gt;
-&lt;th align="right"&gt;超时次数&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Friendship&lt;/td&gt;
-&lt;td align="right"&gt;2,288&lt;/td&gt;
-&lt;td align="right"&gt;38.28&lt;/td&gt;
-&lt;td align="right"&gt;38.19&lt;/td&gt;
-&lt;td align="right"&gt;38&lt;/td&gt;
-&lt;td align="right"&gt;41&lt;/td&gt;
-&lt;td align="right"&gt;44&lt;/td&gt;
-&lt;td align="right"&gt;152&lt;/td&gt;
-&lt;td align="right"&gt;2&lt;/td&gt;
-&lt;td align="right"&gt;3&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;香港&lt;/td&gt;
-&lt;td align="right"&gt;2,288&lt;/td&gt;
-&lt;td align="right"&gt;39.46&lt;/td&gt;
-&lt;td align="right"&gt;37.88&lt;/td&gt;
-&lt;td align="right"&gt;37&lt;/td&gt;
-&lt;td align="right"&gt;41&lt;/td&gt;
-&lt;td align="right"&gt;78&lt;/td&gt;
-&lt;td align="right"&gt;1071&lt;/td&gt;
-&lt;td align="right"&gt;15&lt;/td&gt;
-&lt;td align="right"&gt;0&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Flash&lt;/td&gt;
-&lt;td align="right"&gt;2,290&lt;/td&gt;
-&lt;td align="right"&gt;40.42&lt;/td&gt;
-&lt;td align="right"&gt;39.59&lt;/td&gt;
-&lt;td align="right"&gt;39&lt;/td&gt;
-&lt;td align="right"&gt;44&lt;/td&gt;
-&lt;td align="right"&gt;59&lt;/td&gt;
-&lt;td align="right"&gt;377&lt;/td&gt;
-&lt;td align="right"&gt;12&lt;/td&gt;
-&lt;td align="right"&gt;1&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;新加坡 SIX II&lt;/td&gt;
-&lt;td align="right"&gt;2,288&lt;/td&gt;
-&lt;td align="right"&gt;80.03&lt;/td&gt;
-&lt;td align="right"&gt;70.47&lt;/td&gt;
-&lt;td align="right"&gt;71&lt;/td&gt;
-&lt;td align="right"&gt;118&lt;/td&gt;
-&lt;td align="right"&gt;339&lt;/td&gt;
-&lt;td align="right"&gt;488&lt;/td&gt;
-&lt;td align="right"&gt;223&lt;/td&gt;
-&lt;td align="right"&gt;1&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;香港的典型延迟低 1 ms，东京 Friendship 的高延迟次数更少。两者 P95 相同，主要差异在最慢的 1% 左右的样本以及超时次数。&lt;/p&gt;
-&lt;h3&gt;江苏移动&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;节点&lt;/th&gt;
-&lt;th align="right"&gt;探测数&lt;/th&gt;
-&lt;th align="right"&gt;均值&lt;/th&gt;
-&lt;th align="right"&gt;≤100 ms 均值&lt;/th&gt;
-&lt;th align="right"&gt;P50&lt;/th&gt;
-&lt;th align="right"&gt;P95&lt;/th&gt;
-&lt;th align="right"&gt;P99&lt;/th&gt;
-&lt;th align="right"&gt;最高&lt;/th&gt;
-&lt;th align="right"&gt;&amp;gt;100 ms 次数&lt;/th&gt;
-&lt;th align="right"&gt;超时次数&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;香港&lt;/td&gt;
-&lt;td align="right"&gt;2,288&lt;/td&gt;
-&lt;td align="right"&gt;45.05&lt;/td&gt;
-&lt;td align="right"&gt;42.56&lt;/td&gt;
-&lt;td align="right"&gt;42&lt;/td&gt;
-&lt;td align="right"&gt;49&lt;/td&gt;
-&lt;td align="right"&gt;95&lt;/td&gt;
-&lt;td align="right"&gt;1075&lt;/td&gt;
-&lt;td align="right"&gt;18&lt;/td&gt;
-&lt;td align="right"&gt;2&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Friendship&lt;/td&gt;
-&lt;td align="right"&gt;2,288&lt;/td&gt;
-&lt;td align="right"&gt;48.02&lt;/td&gt;
-&lt;td align="right"&gt;47.47&lt;/td&gt;
-&lt;td align="right"&gt;47&lt;/td&gt;
-&lt;td align="right"&gt;53&lt;/td&gt;
-&lt;td align="right"&gt;56&lt;/td&gt;
-&lt;td align="right"&gt;1046&lt;/td&gt;
-&lt;td align="right"&gt;5&lt;/td&gt;
-&lt;td align="right"&gt;0&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Flash&lt;/td&gt;
-&lt;td align="right"&gt;2,290&lt;/td&gt;
-&lt;td align="right"&gt;52.86&lt;/td&gt;
-&lt;td align="right"&gt;48.97&lt;/td&gt;
-&lt;td align="right"&gt;49&lt;/td&gt;
-&lt;td align="right"&gt;56&lt;/td&gt;
-&lt;td align="right"&gt;101&lt;/td&gt;
-&lt;td align="right"&gt;1082&lt;/td&gt;
-&lt;td align="right"&gt;23&lt;/td&gt;
-&lt;td align="right"&gt;1&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;新加坡 SIX II&lt;/td&gt;
-&lt;td align="right"&gt;2,288&lt;/td&gt;
-&lt;td align="right"&gt;85.81&lt;/td&gt;
-&lt;td align="right"&gt;76.59&lt;/td&gt;
-&lt;td align="right"&gt;77&lt;/td&gt;
-&lt;td align="right"&gt;124&lt;/td&gt;
-&lt;td align="right"&gt;292&lt;/td&gt;
-&lt;td align="right"&gt;1117&lt;/td&gt;
-&lt;td align="right"&gt;204&lt;/td&gt;
-&lt;td align="right"&gt;2&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;香港的中位数为 42 ms，比 Friendship 低 5 ms。Friendship 的 P99 低 39 ms，且未出现超时。&lt;/p&gt;
-&lt;h3&gt;江苏联通&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;节点&lt;/th&gt;
-&lt;th align="right"&gt;探测数&lt;/th&gt;
-&lt;th align="right"&gt;均值&lt;/th&gt;
-&lt;th align="right"&gt;≤100 ms 均值&lt;/th&gt;
-&lt;th align="right"&gt;P50&lt;/th&gt;
-&lt;th align="right"&gt;P95&lt;/th&gt;
-&lt;th align="right"&gt;P99&lt;/th&gt;
-&lt;th align="right"&gt;最高&lt;/th&gt;
-&lt;th align="right"&gt;&amp;gt;100 ms 次数&lt;/th&gt;
-&lt;th align="right"&gt;超时次数&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Friendship&lt;/td&gt;
-&lt;td align="right"&gt;2,288&lt;/td&gt;
-&lt;td align="right"&gt;40.90&lt;/td&gt;
-&lt;td align="right"&gt;40.85&lt;/td&gt;
-&lt;td align="right"&gt;40&lt;/td&gt;
-&lt;td align="right"&gt;47&lt;/td&gt;
-&lt;td align="right"&gt;51&lt;/td&gt;
-&lt;td align="right"&gt;153&lt;/td&gt;
-&lt;td align="right"&gt;1&lt;/td&gt;
-&lt;td align="right"&gt;0&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Flash&lt;/td&gt;
-&lt;td align="right"&gt;2,290&lt;/td&gt;
-&lt;td align="right"&gt;43.98&lt;/td&gt;
-&lt;td align="right"&gt;42.61&lt;/td&gt;
-&lt;td align="right"&gt;42&lt;/td&gt;
-&lt;td align="right"&gt;50&lt;/td&gt;
-&lt;td align="right"&gt;93&lt;/td&gt;
-&lt;td align="right"&gt;1066&lt;/td&gt;
-&lt;td align="right"&gt;14&lt;/td&gt;
-&lt;td align="right"&gt;0&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;香港&lt;/td&gt;
-&lt;td align="right"&gt;2,288&lt;/td&gt;
-&lt;td align="right"&gt;45.06&lt;/td&gt;
-&lt;td align="right"&gt;42.27&lt;/td&gt;
-&lt;td align="right"&gt;41&lt;/td&gt;
-&lt;td align="right"&gt;51&lt;/td&gt;
-&lt;td align="right"&gt;116&lt;/td&gt;
-&lt;td align="right"&gt;1413&lt;/td&gt;
-&lt;td align="right"&gt;24&lt;/td&gt;
-&lt;td align="right"&gt;1&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;新加坡 SIX II&lt;/td&gt;
-&lt;td align="right"&gt;2,288&lt;/td&gt;
-&lt;td align="right"&gt;85.26&lt;/td&gt;
-&lt;td align="right"&gt;76.90&lt;/td&gt;
-&lt;td align="right"&gt;77&lt;/td&gt;
-&lt;td align="right"&gt;118&lt;/td&gt;
-&lt;td align="right"&gt;284&lt;/td&gt;
-&lt;td align="right"&gt;951&lt;/td&gt;
-&lt;td align="right"&gt;196&lt;/td&gt;
-&lt;td align="right"&gt;0&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;Friendship 在均值、P95、P99 上均领先。Flash 和香港的 P95 仅差 1 ms，Flash 超过 100 ms 的次数少 10 次。&lt;/p&gt;
-&lt;h2&gt;3. 两个完整晚高峰&lt;/h2&gt;
-&lt;p&gt;取 12 月 25 日、26 日每天 19:00–23:00，共 8 小时。每台每条线路各 384 次探测，总计 4,608 次，已包含在 48 小时统计中。每个运营商单元格依次列出&lt;strong&gt;均值 / P95&lt;/strong&gt;。&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;节点&lt;/th&gt;
-&lt;th align="right"&gt;电信 均值 / P95&lt;/th&gt;
-&lt;th align="right"&gt;移动 均值 / P95&lt;/th&gt;
-&lt;th align="right"&gt;联通 均值 / P95&lt;/th&gt;
-&lt;th align="right"&gt;三网均值&lt;/th&gt;
-&lt;th align="right"&gt;&amp;gt;100 ms 次数&lt;/th&gt;
-&lt;th align="right"&gt;超时次数&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Friendship&lt;/td&gt;
-&lt;td align="right"&gt;38.37 / 42&lt;/td&gt;
-&lt;td align="right"&gt;50.78 / 54&lt;/td&gt;
-&lt;td align="right"&gt;43.38 / 50&lt;/td&gt;
-&lt;td align="right"&gt;44.18&lt;/td&gt;
-&lt;td align="right"&gt;3&lt;/td&gt;
-&lt;td align="right"&gt;1&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;香港&lt;/td&gt;
-&lt;td align="right"&gt;39.31 / 49&lt;/td&gt;
-&lt;td align="right"&gt;45.44 / 49&lt;/td&gt;
-&lt;td align="right"&gt;47.17 / 55&lt;/td&gt;
-&lt;td align="right"&gt;43.97&lt;/td&gt;
-&lt;td align="right"&gt;11&lt;/td&gt;
-&lt;td align="right"&gt;1&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Flash&lt;/td&gt;
-&lt;td align="right"&gt;40.71 / 45&lt;/td&gt;
-&lt;td align="right"&gt;66.17 / 59&lt;/td&gt;
-&lt;td align="right"&gt;46.80 / 54&lt;/td&gt;
-&lt;td align="right"&gt;51.23&lt;/td&gt;
-&lt;td align="right"&gt;16&lt;/td&gt;
-&lt;td align="right"&gt;1&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;新加坡 SIX II&lt;/td&gt;
-&lt;td align="right"&gt;92.18 / 198&lt;/td&gt;
-&lt;td align="right"&gt;98.43 / 204&lt;/td&gt;
-&lt;td align="right"&gt;94.36 / 157&lt;/td&gt;
-&lt;td align="right"&gt;94.99&lt;/td&gt;
-&lt;td align="right"&gt;199&lt;/td&gt;
-&lt;td align="right"&gt;2&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;节点&lt;/th&gt;
-&lt;th align="right"&gt;25 日晚&lt;/th&gt;
-&lt;th align="right"&gt;26 日晚&lt;/th&gt;
-&lt;th align="right"&gt;非晚高峰&lt;/th&gt;
-&lt;th align="right"&gt;两晚合计均值&lt;/th&gt;
-&lt;th align="right"&gt;晚高峰增量&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Friendship&lt;/td&gt;
-&lt;td align="right"&gt;43.57&lt;/td&gt;
-&lt;td align="right"&gt;44.78&lt;/td&gt;
-&lt;td align="right"&gt;42.04&lt;/td&gt;
-&lt;td align="right"&gt;44.18&lt;/td&gt;
-&lt;td align="right"&gt;+2.14&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;香港&lt;/td&gt;
-&lt;td align="right"&gt;42.99&lt;/td&gt;
-&lt;td align="right"&gt;44.95&lt;/td&gt;
-&lt;td align="right"&gt;43.03&lt;/td&gt;
-&lt;td align="right"&gt;43.97&lt;/td&gt;
-&lt;td align="right"&gt;+0.94&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Flash&lt;/td&gt;
-&lt;td align="right"&gt;51.59&lt;/td&gt;
-&lt;td align="right"&gt;50.86&lt;/td&gt;
-&lt;td align="right"&gt;44.65&lt;/td&gt;
-&lt;td align="right"&gt;51.23&lt;/td&gt;
-&lt;td align="right"&gt;+6.58&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;新加坡 SIX II&lt;/td&gt;
-&lt;td align="right"&gt;97.14&lt;/td&gt;
-&lt;td align="right"&gt;92.83&lt;/td&gt;
-&lt;td align="right"&gt;81.43&lt;/td&gt;
-&lt;td align="right"&gt;94.99&lt;/td&gt;
-&lt;td align="right"&gt;+13.56&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;香港与 Friendship&lt;/strong&gt; 的两晚三网均值仅差约 0.20 ms。香港移动快约 5.35 ms，Friendship 联通快约 3.79 ms。Friendship 只有 3 次超过 100 ms，香港有 11 次。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;东京 Flash&lt;/strong&gt; 的移动线路两晚分别有 3 次超过 1 秒，合计 6 次。晚高峰移动中位数为 49 ms，均值升至 66.17 ms，P99 达 1,063 ms。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;新加坡 SIX II&lt;/strong&gt; 晚高峰有 199 次超过 100 ms，占 17.27%，非晚高峰为 7.42%。新加坡的延迟上升幅度在四台中最大。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;4. 跨三个日期的复核&lt;/h2&gt;
-&lt;p&gt;香港最早的三网记录始于 12 月 25 日 08:20:59，无法做四台完整 72 小时对比。取 12 月 25 日 08:21 至 27 日 16:48，共 &lt;strong&gt;56 小时 27 分&lt;/strong&gt;，扣除同一维护窗口后为 &lt;strong&gt;56 小时 08 分&lt;/strong&gt;，保留 &lt;strong&gt;32,325 次探测&lt;/strong&gt;。这一时段包含上面的 48 小时，样本不能相加。&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;节点&lt;/th&gt;
-&lt;th align="right"&gt;探测数&lt;/th&gt;
-&lt;th align="right"&gt;电信&lt;/th&gt;
-&lt;th align="right"&gt;移动&lt;/th&gt;
-&lt;th align="right"&gt;联通&lt;/th&gt;
-&lt;th align="right"&gt;三网均值&lt;/th&gt;
-&lt;th align="right"&gt;≤100 ms 均值&lt;/th&gt;
-&lt;th align="right"&gt;&amp;gt;100 ms 次数&lt;/th&gt;
-&lt;th align="right"&gt;超时次数&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Friendship&lt;/td&gt;
-&lt;td align="right"&gt;8,082&lt;/td&gt;
-&lt;td align="right"&gt;38.44&lt;/td&gt;
-&lt;td align="right"&gt;47.93&lt;/td&gt;
-&lt;td align="right"&gt;40.78&lt;/td&gt;
-&lt;td align="right"&gt;42.38&lt;/td&gt;
-&lt;td align="right"&gt;42.13&lt;/td&gt;
-&lt;td align="right"&gt;11&lt;/td&gt;
-&lt;td align="right"&gt;4&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;香港&lt;/td&gt;
-&lt;td align="right"&gt;8,079&lt;/td&gt;
-&lt;td align="right"&gt;39.60&lt;/td&gt;
-&lt;td align="right"&gt;45.13&lt;/td&gt;
-&lt;td align="right"&gt;44.80&lt;/td&gt;
-&lt;td align="right"&gt;43.18&lt;/td&gt;
-&lt;td align="right"&gt;40.86&lt;/td&gt;
-&lt;td align="right"&gt;72&lt;/td&gt;
-&lt;td align="right"&gt;4&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;东京 Flash&lt;/td&gt;
-&lt;td align="right"&gt;8,085&lt;/td&gt;
-&lt;td align="right"&gt;40.52&lt;/td&gt;
-&lt;td align="right"&gt;52.44&lt;/td&gt;
-&lt;td align="right"&gt;43.83&lt;/td&gt;
-&lt;td align="right"&gt;45.60&lt;/td&gt;
-&lt;td align="right"&gt;43.73&lt;/td&gt;
-&lt;td align="right"&gt;58&lt;/td&gt;
-&lt;td align="right"&gt;2&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;新加坡 SIX II&lt;/td&gt;
-&lt;td align="right"&gt;8,079&lt;/td&gt;
-&lt;td align="right"&gt;80.26&lt;/td&gt;
-&lt;td align="right"&gt;86.81&lt;/td&gt;
-&lt;td align="right"&gt;85.91&lt;/td&gt;
-&lt;td align="right"&gt;84.33&lt;/td&gt;
-&lt;td align="right"&gt;74.64&lt;/td&gt;
-&lt;td align="right"&gt;749&lt;/td&gt;
-&lt;td align="right"&gt;3&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;扩大到共同记录的全部完整分钟后，三网均值排序没有改变。电信、联通仍是东京 Friendship 均值最低，移动仍是香港最低。&lt;/p&gt;
-&lt;h2&gt;5. 维护排除与数据核对&lt;/h2&gt;
-&lt;p&gt;商家维护涉及四台节点。由于没有公告中的准确起止时间，按监测记录推定共同排除窗口：从最早出现长间隔的分钟起，至最后一台恢复后的下一个整分钟止。下表为 &lt;strong&gt;12 月 26 日&lt;/strong&gt; 相邻探测的时间，采样间隔包含正常等待，不能直接当作实际停机时长。&lt;/p&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;节点全名&lt;/th&gt;
-&lt;th align="right"&gt;维护前末次探测&lt;/th&gt;
-&lt;th align="right"&gt;恢复后首次探测&lt;/th&gt;
-&lt;th align="right"&gt;窗口内排除记录&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Tokyo Performance GEN2 Flash&lt;/td&gt;
-&lt;td align="right"&gt;08:05:37&lt;/td&gt;
-&lt;td align="right"&gt;08:14:04&lt;/td&gt;
-&lt;td align="right"&gt;27&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Tokyo EPYC Friendship Gen 2&lt;/td&gt;
-&lt;td align="right"&gt;08:06:30&lt;/td&gt;
-&lt;td align="right"&gt;08:21:44&lt;/td&gt;
-&lt;td align="right"&gt;12&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Singapore EPYC SIX II&lt;/td&gt;
-&lt;td align="right"&gt;08:05:57&lt;/td&gt;
-&lt;td align="right"&gt;08:23:31&lt;/td&gt;
-&lt;td align="right"&gt;6&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;Hong Kong EPYC&lt;/td&gt;
-&lt;td align="right"&gt;持续采样&lt;/td&gt;
-&lt;td align="right"&gt;持续采样&lt;/td&gt;
-&lt;td align="right"&gt;45&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;两台东京和新加坡的资源上报也出现对应空档。香港同期仍有探测。为保持可比性，四台都排除同一段时间，包括先恢复节点的记录。&lt;/p&gt;
-&lt;p&gt;12 月 27 日凌晨，香港与新加坡还有两次 125 秒的采样间隔，未确认与维护有关。主表只使用实际记录，不为缺测补值。复算时对四台再统一去掉 00:43–00:46 和 02:56–02:59，12 条线路的均值变化均小于 0.03 ms，各运营商均值排名不变。&lt;/p&gt;
-&lt;h2&gt;6. 数据口径&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;来源为  &lt;code&gt;ping_history&lt;/code&gt; 和 &lt;code&gt;resource_history&lt;/code&gt;，以只读方式查询。所有时段均含起点、不含终点。探测间隔通常约 75 秒，各台采样时刻不同，所以样本数略有差异。&lt;/li&gt;
-&lt;li&gt;由四台 VPS 向相同的江苏目标发起 TCP 80 探测。电信为 &lt;code&gt;&lt;a href="http://js-ct-v4.ip.zstaticcdn.com" rel="nofollow"&gt;js-ct-v4.ip.zstaticcdn.com&lt;/a&gt;&lt;/code&gt;，移动为 &lt;code&gt;&lt;a href="http://js-cm-v4.ip.zstaticcdn.com" rel="nofollow"&gt;js-cm-v4.ip.zstaticcdn.com&lt;/a&gt;&lt;/code&gt;，联通为 &lt;code&gt;&lt;a href="http://js-cu-v4.ip.zstaticcdn.com" rel="nofollow"&gt;js-cu-v4.ip.zstaticcdn.com&lt;/a&gt;&lt;/code&gt;。&lt;/li&gt;
-&lt;li&gt;超时记录（&lt;code&gt;-1&lt;/code&gt;）单独计数，不参与均值及分位数。P95、P99 取成功样本从小到大排序后向上取整的对应位次。延迟等于 100 ms 的样本保留在基础均值内。&lt;/li&gt;
-&lt;li&gt;高延迟占比和超时率均以剔除维护后的实际探测总数为分母。三网均值、差值均先用未取整的数据计算，再显示到小数点后两位。&lt;/li&gt;
-&lt;li&gt;本次只反映这三个目标、两个晚高峰的表现。TCP 超时率不能直接换算为丢包率，也无法由此推断实际下载带宽或江苏用户到 VPS 的反向连接质量。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2&gt;7. 如何购买&lt;/h2&gt;
-&lt;ol&gt;
-&lt;li&gt;打开 &lt;a href="https://v.ps/locations/hong-kong/" rel="nofollow"&gt;V.PS 香港官方套餐页&lt;/a&gt;，找到 &lt;strong&gt;Performance KVM VPS&lt;/strong&gt;。如果想比较东京和新加坡的套餐，可查看 &lt;a href="https://v.ps/products/performance-kvm-vps/" rel="nofollow"&gt;Performance KVM 全部机房&lt;/a&gt;。&lt;/li&gt;
-&lt;li&gt;对照 CPU、内存、NVMe 容量、月流量和端口速率，点击目标套餐的 &lt;strong&gt;Order&lt;/strong&gt;，进入下图所示的 &lt;strong&gt;Select product&lt;/strong&gt; 页面。&lt;/li&gt;
-&lt;li&gt;确认套餐有货，再核对机房、计费周期和应付金额，按页面提示完成下单。若显示 &lt;strong&gt;OUT OF STOCK&lt;/strong&gt;，需等待补货或改选其他有货套餐。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h3&gt;香港 EPYC 套餐对比&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;
-&lt;tr&gt;
-&lt;th align="left"&gt;项目&lt;/th&gt;
-&lt;th align="right"&gt;Halo&lt;/th&gt;
-&lt;th align="right"&gt;Horizon&lt;/th&gt;
-&lt;th align="right"&gt;Helios&lt;/th&gt;
-&lt;th align="right"&gt;Hyperion&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;月付价格&lt;/td&gt;
-&lt;td align="right"&gt;€99.95&lt;/td&gt;
-&lt;td align="right"&gt;€199.95&lt;/td&gt;
-&lt;td align="right"&gt;€399.95&lt;/td&gt;
-&lt;td align="right"&gt;€799.95&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;AMD EPYC 处理器&lt;/td&gt;
-&lt;td align="right"&gt;4 核&lt;/td&gt;
-&lt;td align="right"&gt;4 核&lt;/td&gt;
-&lt;td align="right"&gt;8 核&lt;/td&gt;
-&lt;td align="right"&gt;8 核&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;内存&lt;/td&gt;
-&lt;td align="right"&gt;8 GB&lt;/td&gt;
-&lt;td align="right"&gt;16 GB&lt;/td&gt;
-&lt;td align="right"&gt;32 GB&lt;/td&gt;
-&lt;td align="right"&gt;64 GB&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;NVMe 存储&lt;/td&gt;
-&lt;td align="right"&gt;80 GB&lt;/td&gt;
-&lt;td align="right"&gt;160 GB&lt;/td&gt;
-&lt;td align="right"&gt;320 GB&lt;/td&gt;
-&lt;td align="right"&gt;640 GB&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;月流量&lt;/td&gt;
-&lt;td align="right"&gt;500 GB&lt;/td&gt;
-&lt;td align="right"&gt;1 TB&lt;/td&gt;
-&lt;td align="right"&gt;2 TB&lt;/td&gt;
-&lt;td align="right"&gt;4 TB&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;端口速率&lt;/td&gt;
-&lt;td align="right"&gt;500 Mbps&lt;/td&gt;
-&lt;td align="right"&gt;750 Mbps&lt;/td&gt;
-&lt;td align="right"&gt;1 Gbps&lt;/td&gt;
-&lt;td align="right"&gt;1.5 Gbps&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td align="left"&gt;官网库存&lt;/td&gt;
-&lt;td align="right"&gt;待上架&lt;/td&gt;
-&lt;td align="right"&gt;待上架&lt;/td&gt;
-&lt;td align="right"&gt;待上架&lt;/td&gt;
-&lt;td align="right"&gt;待上架&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;&lt;/table&gt;&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;后续正式上架&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;价格和库存均按截图记录，实际情况以 &lt;a href="https://v.ps/locations/hong-kong/" rel="nofollow"&gt;V.PS 香港官方套餐页&lt;/a&gt; 为准。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;本文实测的香港节点为（4 核、4 GB 内存、30 GB NVMe），截图中未列出该套餐。表中的 Halo 配有 8 GB 内存和 80 GB NVMe。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h1&gt;如果有需要购买的,有优惠渠道,请注意也是限时限量.&lt;/h1&gt;
-
-	</description></item><item><title>[分享创造] 做了个英文定制歌曲礼物站 Name in Tune：免登录先改歌词，年底刚补了免费的 2026 年度回顾歌词工具</title><link>https://www.v2ex.com/t/1267966#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267966</guid><pubDate>Sun, 27 Dec 2026 09:33:39 +0000</pubDate><description>
-	&lt;p&gt;最近一直在打磨一个面向海外送礼场景的独立项目：&lt;strong&gt;Name in Tune&lt;/strong&gt;（ &lt;a href="https://nameintune.com/" rel="nofollow"&gt;https://nameintune.com/&lt;/a&gt; ）。&lt;/p&gt;
-&lt;p&gt;当时想解决一个很具体的痛点：很多人想在生日、结婚纪念日、跨年或情人节送一首带对方名字和共同回忆的英文歌，但传统真人定制动辄 $199+ 且要等一周；而通用 AI 音乐工具对普通送礼用户来说提示词门槛高，也不方便当成一份完整的「礼物」送出去。&lt;/p&gt;
-&lt;p&gt;目前做成了比较克制的两层结构：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;免登录、免费使用的交互歌词工具层&lt;/strong&gt;&lt;br/&gt;
-不逼用户先注册或绑卡，直接把名字和 2-3 个日常小细节（比如「周日煎饼和厨房跳舞」）放进去，就能先看到带对方名字开头的歌词并逐行修改。年底刚补了一个 2026 年度回顾 / 新年歌词生成器：&lt;br/&gt;
-&lt;a href="https://nameintune.com/tools/year-in-review-song-builder" rel="nofollow"&gt;https://nameintune.com/tools/year-in-review-song-builder&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;一次性付费的完整声乐礼物交付（$9 起，无订阅）&lt;/strong&gt;&lt;br/&gt;
-确认好每一句歌词后再生成完整英文 AI 声乐录音，支持对比 2 个 vocal take，交付完整 MP3 + 无损 WAV + 私人礼物播放页 + 可打印 QR 卡片 + 9:16 分享视频。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;为了避免只吹功能不给真听，站里放了 16 首完整可播放的虚构故事示例（直接把原始 brief 和最终确认的歌词并排展示），比如这首生日歌示例：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;示例页（含完整音频和逐句歌词）：&lt;a href="https://nameintune.com/examples/emma-birthday" rel="nofollow"&gt;https://nameintune.com/examples/emma-birthday&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;刚剪好的 YouTube 74 秒完整试听视频：&lt;div class="embedded_video_wrapper"&gt;&lt;iframe allowfullscreen="" class="embedded_video" frameborder="0" id="ytplayer" src="https://www.youtube.com/embed/4au5E9XAQxM" type="text/html"&gt;&lt;/iframe&gt;&lt;/div&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;技术栈是 Next.js 15 + Turso + Stripe + 后端音频/视频处理管线。欢迎 V 友们体验挑刺，特别想听听大家对「免费试玩小工具 -&amp;gt; 一次性付费转化」的设计、英文文案自然度，或者海外送礼场景还有哪些小工具值得补的建议！&lt;/p&gt;
-
-	</description></item><item><title>[相亲] 36 岁程序员，远程开发，认真找对象（男找女）</title><link>https://www.v2ex.com/t/1267965#reply40</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267965</guid><pubDate>Sun, 27 Dec 2026 09:23:41 +0000</pubDate><description>
-	&lt;p&gt;36 岁，吉林人，独生子，程序员，现在远程工作，旅居在海南万宁。父母身体健康，都有退休金。&lt;br/&gt;
-以前在华为上班，常常晚上九点多才到家。后来我离开了那种生活，去过大理，现在住在海边。工作之外，我规律健身，也读书、写文章。&lt;br/&gt;
-找工作最难的那几个月，我想过最坏就是去送外卖，但健身不能停。我大概就是这样的人：先把底线想清楚，然后认真过好每一天。&lt;br/&gt;
-有件事想先说明：我打算继续远程工作和旅居，不回去坐班，也不打算搬到对方的城市定居。所以我希望找一个愿意一起过这种生活的人。在一起之后，房租和日常开销由我来承担。&lt;br/&gt;
-如果你的工作也能远程，或者时间比较自由，会更方便。如果不能，也没关系：你想换一种生活的话，我能接受你有一段时间没有收入，慢慢找适合自己的事做。&lt;br/&gt;
-希望遇到 28 到 36 岁、情绪稳定、聪明、本科学历，也想认真走进婚姻的你。合适的话，我希望两年内结婚。&lt;br/&gt;
-可以先聊聊天，再约着见一面。&lt;/p&gt;
-&lt;p&gt;email：MTY5MTgwOTIwQHFxLmNvbQ==&lt;/p&gt;
-
-	</description></item><item><title>[职场话题] 当下 AI 机器视觉和 AI 漫剧到底怎么样？是风口吗？</title><link>https://www.v2ex.com/t/1267964#reply3</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267964</guid><pubDate>Sun, 27 Dec 2026 09:05:51 +0000</pubDate><description>
-	&lt;p&gt;现在人人都在用 AI，人人都在宣传 AI，人人都离不开 AI，并且 AI 替代了很多行业。&lt;br/&gt;
-同时国家也在推动 AI 机器视觉和 AI 漫剧，但是这两个行业真的可以吗？会被 AI 代替吗？&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 做了棵能给朋友挂留言的 3D 树，想试试让群聊里的祝福晚几天再拆</title><link>https://www.v2ex.com/t/1267963#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267963</guid><pubDate>Sun, 27 Dec 2026 09:03:06 +0000</pubDate><description>
-	&lt;p&gt;给朋友的跨年问题是：今年哪一刻让你觉得，我们这群人还挺有意思的？&lt;/p&gt;
-&lt;p&gt;我做了个网页 &lt;a href="https://decoyourtree.party/" rel="nofollow"&gt;Decorate My Tree&lt;/a&gt;，想把回答暂时藏起来。点灯、转动树，选一份礼物，写下不超过 200 字符的留言。现在就能看到谁来过，等选定的时间到了再拆。&lt;/p&gt;
-&lt;p&gt;如果想一起玩，建树时在更多选项里选群组和元旦，注意确认城市。拿到完整群组链接的人到时都能读，别把链接发到公开区。手机浏览器可用，免注册，普通礼物免费，动态 3D 礼物可选，每份 3.99 美元。&lt;/p&gt;
-&lt;p&gt;想听听大家的看法：拆之前能看到署名，会更期待，还是反而少了惊喜？&lt;/p&gt;
-
-	</description></item><item><title>[职场话题] 其实对开发岗位而言，记考勤没有任何意义</title><link>https://www.v2ex.com/t/1267962#reply18</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267962</guid><pubDate>Sun, 27 Dec 2026 08:56:08 +0000</pubDate><description>
-	&lt;p&gt;昨天看到一个关于上班迟到没拿到绩效奖的帖子，发现很多人认为迟到是“态度问题”。但其实考勤对于开发岗位来说没有什么意义。更重要的是代码质量和完成速度，到岗早点晚点都不影响。有时候不如多睡一个小时，精神饱满的工作，两个小时的效率顶迷迷糊糊的一整天。&lt;/p&gt;
-&lt;p&gt;我从学生时代就是天天迟到的类型，当年老师还找我谈话说你将来工作了怎么办。然而真正工作以后，发现考勤根本没意义，找一家不记考勤的公司就好了。&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 做了个 AI 小工具，把照片变成微信动态表情包和旅行纪念票根</title><link>https://www.v2ex.com/t/1267961#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267961</guid><pubDate>Sun, 27 Dec 2026 08:55:59 +0000</pubDate><description>
-	&lt;p&gt;最近做了个小网站「小满时光」，目前有两个功能：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;AI 表情包：上传自拍、宠物照、情侣照，生成一套可以在微信里使用的动态表情包。&lt;/li&gt;
-&lt;li&gt;旅行票根：上传旅行照片，生成带有地点、日期和专属文案的电影风格纪念票根。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;域名解析，邮箱验证码，支付等一些列都是 AI 自己操作的&lt;/p&gt;
-&lt;p&gt;&lt;img alt="表情包效果" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://www.xqlink.com/previews/kitten-grid.webp"/&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img alt="旅行票根效果" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://www.xqlink.com/memories/dali.webp"/&gt;&lt;/p&gt;
-
-	</description></item><item><title>[程序员] 感觉 GPT 今天降智严重 啊</title><link>https://www.v2ex.com/t/1267960#reply3</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267960</guid><pubDate>Sun, 27 Dec 2026 08:54:06 +0000</pubDate><description>
-	&lt;p&gt;大家有没有同感，6.3 Astra 这两天有点像智障。。。&lt;/p&gt;
 
 	</description></item></channel></rss>
