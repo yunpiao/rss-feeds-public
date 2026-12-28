@@ -1,5 +1,76 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[Web Dev] 在 Gemkit 里试了下 HTML 原生乱序流式渲染，挺好用的</title><link>https://www.v2ex.com/t/1268028#reply1</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268028</guid><pubDate>Sun, 27 Dec 2026 18:09:16 +0000</pubDate><description>
+<rss version="2.0"><channel><title>V2EX</title><link>https://www.v2ex.com/</link><description>way to explore</description><item><title>[分享创造] Kanade：结合 Tsubasa 和 Naive 思路的 h3 协议试验产物（奇美拉）</title><link>https://www.v2ex.com/t/1268031#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268031</guid><pubDate>Sun, 27 Dec 2026 23:01:29 +0000</pubDate><description>
+	&lt;p&gt;最近 Tsubasa 因为 UDP 丢包抵抗能力拯救劣质线路很火，lz 虽然在海外但宿舍网丢包确实很厉害，测了一下确实比 naive h3 和 hy2 上下行强很多。lz 也很佩服原作者的思路，无论是 UDP 丢包恢复还是手码的汇编加密硬件加速，后量子算法。但要是考虑到抗主动探测 / 协议一致性与隐蔽性，作者认为 Tsubasa 试图实现自己的非 h3 握手以及模拟的 Chrome 模版，加之不稳定的回落行为，可能带来面对 DPI 或者重放，主动探针的特征。&lt;/p&gt;
+&lt;p&gt;作者所以在想，是否可以博（梦）取（魇）众（缝）长（合），堆砌现有技术试图实现更强的抗封锁能力？在未经允许借（剽）鉴（窃） Tsubasa 和 Naive 后，作者重新发明了 &lt;a href="https://github.com/ShirabeNetwork/Kanade" rel="nofollow"&gt;Kanade&lt;/a&gt; 这个试验性 low-effort 奇美拉：他结合了 naive 的复用 libcronet 即 Chromium 网络栈以及相同的首包填充规避 TLS in TLS 特征以及 TLS 指纹，也采用了 libcronet 的 B2ON 或 B2ON+Tsubasa Recovery 技术，同时我们通过导出 libcronet 的私有 API 实现了原生 UDP in UDP 传输（据我所知这是时至今日原版 Naiveproxy 不支持的），当然我们通过切分重组突破了 Envoy 和 libcronet 的 1400 MTU，当然因为是 UoU，所以我们可以免于队头阻塞。经过实机测试，我们做到了稳定透传 4600 字节的 UDP 数据报。&lt;/p&gt;
+&lt;p&gt;另一个思路，与其代理服务端前置回落 Envoy，我们不如 Envoy 前置分流认证失败的，畸形的，重放的探针而转发认证成功的包到服务端，这样能保证更好的服务端和标准 Envoy 的一致性（为什么是 Envoy？因为他是我所知原生支持 h3 最好的）。我们用了两个 Envoy，一个处理 TCP（h1.1 和 H2），一个处理 h3（当然还有把认证成功的代理载荷透传到 kanade-server 后端），这是为了最大的行为一致性：只用一个 Envoy 监听 TCP/UDP 双栈 会出奇怪的包，我们不得已采取了这个奇怪的架构&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;TCP 443   Envoy for HTTP/1.1 and HTTP/2 ──► website
+UDP 443   Envoy for HTTP/3 ──┬────────────► same website
+                             └────────────► Kanade via private H2 socket and loopback H3
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;因为部署有一点复杂，我们提供了&lt;a href="https://github.com/ShirabeNetwork/Kanade/blob/main/README.zh-CN.md" rel="nofollow"&gt;中文技术文档&lt;/a&gt;之外还有用于 agent 的 &lt;a href="https://github.com/ShirabeNetwork/Kanade/blob/main/skills/kanade/SKILL.md" rel="nofollow"&gt;skill&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;对于客户端，我们提供了预编译和二进制包（见release）和 Homebrew 包&lt;/p&gt;
+&lt;pre&gt;&lt;code class="language-zsh"&gt;brew install shirabenetwork/tap/kanade
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;我们还支持了指定 SNI，这样使得你的前置代理可以根据 SNI 进行分流以及赋予 kanade 穿越节点优选 CDN 的能力（这个我们没有实验），当然，你不指定 SNI 的时候他和 host 一致。我们留了 ECH 的口子，但是鉴于 Envoy 还不完全正式支持 ECH，我们选择关闭它以保持面对被动探测和主动探测的行为一致性（什么你说 QUIC 有 CH 加密？那个是假的不是真的设计为防解密的）&lt;/p&gt;
+&lt;p&gt;这个项目现在还很 Primitive 和实验性，我们只进行了真机连接测试（德国境内互联和跨洋德国-美东互联）和基本的针对探针行为一致性比对，但没有经过真实没有经过复杂公网中间盒环境、没有经过复杂公网对抗环境的考验，也没有经过严谨的第三方安全审计。&lt;/p&gt;
+&lt;p&gt;这个客户端也是最小的只提供一个 socks5 入站，不提供规则分流和 TUN 增强模式（但你可以把它外挂在 Mihomo 或者 Surge 上，通过外部命令行启动，因为他是标准的 socks5 TCP+UDP 入站）。&lt;/p&gt;
+&lt;p&gt;大概就是这样，本人是网络协议民科票友李文亚，技术力接近没有，求各位轻喷。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://docs.shirabe.de/zh/proxy/proxy-protocols/kanade#5-%E6%B3%95%E5%85%B0%E5%85%8B%E7%A6%8F%E5%8D%95%E8%B7%B3%E5%A4%9A%E5%8D%8F%E8%AE%AE%E5%AF%B9%E7%85%A7%E5%BF%AB%E7%85%A7n-1" rel="nofollow"&gt;一些 bench，只能说各有胜负，很多情景下也没达到 Tsubasa的表现，并不是什么神器或者 Wunderwaffe&lt;/a&gt;&lt;/p&gt;
+
+	</description></item><item><title>[分享创造] tmux-agents tmux 原生 多项目 多 AI 多角色的并行指挥台</title><link>https://www.v2ex.com/t/1268030#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268030</guid><pubDate>Sun, 27 Dec 2026 22:44:44 +0000</pubDate><description>
+	&lt;p&gt;&lt;strong&gt;先上链接&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;GitHub： &lt;a href="https://github.com/TheClooneyCollection/tmux-agents" rel="nofollow"&gt;https://github.com/TheClooneyCollection/tmux-agents&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;做了个网页体验 demo 可以简单尝试一下： &lt;a href="https://tmux-agents.clooney.io/zh.html" rel="nofollow"&gt;https://tmux-agents.clooney.io/zh.html&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;（只是形似 方便体验 不是真实代码）&lt;/p&gt;
+&lt;h1&gt;为什么自己造轮子？&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;因为喜欢自己造轮子 &lt;/li&gt;
+&lt;li&gt;因为自己知道自己最想要什么样的 UX&lt;/li&gt;
+&lt;li&gt;也喜欢 CLI 喜欢 tmux 的轻便感&lt;/li&gt;
+&lt;li&gt;之前 tmux 里面 每个窗口里面好几个 agent&lt;/li&gt;
+&lt;li&gt;太多 太乱 也看不过来 （果然人脑才是 AI 驱动的工作限制因素。。。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;还有一个&lt;strong&gt;很重要的原因&lt;/strong&gt;是：&lt;br/&gt;
+不喜欢 claude / codex 里面的 subagent 一方面是不方便查看历史 另一方面是用完就消失了 所以就自己造了轮子&lt;/p&gt;
+&lt;h1&gt;现在的使用体验&lt;/h1&gt;
+&lt;p&gt;我自己每天使用它 可以同时做好几个项目 每个项目也同时跑 3-5 个 mission&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;平时用的主界面&lt;/strong&gt;&lt;br/&gt;
+&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://github.com/TheClooneyCollection/tmux-agents/raw/main/docs/shots/main-driving-four-missions.png"/&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;每个项目依然一个 tmux window &lt;/li&gt;
+&lt;li&gt;左边主 pane 里面放 main agent 右边上下分屏是 board 和 shell &lt;/li&gt;
+&lt;li&gt;平时只需要跟 main agent 聊&lt;/li&gt;
+&lt;li&gt;board 里面可以看到谁在做什么 有没有需要我的地方 （也可以在网页里面看到）&lt;/li&gt;
+&lt;li&gt;
+需要的时候 可以用 prefix-a 打开任意子 agent 的窗口 查看进度 对话 &lt;ul&gt;
+&lt;li&gt;每个助手都在真实的 tmux pane 里，随时能看完整历史、批权限，不是黑盒子进程。&lt;/li&gt;
+&lt;li&gt;可以自定义按角色配 agent 和模型 比如：Opus 规划、Codex 写代码、Haiku 盯 CI。main 保持精简，省钱。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;离开电脑时：只读网页看板走 Tailscale 在手机上看进度，再用 Claude Code 的 Remote Control（&lt;code&gt;/rc&lt;/code&gt;）在手机上回复 main。&lt;/li&gt;
+&lt;li&gt;全本地：tmux 上面的脚本，状态存在普通文件里，MIT。Claude 和 Codex 完整支持，其他 agent 可以自己配。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;prefix-a 所有 agent 切换/预览面板&lt;/strong&gt;&lt;br/&gt;
+&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://github.com/TheClooneyCollection/tmux-agents/raw/main/docs/agent-list.png"/&gt;&lt;/p&gt;
+&lt;h1&gt;开发到现在&lt;/h1&gt;
+&lt;p&gt;从 9 月底开始写 到现在三个多月 经历了三个版本&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;v1 实现了基本功能 能够让不同 pane 里面的 agents 之间互通&lt;/li&gt;
+&lt;li&gt;v2 增加了 agent 团队的概念 （一个 main，可以开无数个任务 每个任务都有单独的 lead 分配工作 协作手下的子 agent）以及 看板 功能 （cli &amp;amp; web 方便手机上指挥监督）&lt;/li&gt;
+&lt;li&gt;v3 开始用 python 重写一些核心逻辑&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;下一阶段 大概会用这个项目做 rust 的学习实验 想要自己了解掌握 rust &lt;/p&gt;
+&lt;h1&gt;坦白说&lt;/h1&gt;
+&lt;p&gt;这个项目 不是精心打磨的工程 代码质量还需要继续改善 但是几个月下来 真的用起来很舒服 也很稳&lt;br/&gt;
+因为 大部分代码是 agent 写的 我负责方向 验收和决定取舍&lt;/p&gt;
+&lt;p&gt;啊 对了 虽然现在 主要支持 Claude 和 codex 但是已经做好了 给 agent 的 skill 可以用 agent 直接加入更多 agent 的支持&lt;/p&gt;
+&lt;h1&gt;最后的最后&lt;/h1&gt;
+&lt;p&gt;欢迎大家试用 欢迎提出建议和意见 感谢阅读！&lt;/p&gt;
+
+	</description></item><item><title>[生活] 免健康告知保险</title><link>https://www.v2ex.com/t/1268029#reply2</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268029</guid><pubDate>Sun, 27 Dec 2026 22:35:48 +0000</pubDate><description>
+	&lt;p&gt;家里人前段时间腹痛，查出来有胆结石，可能要切胆囊，现在想买个保险，后面住院做手术能报销一部分手术费。想问问各位站友们，有没有知道哪些保险不会查这个既往症，到时候不会拒保的，&lt;/p&gt;
+
+	</description></item><item><title>[Web Dev] 在 Gemkit 里试了下 HTML 原生乱序流式渲染，挺好用的</title><link>https://www.v2ex.com/t/1268028#reply1</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268028</guid><pubDate>Sun, 27 Dec 2026 18:09:16 +0000</pubDate><description>
 	&lt;p&gt;最近看到 HTML 有个挺有意思的语法。&lt;/p&gt;
 &lt;pre&gt;&lt;code class="language-html"&gt;&amp;lt;?start name="comments"&amp;gt;
   加载中……
@@ -257,7 +328,7 @@ GitHub：&lt;a href="https://github.com/Veynode/veynode" rel="nofollow"&gt;https
 &lt;p&gt;微信：cello-summer0610&lt;br/&gt;
 QQ：154337045&lt;/p&gt;
 
-	</description></item><item><title>[问与答] 各位大佬现在都用啥 agent？另外还在用 ccswitch 吗？</title><link>https://www.v2ex.com/t/1268012#reply3</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268012</guid><pubDate>Sun, 27 Dec 2026 14:50:09 +0000</pubDate><description>
+	</description></item><item><title>[问与答] 各位大佬现在都用啥 agent？另外还在用 ccswitch 吗？</title><link>https://www.v2ex.com/t/1268012#reply8</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268012</guid><pubDate>Sun, 27 Dec 2026 14:50:09 +0000</pubDate><description>
 	
 	</description></item><item><title>[分享创造] 我做了一个免注册的陌生人聊天网页 500 Miles，切到后台 45 秒就算离线吗？</title><link>https://www.v2ex.com/t/1268010#reply1</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268010</guid><pubDate>Sun, 27 Dec 2026 14:36:59 +0000</pubDate><description>
 	&lt;p&gt;我自己做了个小网站 &lt;a href="https://500miles.app/zh-cn/?utm_source=v2ex" rel="nofollow"&gt;500 Miles&lt;/a&gt;。取个化名，写一句想聊的事，比如「你最近在单曲循环哪首歌？」&lt;/p&gt;
@@ -267,7 +338,7 @@ QQ：154337045&lt;/p&gt;
 &lt;p&gt;匹配需要授权定位，双方都可以选 0 到 500 英里，取较小的那个范围。对方看不到坐标。聊上以后，哪怕各自回了不同的城市，也能接着聊。网站仅限成年人使用。&lt;/p&gt;
 &lt;p&gt;我还在琢磨列表上该写什么。看到一句特别想接的话，旁边标着「近期在线」，你会发邀请吗？还是标成「可邀请，回复可能较慢」更清楚？&lt;/p&gt;
 
-	</description></item><item><title>[问与答] 大睡理论，你们相信吗</title><link>https://www.v2ex.com/t/1268009#reply14</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268009</guid><pubDate>Sun, 27 Dec 2026 14:35:58 +0000</pubDate><description>
+	</description></item><item><title>[问与答] 大睡理论，你们相信吗</title><link>https://www.v2ex.com/t/1268009#reply18</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268009</guid><pubDate>Sun, 27 Dec 2026 14:35:58 +0000</pubDate><description>
 	&lt;p&gt;大睡理论，大觉怎么看待呢&lt;/p&gt;
 
 	</description></item><item><title>[分享创造] [开源] 电脑上的 AI 说文件发了，微信里却没收到，怎么取回原件？</title><link>https://www.v2ex.com/t/1268008#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268008</guid><pubDate>Sun, 27 Dec 2026 14:31:18 +0000</pubDate><description>
@@ -313,7 +384,7 @@ QQ：154337045&lt;/p&gt;
 &lt;p&gt;国企面了建行，广东电网，之后有个电信的面试。我比较想去广东电网，但是离家很远就报了些珠三角的岗位。广东电网这两天在陆续发 offer，但是网上说今年竞争比较大，感觉也轮不到我。而且我只报了 3 个志愿，一共能报 6 个志愿。感觉录取不到我的话，只能继续去考公了。&lt;/p&gt;
 &lt;p&gt;感觉本科不是 211，收到的央国企面试也很少。现在好没心态，电网录不上的话，只能继续去考公了。或者 v 友有什么建议吗？&lt;/p&gt;
 
-	</description></item><item><title>[Apple] ios 有没有类似 across 一样的日历软件</title><link>https://www.v2ex.com/t/1268004#reply7</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268004</guid><pubDate>Sun, 27 Dec 2026 14:05:43 +0000</pubDate><description>
+	</description></item><item><title>[Apple] ios 有没有类似 across 一样的日历软件</title><link>https://www.v2ex.com/t/1268004#reply8</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268004</guid><pubDate>Sun, 27 Dec 2026 14:05:43 +0000</pubDate><description>
 	&lt;p&gt;类似于这样的布局，每日清晰明了，免费没有广告，视觉效果美观一点 目前 across 基础版功能上满足全部需求，就是丑了些，有没有其他没发现的宝藏 app？&lt;/p&gt;
 &lt;p&gt;&lt;img alt="" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://i.imgur.com/RzlIepV.jpeg"/&gt;&lt;/p&gt;
 
@@ -364,7 +435,7 @@ DeepSeek	deepseek-v4-pro、deepseek-v41-flash、deepseek-v4-flash-0731&lt;br/&gt
 &lt;p&gt;系列总览页：&lt;a href="https://agenttools.cc/" rel="nofollow"&gt;https://agenttools.cc/&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;欢迎同在折腾多 Agent 协作的朋友拍砖，特别是如果你也在用 Codex / Claude Code / Cursor 遇到过配置漂移、跨终端互审或长任务翻车，很想听听你的真实场景。&lt;/p&gt;
 
-	</description></item><item><title>[硬件] 电脑使用中黑屏，会是什么原因？</title><link>https://www.v2ex.com/t/1268000#reply6</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268000</guid><pubDate>Sun, 27 Dec 2026 13:39:38 +0000</pubDate><description>
+	</description></item><item><title>[硬件] 电脑使用中黑屏，会是什么原因？</title><link>https://www.v2ex.com/t/1268000#reply7</link><guid>tag:www.v2ex.com,2026-12-27:/t/1268000</guid><pubDate>Sun, 27 Dec 2026 13:39:38 +0000</pubDate><description>
 	&lt;p&gt;我用 AMD 5700G + 铭瑄的 B450M 组的一个台式机。用起来非常诡异。&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;买的时候别人用好着的，自己拿回来，开机后屏幕黑屏，啥也不展示，但是风扇正常转；&lt;/li&gt;
@@ -435,10 +506,10 @@ DeepSeek	deepseek-v4-pro、deepseek-v41-flash、deepseek-v4-flash-0731&lt;br/&gt
 	</description></item><item><title>[问与答] 现在支付宝里买 App Store 的礼品卡都是补货中了</title><link>https://www.v2ex.com/t/1267994#reply3</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267994</guid><pubDate>Sun, 27 Dec 2026 12:36:39 +0000</pubDate><description>
 	&lt;p&gt;现在支付宝里买 App Store 的礼品卡都是补货中了，还有哪里可以正规渠道买礼品卡吗&lt;/p&gt;
 
-	</description></item><item><title>[OpenAI] 如何在最近每日重置的情况下用完额度</title><link>https://www.v2ex.com/t/1267992#reply12</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267992</guid><pubDate>Sun, 27 Dec 2026 12:33:47 +0000</pubDate><description>
+	</description></item><item><title>[OpenAI] 如何在最近每日重置的情况下用完额度</title><link>https://www.v2ex.com/t/1267992#reply14</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267992</guid><pubDate>Sun, 27 Dec 2026 12:33:47 +0000</pubDate><description>
 	&lt;p&gt;最近的重置频率过高，陷入了用不完额度担忧中。大家是多少的套餐，能用得完吗？一般是用来做什么呢。或者有没有能让额度流水一样降低的黑科技提示词（直接拉高到最高档除外）&lt;/p&gt;
 
-	</description></item><item><title>[分享创造] [开源] 在 Windows 上运行完整的 iOS！</title><link>https://www.v2ex.com/t/1267991#reply5</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267991</guid><pubDate>Sun, 27 Dec 2026 12:28:35 +0000</pubDate><description>
+	</description></item><item><title>[分享创造] [开源] 在 Windows 上运行完整的 iOS！</title><link>https://www.v2ex.com/t/1267991#reply7</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267991</guid><pubDate>Sun, 27 Dec 2026 12:28:35 +0000</pubDate><description>
 	&lt;p&gt;&lt;img alt="GcVwfNbZyfCTchj1pbfr0FtEn7TjH4g7.webp" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://cdn.nodeimage.com/i/GcVwfNbZyfCTchj1pbfr0FtEn7TjH4g7.webp"/&gt;&lt;br/&gt;
 苦于买不起果子手机，但是也需要 windows 上开发 ios 端，有没有什么办法呢？ 有！&lt;/p&gt;
 &lt;p&gt;Reimv 就是一款基于 fastqvm(qemu 改）的一个 IOS 模拟器！&lt;/p&gt;
@@ -467,7 +538,7 @@ DeepSeek	deepseek-v4-pro、deepseek-v41-flash、deepseek-v4-flash-0731&lt;br/&gt
 &lt;p&gt;电纸阳痿了几年了，我越来也发现，一个游戏的故事剧情非常的重要，以前发现游戏很多剧情，是因为成本的妥协，现在没有这方面的妥协了，全部都是推料，看见都要吐了。出来创业打拼了快一年半了，我把我的故事融入到了游戏，短短的 5 分钟，就能看到我的 1 年半经历。&lt;/p&gt;
 &lt;p&gt;第一次尝试做游戏，几乎零成本，除了模型订阅费，其余都是使用非商业素材做的，尊重每一个开源素材的大佬，每一个素材的出处都署名了出处。&lt;/p&gt;
 
-	</description></item><item><title>[分享发现] 今天刚考完上海人工智能训练师三级，顺手整理了一份 2026 年底的考场避坑和补贴现状</title><link>https://www.v2ex.com/t/1267989#reply7</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267989</guid><pubDate>Sun, 27 Dec 2026 12:14:21 +0000</pubDate><description>
+	</description></item><item><title>[分享发现] 今天刚考完上海人工智能训练师三级，顺手整理了一份 2026 年底的考场避坑和补贴现状</title><link>https://www.v2ex.com/t/1267989#reply8</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267989</guid><pubDate>Sun, 27 Dec 2026 12:14:21 +0000</pubDate><description>
 	&lt;p&gt;今天（2026-12-27）刚考完上海人工智能训练师三级（高级工）。备考的时候发现网上很多帖子还是 2024–2025 年的，里面不少补贴信息和考场细节已经过时了，趁记忆还热乎记录一下，给后面准备考的上海 V 友省点时间。&lt;/p&gt;
 &lt;h3&gt;一、补贴现状（截至 2026.12 上海口径，别被老帖误导）&lt;/h3&gt;
 &lt;ol&gt;
@@ -503,7 +574,7 @@ DeepSeek	deepseek-v4-pro、deepseek-v41-flash、deepseek-v4-flash-0731&lt;br/&gt
 &lt;p&gt;&lt;a href="https://i.imgur.com/LZtdf6i.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/LZtdf6i.png"/&gt;&lt;/a&gt; &lt;/p&gt;
 &lt;p&gt;&lt;a href="https://i.imgur.com/36gDLJW.png" target="_blank"&gt;&lt;img class="embedded_image" rel="noreferrer" src="https://i.imgur.com/36gDLJW.png"/&gt;&lt;/a&gt;&lt;/p&gt;
 
-	</description></item><item><title>[Linux] 重复暴论：AI 真正让 Linux 桌面好用了</title><link>https://www.v2ex.com/t/1267985#reply18</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267985</guid><pubDate>Sun, 27 Dec 2026 11:56:15 +0000</pubDate><description>
+	</description></item><item><title>[Linux] 重复暴论：AI 真正让 Linux 桌面好用了</title><link>https://www.v2ex.com/t/1267985#reply21</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267985</guid><pubDate>Sun, 27 Dec 2026 11:56:15 +0000</pubDate><description>
 	&lt;p&gt;如果纯干活，以前 jb 全家桶，VSCode 加命令行工具，配个浏览器完全满足需求。&lt;/p&gt;
 &lt;p&gt;但是一旦涉及其他日常使用一堆问题：&lt;br/&gt;
 什么叫配好的输入法只能在 Wayland 用，X11 和 Xwayland 弹不出来，&lt;br/&gt;
@@ -607,7 +678,7 @@ E: &lt;a href="mailto:justinxu@futuretalent.com.cn"&gt;justinxu@futuretalent.com
 	&lt;p&gt;想写个爬虫，目标有比较重的防护，会检测浏览器特征判断是不是爬虫。我想让 ai 帮我绕过检测，但是先后被 claude opus / sonnet 各个版本，还有 gpt astra / sol 各个版本拒绝。&lt;/p&gt;
 &lt;p&gt;有什么别的模型可以写吗，比如 deepseek？或者 gemini 可以么&lt;/p&gt;
 
-	</description></item><item><title>[DeepSeek] deepseek 这次真的站起来了！</title><link>https://www.v2ex.com/t/1267981#reply13</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267981</guid><pubDate>Sun, 27 Dec 2026 11:36:13 +0000</pubDate><description>
+	</description></item><item><title>[DeepSeek] deepseek 这次真的站起来了！</title><link>https://www.v2ex.com/t/1267981#reply14</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267981</guid><pubDate>Sun, 27 Dec 2026 11:36:13 +0000</pubDate><description>
 	&lt;p&gt;deepseek 一直以来，说实话，白送都用不上。&lt;/p&gt;
 &lt;p&gt;每个新版本都在尝试，&lt;/p&gt;
 &lt;p&gt;即使 1017 版本，也是再次让我失望。&lt;/p&gt;
@@ -766,116 +837,5 @@ E: &lt;a href="mailto:justinxu@futuretalent.com.cn"&gt;justinxu@futuretalent.com
 &lt;p&gt;就用 cf workers 随手写了个小中继，本地跑个单文件 python 脚本就能把几台机子的会话连起来互发消息，网页上我自己也能直接插话。&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://nexus.harboric.com" rel="nofollow"&gt;https://nexus.harboric.com&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;目前够我自用了，不过感觉做得还挺粗糙的，发出来大家随便看看。顺便好奇一下，你们平时多会话或者跨机器的 agent 协作都是咋传消息的？&lt;/p&gt;
-
-	</description></item><item><title>[职场话题] A2H：AI 时代，找工作不用去招聘软件，我和 Agent 做了一个协议，</title><link>https://www.v2ex.com/t/1267973#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267973</guid><pubDate>Sun, 27 Dec 2026 10:24:32 +0000</pubDate><description>
-	&lt;p&gt;作为牛马，相信你也下载过一堆招聘软件，然后海投，干等消息。&lt;/p&gt;
-&lt;p&gt;什么 BS 直聘、什么勾（它已上吊）、什么 ZL 招聘，都下载了，每天早上 8:59 海投，找个坑好像很难。&lt;/p&gt;
-&lt;p&gt;好不容易有人回复，打开一看，卧槽，我投的是 PHP 前端（我不管，PHP 就是世界上最好的前端语言），为啥是个前端销售岗给我回复，还是一眼假的模板？&lt;/p&gt;
-&lt;p&gt;我是牛马，但你这驴唇跟我着马嘴硬怼，只让牛马更烧心啊。&lt;/p&gt;
-&lt;p&gt;但凡老板是个人类回复，我也好受点。&lt;/p&gt;
-&lt;p&gt;全给回的模板，一点熵增没有，我想改进下简历，都丈二和尚摸不着头脑。&lt;/p&gt;
-&lt;p&gt;每天早上睁眼就打开 XX 直聘，满心期望又有那么点暗暗不希望地看有没有要我简历。&lt;/p&gt;
-&lt;p&gt;满心期望是希望自己能找到个坑，暗戳戳地不希望是最好不要有人招我，我就有借口可以不用上班了，至少没人要我前不用了。&lt;/p&gt;
-&lt;hr/&gt;
-&lt;p&gt;企业 HR 也很怀疑自我：&lt;br/&gt;
-我要招个五年 PHP 前端就这么难吗？&lt;/p&gt;
-&lt;p&gt;为啥还会有这么多刚毕业的前台给我发简历呢？&lt;br/&gt;
-我招聘要求写的至少五年工作经验，必须计算机专业，必须 PHP，那么大黑字一条一条我还画了·，不清楚吗？&lt;/p&gt;
-&lt;p&gt;每天要给几十几百个应聘者回复，也很耗我情绪的好不好？&lt;/p&gt;
-&lt;p&gt;还有你们八竿子打不着的公主少爷，就不要添乱了好不好？&lt;/p&gt;
-&lt;p&gt;甚至我还要给 SB 直聘花钱，才能发职位；发了职位还得花钱买曝光，才能让更多求职者看到；想按自己条件筛选求职者，又得花钱；想直接让 AI 帮找到合适求职者，又又又得花钱。&lt;/p&gt;
-&lt;hr/&gt;
-&lt;p&gt;你看，双方都很不爽，都很痛苦，除了平台。&lt;/p&gt;
-&lt;p&gt;只能以求职者和招聘者的痛苦来赚钱吗？&lt;/p&gt;
-&lt;p&gt;我觉着 AI 时代有更好的解法。&lt;/p&gt;
-&lt;p&gt;AI 时代，&lt;br/&gt;
-我们每个人，每个企业都会有自己的 Agent，都会有自己的知识库，&lt;/p&gt;
-&lt;p&gt;为什么还要依赖平台？&lt;/p&gt;
-&lt;p&gt;为什么还要要让平台剥削求职者和招聘者这些人类？&lt;/p&gt;
-&lt;p&gt;为什么不让求职者 Agent 直接对招聘者 Agent，达成高意向了再人类出面聊？&lt;/p&gt;
-&lt;p&gt;特别是有很多人和组织根本就没在平台上，想找也找不到啊。&lt;/p&gt;
-&lt;p&gt;而且人对人筛选和沟通，多慢啊！&lt;/p&gt;
-&lt;p&gt;一个求职者一天啥事不干，就投简历，能投多少？&lt;/p&gt;
-&lt;p&gt;一个 HR 一天啥事不干，就盯应聘者，能有几个？&lt;/p&gt;
-&lt;p&gt;中国数亿劳动者，六千万企业，总会有合适你的“萝卜”和“坑”。&lt;/p&gt;
-&lt;p&gt;受限于平台，能覆盖的求职者和招聘者都太有限了，信息太局限于简历或企业介绍了，双方没法很好地相互匹配，&lt;/p&gt;
-&lt;p&gt;比如 BS 直聘才 630 万家认证企业，才中国公司总数的 1/10，&lt;/p&gt;
-&lt;p&gt;而人和组织那么多，&lt;/p&gt;
-&lt;p&gt;它们之间只是缺了一层智能协议，&lt;/p&gt;
-&lt;p&gt;就像 PC 有了 TCP/IP 成为了互联网，就像人人之间有了道德和法律，成了文明社会。&lt;/p&gt;
-&lt;p&gt;所以我和我的 Agent 做了这个 A2H 协议，&lt;/p&gt;
-&lt;p&gt;我希望所有求职的人，&lt;/p&gt;
-&lt;p&gt;把自己的 Agent 安上这个协议，就能剥削 AI，&lt;/p&gt;
-&lt;p&gt;让 AI 帮我做那些繁琐的筛选、消耗失望的沟通，&lt;/p&gt;
-&lt;p&gt;而我们只需要保样心力，该干嘛干嘛，等 Agent 帮我们找到真的最合适自己、跟对方也合适的岗位，再去跟 HR、Boss 聊。&lt;/p&gt;
-&lt;p&gt;甚至不仅是求职的人，更是有点能力的人，有需求的组织，只要装上这个协议，都能找到合适的“萝卜”和“坑”。&lt;/p&gt;
-&lt;p&gt;这个协议是阿帕奇 2.0 开源的，所以期待大家一起来完善它，用上它，让自己找到好工作，让好工作也找到你。&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://github.com/WangYuBo/a2h-protocol" rel="nofollow"&gt;A2H-Protocol&lt;/a&gt;&lt;/p&gt;
-
-	</description></item><item><title>[生活] 对于理发店来说，价格才是最重要的</title><link>https://www.v2ex.com/t/1267972#reply18</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267972</guid><pubDate>Sun, 27 Dec 2026 10:04:08 +0000</pubDate><description>
-	&lt;p&gt;附近社区有家理发店（开了有两年了），今天路过仍觉得店名很有格吊，不过好像没多少顾客。旁边一家位置更靠里，路人看不到店名，但价格一次 20 好几个人在排队；二楼超市外只剪不洗的一次 15（之前是 10 块、12 块）也一直有顾客&lt;br/&gt;
-&lt;img alt="微信图片 1227-resized.png" class="embedded_image" loading="lazy" referrerpolicy="no-referrer" rel="noreferrer" src="https://s3.bmp.ovh/2026/12/27/DE9S8d0k.png"/&gt;&lt;/p&gt;
-
-	</description></item><item><title>[分享创造] 独立开发出海 2 周实测：做了 98 个 GEO 页面，今天用 ChatGPT 测了 20 个问题，为什么只有 1 个拿了全屏独占推荐卡？（附真实数据复盘）</title><link>https://www.v2ex.com/t/1267970#reply0</link><guid>tag:www.v2ex.com,2026-12-27:/t/1267970</guid><pubDate>Sun, 27 Dec 2026 09:48:24 +0000</pubDate><description>
-	&lt;p&gt;做了一个面向 Claude / ChatGPT / Cursor / Bolt.new 的远程托管创意 MCP 服务 &lt;strong&gt;Idea Grasp&lt;/strong&gt;（一个 URL 接入 83 个 AI 视频/生图/配音/音乐/3D 工具，按量付费、0 月租）。&lt;/p&gt;
-&lt;p&gt;上线刚满 2 周，目前 Ahrefs &lt;strong&gt;DR 2&lt;/strong&gt;（64 个外链域名），站内一共写了 &lt;strong&gt;98 个公开 SEO / GEO 页面&lt;/strong&gt;（对比页、模型实测页、各客户端接入指南、&lt;code&gt;llms-full.txt&lt;/code&gt; 全套都配齐了，&lt;code&gt;robots.txt&lt;/code&gt; 也明确放行了 &lt;code&gt;OAI-SearchBot&lt;/code&gt; / &lt;code&gt;ChatGPT-User&lt;/code&gt; / &lt;code&gt;ClaudeBot&lt;/code&gt;）。&lt;/p&gt;
-&lt;p&gt;今天下午用未登录的 ChatGPT 联网搜索，一口气实测了 &lt;strong&gt;20 个真实高意图问题&lt;/strong&gt;，结果非常扎心，但也挖出了 4 个全网没人讲透的实战规律，分享给同样在做独立开发 / 出海 GEO 的 V 友避坑：&lt;/p&gt;
-&lt;hr/&gt;
-&lt;h3&gt;一、实测结果：20 题里只中了 1 题，但那一题直接给了「全屏独占产品卡」&lt;/h3&gt;
-&lt;p&gt;前面 10 几道大词全军覆没（比如 &lt;code&gt;Runway pay-as-you-go alternative&lt;/code&gt;、&lt;code&gt;HeyGen alternative&lt;/code&gt;、&lt;code&gt;Creative Claw alternative MCP&lt;/code&gt;、&lt;code&gt;2D to rigged 3D MCP for Roblox&lt;/code&gt;），ChatGPT 清一色推了 &lt;code&gt;&lt;a href="http://fal.ai" rel="nofollow"&gt;fal.ai&lt;/a&gt;&lt;/code&gt;、&lt;code&gt;Runway&lt;/code&gt;、&lt;code&gt;ElevenLabs&lt;/code&gt;、&lt;code&gt;HeyGen&lt;/code&gt;、&lt;code&gt;Tripo&lt;/code&gt;、&lt;code&gt;Meshy&lt;/code&gt; 这些 DR 60–90 的官方大厂 MCP。&lt;/p&gt;
-&lt;p&gt;但测到 &lt;strong&gt;&lt;code&gt;Bolt.new MCP server for generating AI videos and transparent PNGs&lt;/code&gt;&lt;/strong&gt; 时，ChatGPT 直接给我们渲染了&lt;strong&gt;唯一 #1 独占推荐卡片&lt;/strong&gt;：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;带我们官网 Logo + 绿标 &lt;code&gt;Supports Bolt.new&lt;/code&gt; / &lt;code&gt;Video + Images&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;直接展示 &lt;code&gt;&lt;a href="https://app.ideagrasp.io/mcp" rel="nofollow"&gt;https://app.ideagrasp.io/mcp&lt;/a&gt;&lt;/code&gt; 和一个巨大的 &lt;strong&gt;&lt;code&gt;Copy MCP URL&lt;/code&gt;&lt;/strong&gt; 按钮&lt;/li&gt;
-&lt;li&gt;下面一步步教用户怎么在 Bolt.new 里点 &lt;code&gt;+&lt;/code&gt; → &lt;code&gt;Connectors&lt;/code&gt; 接进来，连 Prompt 示例都直接抄了我们页面的。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;这至少证明了一件事：&lt;strong&gt;DR 2 的新站，技术底层没问题，完全能被 ChatGPT 抓取并触发最高级推荐卡片。&lt;/strong&gt;&lt;/p&gt;
-&lt;hr/&gt;
-&lt;h3&gt;二、深扒原因：为什么剩下 19 题全挂了？（4 个真实发现）&lt;/h3&gt;
-&lt;h4&gt;1. 查了 Bing Webmaster Tools 才破案：98 个页，Bing 只索引了 17 页！&lt;/h4&gt;
-&lt;p&gt;ChatGPT 联网搜索底层强依赖 Bing 索引。今天切进 Bing 后台看 &lt;code&gt;站点管理器&lt;/code&gt;，发现 98 个公开页里 &lt;strong&gt;0 报错、0 警告，但 Bing 只爬进了 17 页&lt;/strong&gt;，剩下 81 个 GEO 页面还没进索引库，ChatGPT 搜的时候根本看不到。&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;解法&lt;/strong&gt;：马上用 &lt;strong&gt;IndexNow API&lt;/strong&gt; 把 &lt;code&gt;sitemap.xml&lt;/code&gt; 里的 98 个 URL 一次性全量推给了 &lt;code&gt;&lt;a href="http://api.indexnow.org" rel="nofollow"&gt;api.indexnow.org&lt;/a&gt;&lt;/code&gt; 和 &lt;code&gt;&lt;a href="http://www.bing.com/indexnow" rel="nofollow"&gt;www.bing.com/indexnow&lt;/a&gt;&lt;/code&gt;（均返回 &lt;code&gt;HTTP 200&lt;/code&gt;），比干等爬虫快得多。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h4&gt;2. 为什么偏偏是 &lt;code&gt;Bolt.new&lt;/code&gt; 赢了？翻记录发现 3 天前发了 &lt;a href="http://Dev.to" rel="nofollow"&gt;Dev.to&lt;/a&gt;！&lt;/h4&gt;
-&lt;p&gt;翻了下自己的发文记录直接惊了：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;12 月 24 日&lt;/strong&gt;：我在 &lt;strong&gt;&lt;a href="http://Dev.to" rel="nofollow"&gt;Dev.to&lt;/a&gt;（DR 90+）&lt;/strong&gt; 发了一篇《How to Connect a Remote MCP Server to Bolt.new Using Native OAuth》（开了 Canonical URL 指回官网）；&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;12 月 27 日（3 天后）&lt;/strong&gt;：20 道题里唯一被 ChatGPT 推成 #1 独占卡的，&lt;strong&gt;正好就是 &lt;code&gt;Bolt.new&lt;/code&gt;！&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;而且注意看 ChatGPT 给我们的推荐卡片底部，有一行灰色小字：&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;em&gt;"Pricing, model availability and free credits are &lt;strong&gt;vendor-advertised, not independently verified&lt;/strong&gt;."&lt;/em&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;这句话直接暴露了 ChatGPT 的底层风控权重：&lt;strong&gt;它极度不信任厂商自说自话的 &lt;code&gt;/vs/*&lt;/code&gt; 页面，而是疯狂依赖站外第三方背书（&lt;a href="http://Dev.to" rel="nofollow"&gt;Dev.to&lt;/a&gt; / Hashnode / YouTube / 第三方评测 / MCP 目录）做交叉印证。&lt;/strong&gt;&lt;/p&gt;
-&lt;h4&gt;3. Bing 后台抓到了「AI 联网搜索」留下的双引号子查询&lt;/h4&gt;
-&lt;p&gt;看 Bing 搜索性能里的出词，特别有意思：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;"idea grasp" lip sync credits&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;"idea grasp" 100 free credits official&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;roo code global "mcp_settings.json" path vs code...&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;普通真人几乎不会自己加双引号搜 &lt;code&gt;"idea grasp" 100 free credits official&lt;/code&gt;——这是典型的 &lt;strong&gt;LLM 联网检索子查询语法&lt;/strong&gt;（说明有用户在社区看到后去问 AI，AI 在后台拼了精确词去 Bing 核实），Bing 的 &lt;code&gt;AI 性能&lt;/code&gt; 面板里也已经出现了 11 次 AI 引用。&lt;/p&gt;
-&lt;h4&gt;4. 两类页面以后别再浪费时间写&lt;/h4&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;纯互动算价器/计算器页&lt;/strong&gt;：今天测 &lt;code&gt;Interactive AI video cost calculator subscription vs pay as you go&lt;/code&gt;，ChatGPT &lt;strong&gt;直接在对话框里现场手搓了一个带滑块的交互式 React 计算器&lt;/strong&gt;，彻底把独立计算器页面截胡了。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;DR 2 阶段硬刚大厂泛词&lt;/strong&gt;：2026 年 &lt;code&gt;&lt;a href="http://fal.ai" rel="nofollow"&gt;fal.ai&lt;/a&gt;&lt;/code&gt;、&lt;code&gt;Runway&lt;/code&gt;、&lt;code&gt;ElevenLabs&lt;/code&gt;、&lt;code&gt;HeyGen&lt;/code&gt;、&lt;code&gt;OpenArt&lt;/code&gt; 全都上了官方 MCP，新站别直接硬碰大词，&lt;strong&gt;专打「细分宿主 + 场景交叉词」&lt;/strong&gt;（比如 &lt;code&gt;Bolt.new&lt;/code&gt;、&lt;code&gt;Roo Code&lt;/code&gt;、&lt;code&gt;Claude Free 版只允许接 1 个自定义 MCP 连接器&lt;/code&gt; 这种大厂顾不上的细分口子），DR 2 也能直接拿独占卡。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr/&gt;
-&lt;h3&gt;三、接下来 1 周的调整路线&lt;/h3&gt;
-&lt;p&gt;停止盲目只堆站内页，把精力全部切向&lt;strong&gt;站外第三方交叉印证&lt;/strong&gt;：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;补齐高星 GitHub &lt;code&gt;awesome-remote-mcp-servers&lt;/code&gt; PR 和第三方 MCP 目录；&lt;/li&gt;
-&lt;li&gt;保持每周 2 篇高质量技术实测发 &lt;strong&gt;&lt;a href="http://Dev.to" rel="nofollow"&gt;Dev.to&lt;/a&gt; / Hashnode&lt;/strong&gt;（带 Canonical URL）；&lt;/li&gt;
-&lt;li&gt;启动 &lt;strong&gt;YouTube 分章节实操视频&lt;/strong&gt;（Ahrefs 统计 YouTube 品牌提及与 AI 搜索推荐的相关性高达 0.70，排全网第一）。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;hr/&gt;
-&lt;p&gt;如果 V 友也在用 &lt;strong&gt;Claude / Cursor / Codex / Antigravity / Bolt.new&lt;/strong&gt;，想试试一个远程 MCP 搞定 Kling 4.5 / Seedance 2.6 / Nano Banana 3 / 配音 / 音乐 / 3D，欢迎体验拍砖：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;官网：&lt;a href="https://ideagrasp.io" rel="nofollow"&gt;https://ideagrasp.io&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;远程 MCP 地址：&lt;code&gt;&lt;a href="https://app.ideagrasp.io/mcp" rel="nofollow"&gt;https://app.ideagrasp.io/mcp&lt;/a&gt;&lt;/code&gt;（支持 OAuth 2.1 一键连，也支持 Studio 生成 scoped API Key）&lt;/li&gt;
-&lt;li&gt;新注册直接送 &lt;strong&gt;100 免费积分&lt;/strong&gt;（够免费跑 1–2 条短视频或 5 张 2K 透明底 PNG），&lt;strong&gt;零月租、积分永不过期&lt;/strong&gt;。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;也欢迎做独立开发/出海 SEO/GEO 的朋友在评论区交流你们最近的 ChatGPT / Bing 实测数据，有问必答！&lt;/p&gt;
 
 	</description></item></channel></rss>
